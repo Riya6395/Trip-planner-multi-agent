@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: trip
+      POSTGRES_PASSWORD: trip
+      POSTGRES_DB: trip
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trip"]
+      interval: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://trip:trip@db:5432/trip
+      OLLAMA_BASE_URL: http://host.docker.internal:11434  # Ollama runs on the Mac, not in Docker
+    ports: ["8000:8000"]
+    volumes: [./backend/app:/app/app]
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://backend:8000
+    ports: ["5173:5173"]
+    volumes: [./frontend/src:/app/src]
+    depends_on: [backend]
+
+volumes:
+  pgdata:
