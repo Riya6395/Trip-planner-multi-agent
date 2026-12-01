@@ -20,10 +20,10 @@ def test_environment_variables_override_defaults(monkeypatch):
 
 def test_unknown_env_keys_are_ignored(monkeypatch, tmp_path):
     env = tmp_path / ".env"
-    env.write_text("ANTHROPIC_API_KEY=x\nOLLAMA_MODEL=qwen-test\n")
+    env.write_text("SOME_OTHER_TOOL_KEY=x\nOLLAMA_MODEL=qwen-test\n")
     s = Settings(_env_file=env)
     assert s.ollama_model == "qwen-test"
-    assert not hasattr(s, "anthropic_api_key")
+    assert not hasattr(s, "some_other_tool_key")
 
 
 def test_invalid_data_source_is_rejected(monkeypatch):
@@ -35,3 +35,9 @@ def test_invalid_data_source_is_rejected(monkeypatch):
 def test_failure_handling_defaults():
     s = Settings(_env_file=None)
     assert (s.llm_timeout_s, s.tool_timeout_s, s.tool_retries) == (90, 20, 1)
+
+
+def test_provider_must_be_known(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

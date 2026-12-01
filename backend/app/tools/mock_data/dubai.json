@@ -1,38 +1,312 @@
 {
-  "city": "Dubai", "country": "United Arab Emirates", "currency": "AED", "airport": "DXB",
-  "aliases": ["dubai", "uae", "united arab emirates"],
+  "city": "Dubai",
+  "country": "United Arab Emirates",
+  "currency": "AED",
+  "airport": "DXB",
+  "lat": 25.2048,
+  "lon": 55.2708,
+  "aliases": [
+    "dubai",
+    "uae",
+    "united arab emirates"
+  ],
   "food_per_day_inr": 3000,
   "flights": [
-    {"airline": "Emirates", "code": "EK", "number": 527, "depart": "04:20", "duration_min": 230, "stops": 0, "price_inr": 16800},
-    {"airline": "IndiGo", "code": "6E", "number": 1461, "depart": "08:45", "duration_min": 220, "stops": 0, "price_inr": 11900},
-    {"airline": "Air Arabia", "code": "G9", "number": 459, "depart": "15:10", "duration_min": 225, "stops": 0, "price_inr": 10400},
-    {"airline": "flydubai", "code": "FZ", "number": 436, "depart": "22:05", "duration_min": 330, "stops": 1, "price_inr": 9100}
+    {
+      "airline": "Emirates",
+      "code": "EK",
+      "number": 527,
+      "depart": "04:20",
+      "duration_min": 230,
+      "stops": 0,
+      "price_inr": 16800
+    },
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 1461,
+      "depart": "08:45",
+      "duration_min": 220,
+      "stops": 0,
+      "price_inr": 11900
+    },
+    {
+      "airline": "Air Arabia",
+      "code": "G9",
+      "number": 459,
+      "depart": "15:10",
+      "duration_min": 225,
+      "stops": 0,
+      "price_inr": 10400
+    },
+    {
+      "airline": "flydubai",
+      "code": "FZ",
+      "number": 436,
+      "depart": "22:05",
+      "duration_min": 330,
+      "stops": 1,
+      "price_inr": 9100
+    }
   ],
   "hotels": [
-    {"name": "Atlantis The Palm", "area": "Palm Jumeirah", "rating": 4.7, "price_per_night_inr": 48000},
-    {"name": "Rove Downtown", "area": "Downtown", "rating": 4.4, "price_per_night_inr": 9800},
-    {"name": "Hilton Dubai Jumeirah", "area": "Jumeirah Beach", "rating": 4.5, "price_per_night_inr": 17500},
-    {"name": "Arabian Courtyard Hotel", "area": "Bur Dubai", "rating": 4.1, "price_per_night_inr": 6200},
-    {"name": "Citymax Al Barsha", "area": "Al Barsha", "rating": 4.0, "price_per_night_inr": 4300}
+    {
+      "name": "Atlantis The Palm",
+      "area": "Palm Jumeirah",
+      "rating": 4.7,
+      "price_per_night_inr": 48000
+    },
+    {
+      "name": "Rove Downtown",
+      "area": "Downtown",
+      "rating": 4.4,
+      "price_per_night_inr": 9800
+    },
+    {
+      "name": "Hilton Dubai Jumeirah",
+      "area": "Jumeirah Beach",
+      "rating": 4.5,
+      "price_per_night_inr": 17500
+    },
+    {
+      "name": "Arabian Courtyard Hotel",
+      "area": "Bur Dubai",
+      "rating": 4.1,
+      "price_per_night_inr": 6200
+    },
+    {
+      "name": "Citymax Al Barsha",
+      "area": "Al Barsha",
+      "rating": 4.0,
+      "price_per_night_inr": 4300
+    }
   ],
   "places": [
-    {"name": "Burj Khalifa At the Top", "area": "Downtown", "category": "views", "tags": ["views", "landmark"], "cost_inr": 4200, "hours": 1.5, "outdoor": false},
-    {"name": "Dubai Mall and Fountain Show", "area": "Downtown", "category": "shopping", "tags": ["shopping", "landmark"], "cost_inr": 0, "hours": 3, "outdoor": false},
-    {"name": "Evening Desert Safari", "area": "Desert", "category": "adventure", "tags": ["desert safari", "desert", "adventure", "food"], "cost_inr": 4500, "hours": 6, "outdoor": true},
-    {"name": "Al Fahidi Historical District", "area": "Bur Dubai", "category": "history", "tags": ["history", "culture", "walking", "museum"], "cost_inr": 0, "hours": 2, "outdoor": true},
-    {"name": "Abra Ride and Gold Souk", "area": "Deira", "category": "shopping", "tags": ["shopping", "market", "culture", "boat"], "cost_inr": 50, "hours": 2, "outdoor": true},
-    {"name": "Museum of the Future", "area": "Downtown", "category": "museum", "tags": ["museum", "technology", "architecture"], "cost_inr": 3400, "hours": 2, "outdoor": false},
-    {"name": "Dubai Frame", "area": "Zabeel", "category": "views", "tags": ["views", "landmark"], "cost_inr": 1150, "hours": 1, "outdoor": false},
-    {"name": "Jumeirah Public Beach", "area": "Jumeirah Beach", "category": "beach", "tags": ["beach", "relaxing", "views"], "cost_inr": 0, "hours": 3, "outdoor": true},
-    {"name": "Dubai Marina Dhow Dinner Cruise", "area": "Dubai Marina", "category": "food", "tags": ["food", "boat", "views", "nightlife"], "cost_inr": 3600, "hours": 2.5, "outdoor": true},
-    {"name": "Global Village", "area": "Dubailand", "category": "culture", "tags": ["culture", "shopping", "food", "street food"], "cost_inr": 600, "hours": 4, "outdoor": true},
-    {"name": "Jumeirah Mosque Tour", "area": "Jumeirah Beach", "category": "culture", "tags": ["mosque", "culture", "architecture"], "cost_inr": 800, "hours": 1, "outdoor": false},
-    {"name": "Miracle Garden", "area": "Dubailand", "category": "nature", "tags": ["garden", "nature", "photography"], "cost_inr": 2100, "hours": 2, "outdoor": true}
+    {
+      "name": "Burj Khalifa At the Top",
+      "area": "Downtown",
+      "category": "views",
+      "tags": [
+        "views",
+        "landmark"
+      ],
+      "cost_inr": 4200,
+      "hours": 1.5,
+      "outdoor": false,
+      "lat": 25.1972,
+      "lon": 55.2742
+    },
+    {
+      "name": "Dubai Mall and Fountain Show",
+      "area": "Downtown",
+      "category": "shopping",
+      "tags": [
+        "shopping",
+        "landmark"
+      ],
+      "cost_inr": 0,
+      "hours": 3,
+      "outdoor": false,
+      "lat": 25.1975,
+      "lon": 55.27917
+    },
+    {
+      "name": "Evening Desert Safari",
+      "area": "Desert",
+      "category": "adventure",
+      "tags": [
+        "desert safari",
+        "desert",
+        "adventure",
+        "food"
+      ],
+      "cost_inr": 4500,
+      "hours": 6,
+      "outdoor": true
+    },
+    {
+      "name": "Al Fahidi Historical District",
+      "area": "Bur Dubai",
+      "category": "history",
+      "tags": [
+        "history",
+        "culture",
+        "walking",
+        "museum"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Abra Ride and Gold Souk",
+      "area": "Deira",
+      "category": "shopping",
+      "tags": [
+        "shopping",
+        "market",
+        "culture",
+        "boat"
+      ],
+      "cost_inr": 50,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Museum of the Future",
+      "area": "Downtown",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "technology",
+        "architecture"
+      ],
+      "cost_inr": 3400,
+      "hours": 2,
+      "outdoor": false,
+      "lat": 25.21912,
+      "lon": 55.2821
+    },
+    {
+      "name": "Dubai Frame",
+      "area": "Zabeel",
+      "category": "views",
+      "tags": [
+        "views",
+        "landmark"
+      ],
+      "cost_inr": 1150,
+      "hours": 1,
+      "outdoor": false,
+      "lat": 25.23548,
+      "lon": 55.30034
+    },
+    {
+      "name": "Jumeirah Public Beach",
+      "area": "Jumeirah Beach",
+      "category": "beach",
+      "tags": [
+        "beach",
+        "relaxing",
+        "views"
+      ],
+      "cost_inr": 0,
+      "hours": 3,
+      "outdoor": true,
+      "lat": 25.2219,
+      "lon": 55.2559
+    },
+    {
+      "name": "Dubai Marina Dhow Dinner Cruise",
+      "area": "Dubai Marina",
+      "category": "food",
+      "tags": [
+        "food",
+        "boat",
+        "views",
+        "nightlife"
+      ],
+      "cost_inr": 3600,
+      "hours": 2.5,
+      "outdoor": true,
+      "lat": 25.08135,
+      "lon": 55.14408
+    },
+    {
+      "name": "Global Village",
+      "area": "Dubailand",
+      "category": "culture",
+      "tags": [
+        "culture",
+        "shopping",
+        "food",
+        "street food"
+      ],
+      "cost_inr": 600,
+      "hours": 4,
+      "outdoor": true,
+      "lat": 25.0687,
+      "lon": 55.3067
+    },
+    {
+      "name": "Jumeirah Mosque Tour",
+      "area": "Jumeirah Beach",
+      "category": "culture",
+      "tags": [
+        "mosque",
+        "culture",
+        "architecture"
+      ],
+      "cost_inr": 800,
+      "hours": 1,
+      "outdoor": false,
+      "lat": 25.234,
+      "lon": 55.2655
+    },
+    {
+      "name": "Miracle Garden",
+      "area": "Dubailand",
+      "category": "nature",
+      "tags": [
+        "garden",
+        "nature",
+        "photography"
+      ],
+      "cost_inr": 2100,
+      "hours": 2,
+      "outdoor": true,
+      "lat": 25.05981,
+      "lon": 55.24454
+    }
   ],
   "climate": {
-    "1": {"temp_c": 20, "rain_chance": 0.05}, "2": {"temp_c": 21, "rain_chance": 0.06}, "3": {"temp_c": 24, "rain_chance": 0.05},
-    "4": {"temp_c": 28, "rain_chance": 0.03}, "5": {"temp_c": 33, "rain_chance": 0.0}, "6": {"temp_c": 35, "rain_chance": 0.0},
-    "7": {"temp_c": 37, "rain_chance": 0.0}, "8": {"temp_c": 37, "rain_chance": 0.0}, "9": {"temp_c": 34, "rain_chance": 0.0},
-    "10": {"temp_c": 31, "rain_chance": 0.0}, "11": {"temp_c": 26, "rain_chance": 0.02}, "12": {"temp_c": 22, "rain_chance": 0.05}
+    "1": {
+      "temp_c": 20,
+      "rain_chance": 0.05
+    },
+    "2": {
+      "temp_c": 21,
+      "rain_chance": 0.06
+    },
+    "3": {
+      "temp_c": 24,
+      "rain_chance": 0.05
+    },
+    "4": {
+      "temp_c": 28,
+      "rain_chance": 0.03
+    },
+    "5": {
+      "temp_c": 33,
+      "rain_chance": 0.0
+    },
+    "6": {
+      "temp_c": 35,
+      "rain_chance": 0.0
+    },
+    "7": {
+      "temp_c": 37,
+      "rain_chance": 0.0
+    },
+    "8": {
+      "temp_c": 37,
+      "rain_chance": 0.0
+    },
+    "9": {
+      "temp_c": 34,
+      "rain_chance": 0.0
+    },
+    "10": {
+      "temp_c": 31,
+      "rain_chance": 0.0
+    },
+    "11": {
+      "temp_c": 26,
+      "rain_chance": 0.02
+    },
+    "12": {
+      "temp_c": 22,
+      "rain_chance": 0.05
+    }
   }
 }

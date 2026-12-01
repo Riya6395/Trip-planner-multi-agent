@@ -1,12 +1,18 @@
 """The trip-planning graph.
 
-supervisor → (flight | hotel | weather in parallel) → itinerary → budget → critic
+supervisor → (flight | hotel | weather in parallel) → approval → itinerary → budget → critic
 critic → revise_<agent> → budget → critic   (at most MAX_ROUNDS times), else END
+
+approval pauses for the user only when state["interactive"] is set (needs a checkpointer).
 """
 
 from langchain_core.language_models import BaseChatModel
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
+from pydantic import BaseModel
 
+from app import models
+from app.agents.approval import approval_node
 from app.agents.budget import budget_agent
 from app.agents.critic import FIXERS, critic_agent, route_after_critic
 from app.agents.flight import flight_agent
@@ -15,17 +21,29 @@ from app.agents.itinerary import itinerary_agent
 from app.agents.supervisor import SPECIALISTS, route_after_supervisor, supervisor_agent
 from app.agents.weather import weather_agent
 from app.graph.state import Deps, PlanState, Tools
+from app.guardrails.output import guard
 from app.models import TripPlan, TripRequest
+from app.observability import tracing_callbacks, track_usage
+
+# Checkpoints may only load our own plan models back (explicit allow-list, no arbitrary classes).
+SERDE = JsonPlusSerializer(
+    allowed_msgpack_modules=[
+        ("app.models", name)
+        for name, obj in vars(models).items()
+        if isinstance(obj, type) and issubclass(obj, BaseModel) and obj.__module__ == "app.models"
+    ]
+)
 
 AGENTS = {"flight": flight_agent, "hotel": hotel_agent, "itinerary": itinerary_agent}
 
 
-def build_graph():
+def build_graph(checkpointer=None):
     g = StateGraph(PlanState, context_schema=Deps)
     g.add_node("supervisor", supervisor_agent)
     g.add_node("flight", flight_agent)
     g.add_node("hotel", hotel_agent)
     g.add_node("weather", weather_agent)
+    g.add_node("approval", approval_node)
     g.add_node("itinerary", itinerary_agent)
     g.add_node("budget", budget_agent)
     g.add_node("critic", critic_agent)
@@ -37,17 +55,27 @@ def build_graph():
 
     g.add_edge(START, "supervisor")
     g.add_conditional_edges("supervisor", route_after_supervisor, [*SPECIALISTS, END])
-    g.add_edge(SPECIALISTS, "itinerary")  # waits for all three
+    g.add_edge(SPECIALISTS, "approval")  # waits for all three
+    g.add_edge("approval", "itinerary")
     g.add_edge("itinerary", "budget")
     g.add_edge("budget", "critic")
     g.add_conditional_edges("critic", route_after_critic, [*(f"revise_{n}" for n in FIXERS), END])
-    return g.compile()
+    return g.compile(checkpointer=checkpointer)
 
 
-graph = build_graph()
+graph = build_graph()  # one-shot planning (no pause); the API builds a checkpointed one for approvals
 
 
 async def run_plan(request: TripRequest, tools: Tools, llm: BaseChatModel) -> TripPlan:
-    state = await graph.ainvoke({"request": request, "warnings": []}, context=Deps(tools=tools, llm=llm))
-    state["warnings"] = list(dict.fromkeys(state["warnings"]))  # re-run agents can repeat a warning
-    return TripPlan(**{k: v for k, v in state.items() if k in TripPlan.model_fields})
+    with track_usage() as usage:
+        state = await graph.ainvoke(
+            {"request": request, "warnings": []},
+            {"callbacks": tracing_callbacks(), "run_name": "plan_trip"},
+            context=Deps(tools=tools, llm=llm),
+        )
+    return plan_from_state(state).model_copy(update={"usage": usage})
+
+
+def plan_from_state(state: dict) -> TripPlan:
+    state = {**state, "warnings": list(dict.fromkeys(state.get("warnings", [])))}  # re-runs can repeat one
+    return guard(TripPlan(**{k: v for k, v in state.items() if k in TripPlan.model_fields}))

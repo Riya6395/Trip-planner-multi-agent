@@ -1,0 +1,56 @@
+import { useEffect, useRef, useState } from 'react'
+import { loadGoogleMaps, mapsKey } from '../maps'
+import { pinsFor } from '../format'
+import type { DayPlan } from '../types'
+
+/** Each day's places as numbered pins. Hidden when there is no Maps key or no coordinates. */
+export function MapView({ days }: { days: DayPlan[] }) {
+  const el = useRef<HTMLDivElement>(null)
+  const [error, setError] = useState<string | null>(null)
+  const key = mapsKey()
+  const pins = pinsFor(days)
+
+  useEffect(() => {
+    const onAuthFailure = () =>
+      setError('Google rejected the Maps key. Enable "Maps JavaScript API" for it in Google Cloud.')
+    window.addEventListener('maps-auth-failure', onAuthFailure)
+    return () => window.removeEventListener('maps-auth-failure', onAuthFailure)
+  }, [])
+
+  useEffect(() => {
+    if (!key || !pins.length || !el.current) return
+    let cancelled = false
+    loadGoogleMaps(key)
+      .then(async (maps) => {
+        if (cancelled || !el.current) return
+        const { AdvancedMarkerElement, PinElement } = (await maps.importLibrary('marker')) as google.maps.MarkerLibrary
+        const map = new maps.Map(el.current, { mapId: 'DEMO_MAP_ID', disableDefaultUI: true, zoomControl: true })
+        const bounds = new maps.LatLngBounds()
+        for (const p of pins) {
+          const pin = new PinElement({ glyphText: String(p.day), background: '#4f46e5', borderColor: '#312e81', glyphColor: '#fff' })
+          new AdvancedMarkerElement({ map, position: { lat: p.lat, lng: p.lon }, title: `Day ${p.day}: ${p.name}`, content: pin })
+          bounds.extend({ lat: p.lat, lng: p.lon })
+        }
+        map.fitBounds(bounds, 40)
+      })
+      .catch((e: Error) => setError(e.message))
+    return () => {
+      cancelled = true
+    }
+  }, [key, JSON.stringify(pins)]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!key || !pins.length) return null
+  return (
+    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      {error ? (
+        <p className="p-4 text-sm text-slate-500">Map unavailable: {error}</p>
+      ) : (
+        <div ref={el} className="h-72 w-full" role="region" aria-label="Map of planned places" />
+      )}
+      <p className="px-4 py-2 text-xs text-slate-500">
+        Pins show the day number. {pins.length} of {days.reduce((n, d) => n + d.activities.length, 0)} places have a
+        known location.
+      </p>
+    </section>
+  )
+}

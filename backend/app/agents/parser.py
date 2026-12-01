@@ -9,9 +9,11 @@ from app.models import REQUIRED, ParseResult, TripRequest
 SYSTEM = """You extract trip details from a traveller's message. Today is {today}.
 Rules:
 - Fill a field only if the message states it or clearly implies it. Otherwise leave it null.
+- If the message gives both dates ("1 to 5 May"), copy them exactly: start 1 May, end 5 May.
 - Turn relative dates ("next Friday", "in April") into exact dates in the future.
-  A start date plus a duration ("5 days") gives the end date: end = start + days - 1.
-- budget_inr is the total for the whole trip in Indian rupees (50k = 50000, 1.5L = 150000).
+  Only when there is a start date plus a duration ("5 days", "a week") use end = start + days - 1.
+- budget_inr is the total for the whole trip in Indian rupees: 1 lakh = 100000, so 3 lakh = 300000,
+  1.5L = 150000, 50k = 50000.
   Convert other currencies only if the user gives an amount.
 - interests: short lowercase activities, never the destination. diet: one word, or null.
 
@@ -31,7 +33,7 @@ def parse_request(
     message: str, llm: BaseChatModel, draft: TripRequest | None = None, today: date | None = None
 ) -> ParseResult:
     today = today or date.today()
-    extracted: TripRequest = llm.with_structured_output(TripRequest).invoke(
+    extracted: TripRequest = llm.with_structured_output(TripRequest, method="json_schema").invoke(
         [("system", SYSTEM.format(today=today.isoformat())), ("human", message)]
     )
     request = _merge(draft or TripRequest(), extracted)

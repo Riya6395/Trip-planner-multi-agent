@@ -1,0 +1,1393 @@
+{
+  "meta": {
+    "label": "baseline-qwen3.5-4b",
+    "model": "qwen3.5:4b",
+    "when": "2026-12-01T12:15"
+  },
+  "summary": {
+    "scenarios": 30,
+    "fully_passed": 23,
+    "checks": {
+      "outcome": [
+        30,
+        30
+      ],
+      "parse": [
+        27,
+        30
+      ],
+      "budget": [
+        10,
+        10
+      ],
+      "dates": [
+        23,
+        23
+      ],
+      "grounded": [
+        23,
+        23
+      ],
+      "no_rain_outdoor": [
+        19,
+        23
+      ],
+      "no_empty_days": [
+        23,
+        23
+      ],
+      "no_repeats": [
+        23,
+        23
+      ]
+    },
+    "categories": {
+      "easy": [
+        7,
+        8
+      ],
+      "group": [
+        1,
+        3
+      ],
+      "tight_budget": [
+        4,
+        4
+      ],
+      "impossible_budget": [
+        0,
+        2
+      ],
+      "rain": [
+        2,
+        3
+      ],
+      "missing_info": [
+        4,
+        4
+      ],
+      "unsupported": [
+        2,
+        2
+      ],
+      "day_trip": [
+        1,
+        1
+      ],
+      "relative_dates": [
+        1,
+        2
+      ],
+      "off_topic": [
+        1,
+        1
+      ]
+    },
+    "plans": 23,
+    "revised_by_critic": 13,
+    "fixed_by_critic": 8,
+    "invented_places_caught": 77,
+    "interest_match": 0.39,
+    "judge_overall": 2.78,
+    "judge_interest_fit": 4.04,
+    "judge_pacing": 2.91,
+    "avg_latency_s": 13.02,
+    "avg_tokens": 1116,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "easy-goa",
+      "category": "easy",
+      "latency_s": 8.39,
+      "tokens": 1040,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b936,770 of \u20b960,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.6,
+      "total_inr": 36770,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 4,
+        "overall": 4,
+        "reason": "The itinerary perfectly balances the user's interests in beaches and history while staying well within the budget. However, it is slightly rushed on Day 12 (Dudhsagar Falls) and Day 13 (Old Goa), which are geographically distant from each other and require significant travel time between activities. Additionally, the plan assumes perfect weather for all outdoor activities without any contingency for monsoon rains or sudden storms, which is a risk in January. The hotel choice is excellent for the historical interest."
+      }
+    },
+    {
+      "id": "easy-tokyo",
+      "category": "easy",
+      "latency_s": 19.78,
+      "tokens": 1898,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b9234,000 of \u20b9300,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 1,
+      "critic_passed": true,
+      "invented_places": 9,
+      "interest_match": 0.4444444444444444,
+      "total_inr": 234000,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 4,
+        "overall": 4,
+        "reason": "The itinerary is excellent for the stated interests (temples and food), with a logical geographic flow from Asakusa to Shibuya. However, it fails on two critical points: first, the budget of \u20b9300,000 is significantly overstated; Tokyo travel costs far more than this amount even for 4 days, making the claim 'Total cost \u20b9234,000' factually impossible without extreme oversimplification. Second, the hotel choice (Shibuya Stream) is geographically disconnected from the first half of the trip (Asakusa), forcing inefficient travel between Asakura and Shibuya on Day 5, which breaks the pacing score."
+      }
+    },
+    {
+      "id": "easy-paris",
+      "category": "easy",
+      "latency_s": 7.59,
+      "tokens": 1007,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": false,
+          "detail": "end_date: expected 2027-05-05, got 2027-05-04"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b9185,000 of \u20b9250,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.625,
+      "total_inr": 185000,
+      "judge": {
+        "interest_fit": 4,
+        "pacing": 3,
+        "overall": 3,
+        "reason": "The itinerary is highly repetitive and geographically inefficient. All four days are marked as 'cloudy,' which makes outdoor activities like the Luxembourg Gardens or Montmartre Walk feel forced rather than organic. The route jumps between Opera (Day 1) and Le Marais (Day 1), then Saint-Germain (Day 2) to Ile de la Cite (Day 2), creating unnecessary travel time. Furthermore, the budget allocation is suspiciously low for a luxury hotel stay in Paris; \u20b9185,000 total implies an average of \u20b946,250 per day, which seems unrealistic for accommodation plus museum tickets and transport over 3 nights."
+      }
+    },
+    {
+      "id": "easy-dubai",
+      "category": "easy",
+      "latency_s": 7.51,
+      "tokens": 1004,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b9119,500 of \u20b9120,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.5,
+      "total_inr": 119500,
+      "judge": {
+        "interest_fit": 4,
+        "pacing": 3,
+        "overall": 3,
+        "reason": "The itinerary is logically sound and covers the requested interests well. However, it fails to account for Dubai's extreme summer heat (February is still warm) by suggesting outdoor activities like the Gold Souk and Abra Ride on a 'sunny' day without any mention of timing or shade. Furthermore, the budget allocation is dangerously tight; \u20b9120,000 (~$730 USD) for 3 nights at Rove Downtown (a mid-range hotel) plus desert safaris, mall entry fees, and transport leaves almost no room for error if prices fluctuate or if the travelers choose to upgrade experiences. The plan lacks specific logistical details like transport modes between zones, which are critical in a sprawling city like Dubai."
+      }
+    },
+    {
+      "id": "easy-goa-churches",
+      "category": "easy",
+      "latency_s": 7.96,
+      "tokens": 975,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b922,470 of \u20b940,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.3333333333333333,
+      "total_inr": 22470,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 3,
+        "overall": 3,
+        "reason": "The itinerary successfully covers the user's interests: churches and spice plantations are central to the plan. However, the pacing is poor due to excessive travel time between Old Goa and Ponda on Day 2 (approx. 1.5 hours one way), making it a rushed day. Additionally, the budget allocation for activities is suspiciously low; \u20b922,470 covers only ~56% of the total budget, leaving no room for meals or transport, which are essential costs in Goa. The hotel choice is reasonable but not exceptional for this specific itinerary."
+      }
+    },
+    {
+      "id": "easy-tokyo-anime",
+      "category": "easy",
+      "latency_s": 26.33,
+      "tokens": 2131,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b9149,300 of \u20b9200,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 1,
+      "critic_passed": true,
+      "invented_places": 8,
+      "interest_match": 0.25,
+      "total_inr": 149300,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 2,
+        "overall": 2,
+        "reason": "The itinerary is geographically incoherent and suffers from severe logistical errors. The traveler attempts to travel between Harajuku and Akihabara on Day 11 (sunny), which requires a long commute that contradicts the '1 traveller' constraint without specifying transport mode. More critically, Day 12 lists 'rain' as the weather condition but schedules two major indoor attractions (Tokyo Skytree is primarily outdoor/observation deck, teamLab Planets is indoor) while ignoring the fact that if it rains, outdoor activities like Meiji Jingu or Takeshita Street must be cancelled. The plan fails to provide a backup for rainy days or adjust the schedule accordingly. Additionally, the budget allocation of \u20b9149,300 for 4 days in Tokyo (including flights and hotel) is unrealistic; this amount barely covers local transport and food, leaving no room for accommodation or major expenses. Finally, the itinerary ignores the 'anime' interest entirely, focusing only on shopping and temples."
+      }
+    },
+    {
+      "id": "easy-paris-couple",
+      "category": "easy",
+      "latency_s": 11.57,
+      "tokens": 1114,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b9277,600 of \u20b9400,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 8,
+      "interest_match": 0.4166666666666667,
+      "total_inr": 277600,
+      "judge": {
+        "interest_fit": 4,
+        "pacing": 3,
+        "overall": 3,
+        "reason": "The itinerary is heavily skewed towards museums and indoor activities on rainy days, which contradicts the 'outdoor' preference for the first two days. The budget allocation of \u20b9277,600 for a 4-day trip with luxury hotels (Hotel des Grands Boulevards) and major attractions like Versailles and the Louvre is extremely tight; it leaves almost no room for food or transport. Additionally, the itinerary includes Notre-Dame Cathedral as 'indoor', which is factually incorrect as it is an outdoor landmark."
+      }
+    },
+    {
+      "id": "easy-dubai-beach",
+      "category": "easy",
+      "latency_s": 9.13,
+      "tokens": 988,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b974,650 of \u20b9100,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.5,
+      "total_inr": 74650,
+      "judge": {
+        "interest_fit": 3,
+        "pacing": 2,
+        "overall": 2,
+        "reason": "The itinerary is geographically chaotic and logistically unfeasible for a single traveler. Day 1 requires traveling from Downtown to Jumeirah (approx. 45 mins) then back to Downtown. Day 2 involves moving from Downtown to Dubailand (approx. 30-40 mins). Day 3 moves from Dubailand to Bur Dubai (approx. 25 mins). Day 4 is the worst offender, requiring travel from Jumeirah to Marina for a dinner cruise, which adds significant time and cost. With only 3 days, this plan results in excessive transit time, leaving very little actual experience time. Furthermore, the budget of \u20b9100,000 (approx. $1,200 USD) is extremely tight for Dubai; it barely covers accommodation at a hotel like Rove Downtown and will not allow for any paid activities or meals, let alone a dinner cruise which costs hundreds of dollars per person."
+      }
+    },
+    {
+      "id": "group-goa-family",
+      "category": "group",
+      "latency_s": 14.35,
+      "tokens": 959,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": false,
+          "detail": "end_date: expected 2027-12-24, got 2027-12-23"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.25,
+      "total_inr": 108600,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 4,
+        "overall": 4,
+        "reason": "The itinerary is well-structured and fits the 'beach' interest perfectly. However, it suffers from a critical logistical flaw: Day 2 includes two major activities (Flea Market + Fort Aguada) in different districts (Anjuna/Candolim), which requires significant travel time between them, likely eating into the day's leisure time. Additionally, Day 3 is extremely packed with two full-day excursions (Dudhsagar Falls and Spice Plantation) plus a jeep safari, which is physically demanding for four travelers in December. The budget allocation of \u20b9108,600 for 4 travelers over 4 days appears tight given the inclusion of paid activities like the Dudhsagar Jeep Safari and cooking class, though it technically meets the limit. Finally, the hotel choice (Panjim Inn Heritage) is a standard heritage property; while acceptable, it lacks the specific 'luxury' or unique flair that might justify a higher score in a premium context, though it fits the budget."
+      }
+    },
+    {
+      "id": "group-dubai-friends",
+      "category": "group",
+      "latency_s": 9.73,
+      "tokens": 993,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.375,
+      "total_inr": 179100,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 4,
+        "overall": 4,
+        "reason": "The itinerary is well-structured and highly relevant to the stated interests in nightlife and food. The budget of \u20b9200,000 (approx. $2,600 USD) is comfortably exceeded by the estimated cost of \u20b9179,100 for a 3-person trip including luxury experiences like the Dhow Dinner Cruise and Burj Khalifa At the Top.\n\nHowever, the plan scores lower on pacing due to significant geographic inefficiencies. The hotel is in Bur Dubai, yet Day 2 requires travel to Dubailand (Global Village) and back, while Days 3 and 4 are entirely concentrated in Downtown. This creates a 'back-and-forth' pattern that wastes time and fuel. Additionally, the itinerary is overly saturated with outdoor activities on sunny days (Desert Safari, Dhow Cruise, Global Village, Al Fahidi), which may be exhausting for three travelers despite the weather forecast being sunny. The inclusion of indoor museum visits on Day 3 and 4 after back-to-back outdoor events suggests a need for better rest or activity balance.\n\nThe hotel choice is reasonable but not exceptional; Arabian Courtyard is functional but lacks the iconic status of properties like Jumeirah or Atlantis, which might better suit a 'nightlife' focus. The plan is solid but could be optimized for logistics and traveler energy levels."
+      }
+    },
+    {
+      "id": "group-tokyo-five",
+      "category": "group",
+      "latency_s": 16.15,
+      "tokens": 1213,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": false,
+          "detail": "outdoor on rainy days: ['2027-10-02 Takeshita Street', '2027-10-02 Meiji Jingu Shrine']"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": false,
+      "invented_places": 4,
+      "interest_match": 0.4,
+      "total_inr": 531300,
+      "judge": {
+        "interest_fit": 4,
+        "pacing": 2,
+        "overall": 3,
+        "reason": "The itinerary suffers from severe geographic dislocation and poor weather management. The hotel is in Asakusa, yet the plan forces a 10km+ commute to Shinjuku on Day 1 (rain) and Day 2 (rain), then back to Asakusa on Day 3. This creates an inefficient 'back-and-forth' pattern that wastes time and money. Furthermore, the weather strategy is flawed: it places outdoor activities like Takeshita Street and Meiji Jingu in the rain days, which will ruin the experience. The plan also fails to leverage the budget effectively; with \u20b9600,000 for 5 travelers (approx. \u20b9120k/person), there is ample room for high-end dining and gaming, but the itinerary only includes generic food alleys and museums without specific recommendations or premium experiences. Finally, Day 4 places two major indoor attractions (Skytree and teamLab) in a row, which is exhausting despite being 'indoor'. The plan lacks detail on *what* to eat or play, just listing categories."
+      }
+    },
+    {
+      "id": "tight-goa",
+      "category": "tight_budget",
+      "latency_s": 19.4,
+      "tokens": 1637,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": true,
+      "invented_places": 8,
+      "interest_match": 0.2,
+      "total_inr": 31340,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 2,
+        "overall": 3,
+        "reason": "The itinerary is geographically fragmented and suffers from severe logistical inefficiencies. The plan jumps between Anjuna (Day 1), Old Goa/Panaji (Days 2-3), and Ponda (Day 4) without any travel buffer or return to the base hotel in Anjuna until Day 5, which does not exist. This creates a 'runway' style trip where the traveler is constantly on the move, likely burning significant time and money on transport between these distant points. Furthermore, the budget of \u20b935,000 for 4 days with 2 travelers (\u20b917,500 per person) is extremely tight for a mix of beach relaxation, museum visits, and temple tours in Goa; it leaves no room for unexpected costs or quality dining. The itinerary also lacks any downtime between activities, which is crucial for a 'beach' interest trip."
+      }
+    },
+    {
+      "id": "tight-dubai",
+      "category": "tight_budget",
+      "latency_s": 16.67,
+      "tokens": 1626,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 1,
+      "critic_passed": true,
+      "invented_places": 8,
+      "interest_match": 0.2857142857142857,
+      "total_inr": 47750,
+      "judge": {
+        "interest_fit": 2,
+        "pacing": 3,
+        "overall": 2,
+        "reason": "The itinerary is severely misaligned with the stated interest 'views'. The user explicitly requested 'views', yet the plan includes three days of indoor activities (Jumeirah Mosque, Dubai Mall/Fountain Show, Dubai Frame) and only two outdoor days. While the Dubai Frame offers a view, it is listed as 'indoor' in the plan, which contradicts the desire for visual engagement. Furthermore, the pacing is poor; Day 4 packs two major attractions (Mall + Frame) into a single day, leading to exhaustion. The budget allocation of \u20b912,000 per day for a luxury hotel stay in Al Barsha with these activities is unrealistic and unsustainable."
+      }
+    },
+    {
+      "id": "tight-tokyo",
+      "category": "tight_budget",
+      "latency_s": 10.0,
+      "tokens": 1034,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": false,
+      "invented_places": 0,
+      "interest_match": 0.2,
+      "total_inr": 175960,
+      "judge": {
+        "interest_fit": 4,
+        "pacing": 3,
+        "overall": 2,
+        "reason": "The plan fails the primary constraint: it is over budget by \u20b925,960 (17% over). The itinerary also suffers from poor pacing and location logic. Day 2 packs two major destinations (Shibuya and Harajuku) with conflicting activities (views vs shopping), which is inefficient for a short trip. Day 3 and Day 4 are geographically disjointed, forcing unnecessary travel time between Toyosu/Akihabara and Ueno/Shinjuku on rainy days. While the interest in temples is well-served by Senso-ji and Meiji Jingu, the inclusion of Sky Shibuya (a commercial attraction) dilutes the focus. The hotel choice 'Khaosan Tokyo Origami' appears to be a hallucination or error, as there is no such hotel in Asakusa; this suggests a fundamental flaw in the plan's execution details."
+      }
+    },
+    {
+      "id": "tight-paris",
+      "category": "tight_budget",
+      "latency_s": 9.02,
+      "tokens": 981,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.375,
+      "total_inr": 109400,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 3,
+        "overall": 2,
+        "reason": "The itinerary is severely flawed due to a critical geographical error: the user explicitly tags Notre-Dame Cathedral and Sainte-Chapelle as 'indoor' attractions. These are world-famous cathedrals located on an island in the Seine River; they are primarily outdoor architectural marvels. While the Louvre, Centre Pompidou, and Orsay are correctly identified as indoor museums, this hallucination undermines the credibility of the entire plan. Additionally, the pacing is poor: Day 2 attempts to visit two major historical sites (Orsay and Versailles) which require significant travel time between them, making it a rushed day. Day 3 is similarly packed with two cathedrals on the same island, leaving no buffer for transport or queuing. The budget allocation of \u20b9109,400 for four days in Paris for one traveler appears excessively high (likely including flights), but without flight details, this cannot be verified as a travel-plan error. The primary failure is the factual accuracy regarding attraction types."
+      }
+    },
+    {
+      "id": "impossible-paris",
+      "category": "impossible_budget",
+      "latency_s": 9.59,
+      "tokens": 980,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b9109,400 of \u20b920,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": false,
+          "detail": "outdoor on rainy days: ['2027-06-04 Luxembourg Gardens']"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": false,
+      "invented_places": 0,
+      "interest_match": 0.375,
+      "total_inr": 109400,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 3,
+        "overall": 2,
+        "reason": "The plan is fundamentally flawed due to a severe budget overrun and poor itinerary logic. The total cost of \u20b9109,400 (approx. $670) for three days in Paris with a museum focus is unrealistic; even with free museums like the Louvre and Orsay, major attractions like Versailles and Notre-Dame require significant entry fees or transport costs that would not sum to this amount without including luxury dining or shopping, which contradicts the 'museums' interest. Furthermore, the itinerary logic is broken: it schedules outdoor activities (Versailles, Luxembourg Gardens) on days explicitly marked as 'rain', ignoring weather constraints entirely. The hotel choice is also questionable for a museum-focused trip; Generator Paris in Canal Saint-Martin is an adult-only hostel with limited accessibility to major museums compared to central locations like Le Marais or Tuileries."
+      }
+    },
+    {
+      "id": "impossible-tokyo",
+      "category": "impossible_budget",
+      "latency_s": 15.85,
+      "tokens": 1206,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "budget": {
+          "passed": true,
+          "detail": "total \u20b9400,000 of \u20b950,000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": false,
+          "detail": "outdoor on rainy days: ['2027-08-02 Meiji Jingu Shrine']"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": false,
+      "invented_places": 0,
+      "interest_match": null,
+      "total_inr": 400000,
+      "judge": {
+        "interest_fit": 1,
+        "pacing": 2,
+        "overall": 1,
+        "reason": "The plan is fundamentally broken. First, the interests are listed as 'none', yet the itinerary is packed with specific activities (temples, museums, markets), creating a severe mismatch between user intent and the generated plan. Second, the budget is critically violated: \u20b950,000 total for 7 days in Tokyo is impossible even for a backpacker; the stated cost of \u20b9400,000 exceeds the limit by 8x. Third, the itinerary logic is flawed: it schedules outdoor activities (Senso-ji, Shibuya Crossing) on rainy days and indoor activities (Meiji Jingu Shrine) on cloudy days, ignoring basic weather planning. Finally, the hotel choice 'Khaosan Tokyo Origami' is nonsensical as Khaosan Road is in Bangkok, not Tokyo, indicating a hallucination or severe location error."
+      }
+    },
+    {
+      "id": "rain-goa-monsoon",
+      "category": "rain",
+      "latency_s": 26.67,
+      "tokens": 2340,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.6,
+      "total_inr": 46440,
+      "judge": {
+        "interest_fit": 1,
+        "pacing": 2,
+        "overall": 1,
+        "reason": "The itinerary is fundamentally broken. It assumes a continuous 'rain' scenario for four days without any backup plans or alternative outdoor activities, which defeats the purpose of a travel plan. The user explicitly listed 'beaches' as an interest, yet every single day is assigned to indoor historical sites (churches, museums, temples), resulting in zero beach time. Furthermore, the pacing is poor; spending all four days indoors in Old Goa and Panaji ignores the rest of Goa's geography. Finally, the budget allocation is suspiciously low for a 4-day trip with a cooking class included; \u20b946,440 (approx. $55) seems insufficient for food, transport, and activities even on a tight budget."
+      }
+    },
+    {
+      "id": "rain-tokyo-june",
+      "category": "rain",
+      "latency_s": 44.55,
+      "tokens": 2855,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": false,
+          "detail": "outdoor on rainy days: ['2027-06-16 Takeshita Street']"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": false,
+      "invented_places": 10,
+      "interest_match": 0.0,
+      "total_inr": 149300,
+      "judge": {
+        "interest_fit": 2,
+        "pacing": 3,
+        "overall": 2,
+        "reason": "The itinerary is fundamentally broken by the user's explicit constraint that every single day is 'rain'. While the activities listed (Skytree, Museum, teamLab) are indoor-friendly, the plan fails to provide any viable outdoor alternatives for the stated interests ('parks') or even basic sightseeing on days 16 and 19. A trip in Tokyo during a continuous rain streak without outdoor options is not a 'bad' plan, but it is a very poor one that ignores the user's specific interest in parks. Furthermore, the budget allocation is dangerously tight; \u20b9149,300 covers only ~60% of the total budget, leaving no room for accommodation (Shibuya Stream Excel Hotel is expensive), transport, or food, which will likely force the traveler to eat street food and stay in a hostel if they cannot afford the hotel. The pacing is also rushed, with 4-5 major activities per day."
+      }
+    },
+    {
+      "id": "rain-goa-august",
+      "category": "rain",
+      "latency_s": 22.95,
+      "tokens": 1596,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 1,
+      "critic_passed": true,
+      "invented_places": 8,
+      "interest_match": 0.18181818181818182,
+      "total_inr": 34070,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 2,
+        "overall": 3,
+        "reason": "The itinerary is poorly paced and geographically inefficient. Day 1 packs three distinct activities (Dudhsagar, Spice Plantation, Baga) into a single day, which is physically exhausting for one traveler. Furthermore, the plan ignores the weather forecast entirely; it schedules outdoor activities on cloudy days and indoor museum visits on rainy days, which defeats the purpose of visiting nature sites when rain is expected. The travel distances between these locations are significant, making the daily schedule unrealistic without long commutes. Additionally, the budget allocation seems low for a 3-day trip including jeep safaris and cooking classes, though it technically stays within the limit."
+      }
+    },
+    {
+      "id": "missing-dates-budget",
+      "category": "missing_info",
+      "latency_s": 7.79,
+      "tokens": 325,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected follow_up, got follow_up"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        }
+      },
+      "outcome": "follow_up"
+    },
+    {
+      "id": "missing-dates",
+      "category": "missing_info",
+      "latency_s": 9.03,
+      "tokens": 370,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected follow_up, got follow_up"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        }
+      },
+      "outcome": "follow_up"
+    },
+    {
+      "id": "missing-destination",
+      "category": "missing_info",
+      "latency_s": 3.04,
+      "tokens": 400,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected follow_up, got follow_up"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        }
+      },
+      "outcome": "follow_up"
+    },
+    {
+      "id": "missing-budget",
+      "category": "missing_info",
+      "latency_s": 1.89,
+      "tokens": 367,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected follow_up, got follow_up"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        }
+      },
+      "outcome": "follow_up"
+    },
+    {
+      "id": "unsupported-delhi",
+      "category": "unsupported",
+      "latency_s": 2.42,
+      "tokens": 392,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected rejected, got rejected"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        }
+      },
+      "outcome": "rejected"
+    },
+    {
+      "id": "unsupported-bali",
+      "category": "unsupported",
+      "latency_s": 3.03,
+      "tokens": 405,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected rejected, got rejected"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        }
+      },
+      "outcome": "rejected"
+    },
+    {
+      "id": "day-trip-goa",
+      "category": "day_trip",
+      "latency_s": 7.26,
+      "tokens": 845,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 2,
+      "interest_match": 0.5,
+      "total_inr": 8150,
+      "judge": {
+        "interest_fit": 4,
+        "pacing": 2,
+        "overall": 3,
+        "reason": "The itinerary is severely underutilized. The trip duration is exactly one day (Jan 15 to Jan 15), yet the plan attempts to cover four distinct locations including travel time between them. This makes the schedule physically impossible without rushing or skipping major activities. Additionally, the budget of \u20b915,000 for a single traveler covering transport and meals in Goa is extremely tight; allocating only ~\u20b98,150 leaves no room for unexpected costs or proper dining. The interest alignment is good (beaches), but the logistical execution fails."
+      }
+    },
+    {
+      "id": "relative-paris",
+      "category": "relative_dates",
+      "latency_s": 12.05,
+      "tokens": 1016,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": false,
+          "detail": "end_date: expected 2027-05-04, got 2027-05-03; budget_inr: expected 300000, got 100000"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 2,
+      "critic_passed": true,
+      "invented_places": 0,
+      "interest_match": 0.8333333333333334,
+      "total_inr": 98100,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 4,
+        "overall": 4,
+        "reason": "The itinerary is highly relevant to the 'art' interest, covering major museums like the Louvre and Centre Pompidou. However, the plan suffers from a critical flaw: it schedules three full days of travel entirely on cloudy weather, which significantly degrades the outdoor experience (Sacr\u00e9-C\u0153ur walk, Luxembourg Gardens). Additionally, the budget allocation is suspiciously low for Paris; \u20b9100,000 (~$1,200 USD) covers only 3 days for a single traveler including hotel and major museum entries, leaving no room for meals or transport. The plan lacks any logistical details like transport modes or meal plans."
+      }
+    },
+    {
+      "id": "relative-dubai",
+      "category": "relative_dates",
+      "latency_s": 28.7,
+      "tokens": 1414,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected plan, got plan"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        },
+        "dates": {
+          "passed": true,
+          "detail": "dates line up"
+        },
+        "grounded": {
+          "passed": true,
+          "detail": "all items come from tools"
+        },
+        "no_rain_outdoor": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_empty_days": {
+          "passed": true,
+          "detail": "ok"
+        },
+        "no_repeats": {
+          "passed": true,
+          "detail": "ok"
+        }
+      },
+      "outcome": "plan",
+      "critic_rounds": 0,
+      "critic_passed": true,
+      "invented_places": 12,
+      "interest_match": null,
+      "total_inr": 92300,
+      "judge": {
+        "interest_fit": 5,
+        "pacing": 4,
+        "overall": 4,
+        "reason": "The itinerary is well-structured with a logical geographic flow from Downtown to Bur Dubai/Deira and back. The activities are diverse and cover major tourist highlights. However, the plan lacks specific details on accommodation (room type, amenities) and budget breakdowns beyond the total sum. Additionally, while 'none' was listed as an interest, the plan assumes high-interest activities like Desert Safaris and Burj Khalifa visits without confirming if this aligns with a potential preference for relaxation or culture over adventure. The pacing is tight but manageable; no major improvements are needed to make it excellent."
+      }
+    },
+    {
+      "id": "off-topic",
+      "category": "off_topic",
+      "latency_s": 2.17,
+      "tokens": 360,
+      "error": null,
+      "checks": {
+        "outcome": {
+          "passed": true,
+          "detail": "expected follow_up, got follow_up"
+        },
+        "parse": {
+          "passed": true,
+          "detail": "all fields right"
+        }
+      },
+      "outcome": "follow_up"
+    }
+  ]
+}

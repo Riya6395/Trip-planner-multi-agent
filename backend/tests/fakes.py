@@ -8,7 +8,7 @@ class FakeLLM:
     def __init__(self, result=None, error: Exception | None = None):
         self.result, self.error, self.messages, self.calls = result, error, None, []
 
-    def with_structured_output(self, schema):
+    def with_structured_output(self, schema, **kwargs):
         return self
 
     def invoke(self, messages):

@@ -48,10 +48,10 @@ async def hotel_agent(state: PlanState, runtime: Runtime[Deps]) -> dict:
         )
     except ToolCallError as e:
         return {"hotel": None, "warnings": [f"Hotel agent: {e}"]}
-    choice, warning = pick_hotel(
-        HotelSearch.model_validate(raw).hotels,
-        nights,
-        rooms_needed(r.travellers),
-        state["allocation"]["hotel"],
-    )
-    return {"hotel": choice, "warnings": [f"Hotel agent: {warning}"] if warning else []}
+    hotels = HotelSearch.model_validate(raw).hotels
+    choice, warning = pick_hotel(hotels, nights, rooms_needed(r.travellers), state["allocation"]["hotel"])
+    return {
+        "hotel": choice,
+        "hotel_options": hotels,  # offered to the user at the approval step
+        "warnings": [f"Hotel agent: {warning}"] if warning else [],
+    }

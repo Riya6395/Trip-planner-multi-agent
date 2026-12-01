@@ -38,3 +38,26 @@ async def test_unexpected_errors_are_hidden(mcp_tools, monkeypatch):
     monkeypatch.setattr(travel, "_city", boom)
     result = await mcp_tools.client.call_tool("get_city_info", {"city": "Paris"})
     assert result.is_error and "secret" not in result.content[0].text
+
+
+# --- mock vs real data source (phase 9) ---
+
+
+def test_mock_source_uses_mock_tools(monkeypatch):
+    from app.config import settings
+    from app.tools import travel
+    from app.tools.mcp_server import implementation
+
+    monkeypatch.setattr(settings, "data_source", "mock")
+    assert implementation("get_weather") is travel.get_weather
+
+
+def test_real_source_swaps_only_weather_and_places(monkeypatch):
+    from app.config import settings
+    from app.tools import real, travel
+    from app.tools.mcp_server import implementation
+
+    monkeypatch.setattr(settings, "data_source", "real")
+    assert implementation("get_weather") is real.get_weather
+    assert implementation("search_places") is real.search_places
+    assert implementation("search_flights") is travel.search_flights  # no free flight API

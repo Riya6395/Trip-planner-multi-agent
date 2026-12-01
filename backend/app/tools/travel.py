@@ -67,7 +67,11 @@ def get_city_info(city: str) -> CityInfo:
 
 
 def search_flights(origin: str, destination: str, date: date, travellers: int = 1) -> FlightSearch:
-    """One-way flights between two cities on a date, prices per person in INR."""
+    """One-way flights between two cities on a date (YYYY-MM-DD), prices per person in INR.
+
+    origin and destination are city names like "Hyderabad" or "Goa", not airport codes.
+    Call it twice for a return trip: once there, once back with origin and destination swapped.
+    """
     # shortcut: mock data only knows routes to/from its 4 cities; the other end can be any city name.
     try:
         d, outbound = _city(destination), True
@@ -94,13 +98,16 @@ def search_flights(origin: str, destination: str, date: date, travellers: int = 
 
 
 def search_hotels(city: str, check_in: date, check_out: date) -> HotelSearch:
-    """Hotels in a city with price per room per night in INR."""
+    """Hotels in a city (city name, e.g. "Goa") for check_in/check_out dates (YYYY-MM-DD).
+
+    Prices are per room per night in INR.
+    """
     _days(check_in, check_out)
     return HotelSearch(hotels=[HotelOption(**h, source=f"{SOURCE}:hotels") for h in _city(city)["hotels"]])
 
 
 def get_weather(city: str, start: date, end: date) -> WeatherReport:
-    """Daily weather for a date range (mock: based on the city's monthly climate)."""
+    """Daily weather (sunny, cloudy or rain) for a city name between start and end dates (YYYY-MM-DD)."""
     d = _city(city)
     days = []
     for day in _days(start, end):
@@ -115,7 +122,7 @@ def get_weather(city: str, start: date, end: date) -> WeatherReport:
 
 
 def search_places(city: str, interests: list[str] | None = None) -> PlaceSearch:
-    """Things to do in a city. Places matching the interests come first."""
+    """Things to do in a city (city name). Places matching the interests come first (matches_interests=true)."""
     wanted = {_singular(i) for i in interests or []}
     places = []
     for p in _city(city)["places"]:

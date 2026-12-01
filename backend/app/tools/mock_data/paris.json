@@ -1,38 +1,309 @@
 {
-  "city": "Paris", "country": "France", "currency": "EUR", "airport": "CDG",
-  "aliases": ["paris", "france"],
+  "city": "Paris",
+  "country": "France",
+  "currency": "EUR",
+  "airport": "CDG",
+  "lat": 48.8566,
+  "lon": 2.3522,
+  "aliases": [
+    "paris",
+    "france"
+  ],
   "food_per_day_inr": 4500,
   "flights": [
-    {"airline": "Air France", "code": "AF", "number": 213, "depart": "01:35", "duration_min": 640, "stops": 0, "price_inr": 46500},
-    {"airline": "Emirates", "code": "EK", "number": 527, "depart": "04:20", "duration_min": 790, "stops": 1, "price_inr": 36800},
-    {"airline": "Qatar Airways", "code": "QR", "number": 501, "depart": "02:55", "duration_min": 820, "stops": 1, "price_inr": 34500},
-    {"airline": "Lufthansa", "code": "LH", "number": 757, "depart": "02:10", "duration_min": 760, "stops": 1, "price_inr": 39900}
+    {
+      "airline": "Air France",
+      "code": "AF",
+      "number": 213,
+      "depart": "01:35",
+      "duration_min": 640,
+      "stops": 0,
+      "price_inr": 46500
+    },
+    {
+      "airline": "Emirates",
+      "code": "EK",
+      "number": 527,
+      "depart": "04:20",
+      "duration_min": 790,
+      "stops": 1,
+      "price_inr": 36800
+    },
+    {
+      "airline": "Qatar Airways",
+      "code": "QR",
+      "number": 501,
+      "depart": "02:55",
+      "duration_min": 820,
+      "stops": 1,
+      "price_inr": 34500
+    },
+    {
+      "airline": "Lufthansa",
+      "code": "LH",
+      "number": 757,
+      "depart": "02:10",
+      "duration_min": 760,
+      "stops": 1,
+      "price_inr": 39900
+    }
   ],
   "hotels": [
-    {"name": "Le Meurice", "area": "Tuileries", "rating": 4.9, "price_per_night_inr": 95000},
-    {"name": "Hotel des Grands Boulevards", "area": "Opera", "rating": 4.5, "price_per_night_inr": 22000},
-    {"name": "Hotel Le Marais Chic", "area": "Le Marais", "rating": 4.3, "price_per_night_inr": 15500},
-    {"name": "Ibis Paris Montmartre", "area": "Montmartre", "rating": 4.0, "price_per_night_inr": 9200},
-    {"name": "Generator Paris", "area": "Canal Saint-Martin", "rating": 4.1, "price_per_night_inr": 4800}
+    {
+      "name": "Le Meurice",
+      "area": "Tuileries",
+      "rating": 4.9,
+      "price_per_night_inr": 95000
+    },
+    {
+      "name": "Hotel des Grands Boulevards",
+      "area": "Opera",
+      "rating": 4.5,
+      "price_per_night_inr": 22000
+    },
+    {
+      "name": "Hotel Le Marais Chic",
+      "area": "Le Marais",
+      "rating": 4.3,
+      "price_per_night_inr": 15500
+    },
+    {
+      "name": "Ibis Paris Montmartre",
+      "area": "Montmartre",
+      "rating": 4.0,
+      "price_per_night_inr": 9200
+    },
+    {
+      "name": "Generator Paris",
+      "area": "Canal Saint-Martin",
+      "rating": 4.1,
+      "price_per_night_inr": 4800
+    }
   ],
   "places": [
-    {"name": "Louvre Museum", "area": "Tuileries", "category": "museum", "tags": ["museum", "art", "history"], "cost_inr": 2000, "hours": 3.5, "outdoor": false},
-    {"name": "Eiffel Tower Summit", "area": "Champ de Mars", "category": "views", "tags": ["views", "landmark"], "cost_inr": 2700, "hours": 2, "outdoor": true},
-    {"name": "Musee d'Orsay", "area": "Saint-Germain", "category": "museum", "tags": ["museum", "art"], "cost_inr": 1500, "hours": 2.5, "outdoor": false},
-    {"name": "Sacre-Coeur and Montmartre Walk", "area": "Montmartre", "category": "culture", "tags": ["church", "views", "walking", "art"], "cost_inr": 0, "hours": 2.5, "outdoor": true},
-    {"name": "Notre-Dame Cathedral", "area": "Ile de la Cite", "category": "church", "tags": ["church", "history", "architecture"], "cost_inr": 0, "hours": 1, "outdoor": false},
-    {"name": "Sainte-Chapelle", "area": "Ile de la Cite", "category": "church", "tags": ["church", "history", "architecture", "art"], "cost_inr": 1100, "hours": 1, "outdoor": false},
-    {"name": "Le Marais Food Walk", "area": "Le Marais", "category": "food", "tags": ["food", "walking", "street food"], "cost_inr": 6500, "hours": 3, "outdoor": true},
-    {"name": "Seine River Cruise", "area": "Champ de Mars", "category": "views", "tags": ["views", "boat", "relaxing"], "cost_inr": 1600, "hours": 1, "outdoor": true},
-    {"name": "Palace of Versailles", "area": "Versailles", "category": "history", "tags": ["history", "palace", "garden", "architecture"], "cost_inr": 2000, "hours": 5, "outdoor": false},
-    {"name": "Centre Pompidou", "area": "Le Marais", "category": "museum", "tags": ["museum", "modern art", "art"], "cost_inr": 1400, "hours": 2, "outdoor": false},
-    {"name": "Luxembourg Gardens", "area": "Saint-Germain", "category": "nature", "tags": ["park", "garden", "relaxing"], "cost_inr": 0, "hours": 1.5, "outdoor": true},
-    {"name": "Galeries Lafayette", "area": "Opera", "category": "shopping", "tags": ["shopping", "views"], "cost_inr": 0, "hours": 2, "outdoor": false}
+    {
+      "name": "Louvre Museum",
+      "area": "Tuileries",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "art",
+        "history"
+      ],
+      "cost_inr": 2000,
+      "hours": 3.5,
+      "outdoor": false,
+      "lat": 48.8611,
+      "lon": 2.3358
+    },
+    {
+      "name": "Eiffel Tower Summit",
+      "area": "Champ de Mars",
+      "category": "views",
+      "tags": [
+        "views",
+        "landmark"
+      ],
+      "cost_inr": 2700,
+      "hours": 2,
+      "outdoor": true,
+      "lat": 48.85822,
+      "lon": 2.2945
+    },
+    {
+      "name": "Musee d'Orsay",
+      "area": "Saint-Germain",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "art"
+      ],
+      "cost_inr": 1500,
+      "hours": 2.5,
+      "outdoor": false,
+      "lat": 48.85997,
+      "lon": 2.32653
+    },
+    {
+      "name": "Sacre-Coeur and Montmartre Walk",
+      "area": "Montmartre",
+      "category": "culture",
+      "tags": [
+        "church",
+        "views",
+        "walking",
+        "art"
+      ],
+      "cost_inr": 0,
+      "hours": 2.5,
+      "outdoor": true
+    },
+    {
+      "name": "Notre-Dame Cathedral",
+      "area": "Ile de la Cite",
+      "category": "church",
+      "tags": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false,
+      "lat": 48.85306,
+      "lon": 2.35
+    },
+    {
+      "name": "Sainte-Chapelle",
+      "area": "Ile de la Cite",
+      "category": "church",
+      "tags": [
+        "church",
+        "history",
+        "architecture",
+        "art"
+      ],
+      "cost_inr": 1100,
+      "hours": 1,
+      "outdoor": false,
+      "lat": 48.85528,
+      "lon": 2.345
+    },
+    {
+      "name": "Le Marais Food Walk",
+      "area": "Le Marais",
+      "category": "food",
+      "tags": [
+        "food",
+        "walking",
+        "street food"
+      ],
+      "cost_inr": 6500,
+      "hours": 3,
+      "outdoor": true,
+      "lat": 48.86,
+      "lon": 2.36083
+    },
+    {
+      "name": "Seine River Cruise",
+      "area": "Champ de Mars",
+      "category": "views",
+      "tags": [
+        "views",
+        "boat",
+        "relaxing"
+      ],
+      "cost_inr": 1600,
+      "hours": 1,
+      "outdoor": true
+    },
+    {
+      "name": "Palace of Versailles",
+      "area": "Versailles",
+      "category": "history",
+      "tags": [
+        "history",
+        "palace",
+        "garden",
+        "architecture"
+      ],
+      "cost_inr": 2000,
+      "hours": 5,
+      "outdoor": false,
+      "lat": 48.8047,
+      "lon": 2.1203
+    },
+    {
+      "name": "Centre Pompidou",
+      "area": "Le Marais",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "modern art",
+        "art"
+      ],
+      "cost_inr": 1400,
+      "hours": 2,
+      "outdoor": false,
+      "lat": 48.86064,
+      "lon": 2.35224
+    },
+    {
+      "name": "Luxembourg Gardens",
+      "area": "Saint-Germain",
+      "category": "nature",
+      "tags": [
+        "park",
+        "garden",
+        "relaxing"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": true,
+      "lat": 48.84694,
+      "lon": 2.33722
+    },
+    {
+      "name": "Galeries Lafayette",
+      "area": "Opera",
+      "category": "shopping",
+      "tags": [
+        "shopping",
+        "views"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": false
+    }
   ],
   "climate": {
-    "1": {"temp_c": 5, "rain_chance": 0.35}, "2": {"temp_c": 6, "rain_chance": 0.3}, "3": {"temp_c": 10, "rain_chance": 0.3},
-    "4": {"temp_c": 13, "rain_chance": 0.3}, "5": {"temp_c": 17, "rain_chance": 0.35}, "6": {"temp_c": 20, "rain_chance": 0.3},
-    "7": {"temp_c": 22, "rain_chance": 0.25}, "8": {"temp_c": 22, "rain_chance": 0.25}, "9": {"temp_c": 18, "rain_chance": 0.25},
-    "10": {"temp_c": 14, "rain_chance": 0.35}, "11": {"temp_c": 9, "rain_chance": 0.4}, "12": {"temp_c": 6, "rain_chance": 0.4}
+    "1": {
+      "temp_c": 5,
+      "rain_chance": 0.35
+    },
+    "2": {
+      "temp_c": 6,
+      "rain_chance": 0.3
+    },
+    "3": {
+      "temp_c": 10,
+      "rain_chance": 0.3
+    },
+    "4": {
+      "temp_c": 13,
+      "rain_chance": 0.3
+    },
+    "5": {
+      "temp_c": 17,
+      "rain_chance": 0.35
+    },
+    "6": {
+      "temp_c": 20,
+      "rain_chance": 0.3
+    },
+    "7": {
+      "temp_c": 22,
+      "rain_chance": 0.25
+    },
+    "8": {
+      "temp_c": 22,
+      "rain_chance": 0.25
+    },
+    "9": {
+      "temp_c": 18,
+      "rain_chance": 0.25
+    },
+    "10": {
+      "temp_c": 14,
+      "rain_chance": 0.35
+    },
+    "11": {
+      "temp_c": 9,
+      "rain_chance": 0.4
+    },
+    "12": {
+      "temp_c": 6,
+      "rain_chance": 0.4
+    }
   }
 }

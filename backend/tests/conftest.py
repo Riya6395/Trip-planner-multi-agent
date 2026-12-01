@@ -10,6 +10,18 @@ from app.tools.client import open_tools
 from app.tools.mcp_server import server
 
 
+@pytest.fixture(autouse=True)
+def offline_settings(monkeypatch):
+    """Tests never depend on the developer's .env: fixed mock data, local tools, no live APIs."""
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "data_source", "mock")
+    monkeypatch.setattr(settings, "weather_agent_url", None)
+    monkeypatch.setattr(settings, "openweather_api_key", None)
+    monkeypatch.setattr(settings, "langfuse_public_key", None)
+    monkeypatch.setattr(settings, "langfuse_secret_key", None)
+
+
 @pytest.fixture
 def anyio_backend():
     return "asyncio"

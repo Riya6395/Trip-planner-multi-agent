@@ -18,13 +18,24 @@ services:
     environment:
       DATABASE_URL: postgresql://trip:trip@db:5432/trip
       OLLAMA_BASE_URL: http://host.docker.internal:11434  # Ollama runs on the Mac, not in Docker
+      WEATHER_AGENT_URL: http://weather-agent:9001  # weather comes from the separate A2A agent
     ports: ["8000:8000"]
     volumes: [./backend/app:/app/app]
     depends_on:
       db: { condition: service_healthy }
+      weather-agent: { condition: service_started }
+
+  weather-agent:
+    build: ./backend
+    command: ["uv", "run", "--no-dev", "uvicorn", "app.a2a_services.weather:app", "--host", "0.0.0.0", "--port", "9001"]
+    env_file: .env
+    environment:
+      WEATHER_AGENT_PUBLIC_URL: http://weather-agent:9001
+    ports: ["9001:9001"]
 
   frontend:
     build: ./frontend
+    env_file: .env  # GOOGLE_MAPS_API_KEY for the map (only GOOGLE_MAPS_* reaches the browser)
     environment:
       API_URL: http://backend:8000
     ports: ["5173:5173"]

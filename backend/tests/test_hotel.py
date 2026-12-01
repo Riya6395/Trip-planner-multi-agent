@@ -49,6 +49,7 @@ async def test_agent_picks_hotel_for_trip(mcp_tools):
     out = await hotel_agent(state_for(GOA), runtime(mcp_tools))
     assert out["hotel"].nights == 3 and out["hotel"].rooms == 1
     assert out["hotel"].total_inr <= 35000 and out["warnings"] == []
+    assert len(out["hotel_options"]) == 5  # all offered to the user at approval
 
 
 async def test_day_trip_needs_no_hotel():

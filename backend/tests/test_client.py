@@ -92,3 +92,11 @@ async def test_defaults_come_from_settings(monkeypatch):
     monkeypatch.setattr(settings, "tool_timeout_s", 3)
     tools = MCPTools(Flaky(0))
     assert (tools.retries, tools.timeout_s) == (4, 3)
+
+
+async def test_specs_are_function_calling_definitions(mcp_tools):
+    specs = await mcp_tools.specs()
+    flights = next(s for s in specs if s["function"]["name"] == "search_flights")
+    assert flights["type"] == "function"
+    assert "not airport codes" in flights["function"]["description"]
+    assert set(flights["function"]["parameters"]["required"]) == {"origin", "destination", "date"}

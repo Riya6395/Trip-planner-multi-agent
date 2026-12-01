@@ -12,6 +12,7 @@ from app.models import (
     DayWeather,
     FlightOption,
     HotelChoice,
+    HotelOption,
     TripRequest,
 )
 
@@ -37,6 +38,8 @@ class PlanState(TypedDict, total=False):
     outbound: FlightOption | None
     inbound: FlightOption | None
     hotel: HotelChoice | None
+    hotel_options: list[HotelOption]
+    interactive: bool  # pause for the user's approval after flights + hotel are chosen
     weather: list[DayWeather]
     days: list[DayPlan]
     budget: BudgetSummary

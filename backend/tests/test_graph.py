@@ -27,6 +27,7 @@ def test_graph_shape():
         "flight",
         "hotel",
         "weather",
+        "approval",
         "itinerary",
         "budget",
         "critic",
@@ -36,7 +37,12 @@ def test_graph_shape():
         "__end__",
     }
     edges = {(e.source, e.target) for e in g.edges}
-    assert {("flight", "itinerary"), ("hotel", "itinerary"), ("weather", "itinerary")} <= edges
+    assert {
+        ("flight", "approval"),
+        ("hotel", "approval"),
+        ("weather", "approval"),
+        ("approval", "itinerary"),
+    } <= edges
 
 
 async def test_full_plan_over_mcp(mcp_tools):
@@ -96,16 +102,27 @@ async def test_clean_plan_passes_first_time(mcp_tools):
     assert plan.review.passed and plan.review.rounds == 0 and plan.review.history == []
 
 
-async def test_rainy_outdoor_plan_is_sent_back_and_fixed(mcp_tools):
+async def test_rainy_outdoor_plan_is_fixed_by_code_without_a_critic_round(mcp_tools):
     monsoon = GOA.model_copy(
         update={"start_date": date(2027, 7, 1), "end_date": date(2027, 7, 4), "budget_inr": 200000}
     )
-    llm = FakeLLM([DRAFT, INDOOR])  # first draft is all outdoor, second is indoor
+    llm = FakeLLM(DRAFT)  # the model's draft is all outdoor
     plan = await run_plan(monsoon, mcp_tools, llm)
-    assert plan.review.passed and plan.review.rounds == 1
-    assert plan.review.history[0].startswith("Round 1: sent itinerary agent back")
-    assert "A reviewer rejected your last plan" in llm.calls[1][1][1]  # feedback reached the model
+    assert plan.review.passed and plan.review.rounds == 0 and len(llm.calls) == 1
     assert not any(a.outdoor for d in plan.days if d.weather == "rain" for a in d.activities)
+    assert any("to indoor" in w for w in plan.warnings)
+
+
+async def test_activity_overspend_sends_itinerary_back_with_feedback(mcp_tools, monkeypatch):
+    from app.agents import critic
+
+    monkeypatch.setattr(critic, "MAX_ROUNDS", 3)  # flights and hotel get cut first; activities third
+    tight = GOA.model_copy(update={"budget_inr": 35000})
+    llm = FakeLLM([EXPENSIVE, EXPENSIVE])
+    plan = await run_plan(tight, mcp_tools, llm)
+    assert any("itinerary agent" in h for h in plan.review.history)
+    revision_prompt = llm.calls[-1][1][1]
+    assert "A reviewer rejected your last plan" in revision_prompt and "under ₹" in revision_prompt
 
 
 async def test_over_budget_is_cut_by_biggest_costs_in_turn(mcp_tools):

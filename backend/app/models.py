@@ -75,6 +75,8 @@ class Place(BaseModel):
     hours: float
     outdoor: bool
     matches_interests: bool = False
+    lat: float | None = None  # for the map; None when the source has no coordinates
+    lon: float | None = None
     source: str
 
 
@@ -131,6 +133,13 @@ class CriticReview(BaseModel):
     history: list[str] = Field(default_factory=list, description="What each revision round asked for")
 
 
+class Usage(BaseModel):
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cost_usd: float = Field(0.0, description="From settings.llm_prices; 0 for unpriced (local) models")
+    latency_s: float = 0.0
+
+
 class TripPlan(BaseModel):
     request: TripRequest
     outbound: FlightOption | None = None
@@ -140,4 +149,5 @@ class TripPlan(BaseModel):
     days: list[DayPlan] = Field(default_factory=list)
     budget: BudgetSummary | None = None
     review: CriticReview | None = None
+    usage: Usage | None = None
     warnings: list[str] = Field(default_factory=list)

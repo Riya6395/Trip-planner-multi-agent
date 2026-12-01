@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import os
 import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -49,6 +50,21 @@ class MCPTools:
             raise ToolCallError(f"{name}: {text.removeprefix(f'Error executing tool {name}: ')}")
         return result.structured_content or {}
 
+    async def specs(self) -> list[dict]:
+        """Tool definitions in the function-calling format chat models expect, straight from the MCP server."""
+        tools = (await self.client.list_tools()).tools
+        return [
+            {
+                "type": "function",
+                "function": {
+                    "name": t.name,
+                    "description": t.description or "",
+                    "parameters": t.input_schema,
+                },
+            }
+            for t in tools
+        ]
+
 
 @asynccontextmanager
 async def open_tools(server: Any = None) -> AsyncIterator[MCPTools]:
@@ -58,8 +74,13 @@ async def open_tools(server: Any = None) -> AsyncIterator[MCPTools]:
     """
     # shortcut: one subprocess per plan (~1s startup). Upgrade to a long-running HTTP MCP service
     # in docker-compose when we add real APIs (phase 9); Client accepts a URL for that.
+    # env: the SDK passes only a minimal environment to the subprocess by default, which would drop
+    # DATA_SOURCE and API keys set on the container.
     server = server or StdioServerParameters(
-        command=sys.executable, args=["-m", "app.tools.mcp_server"], cwd=str(BACKEND_DIR)
+        command=sys.executable,
+        args=["-m", "app.tools.mcp_server"],
+        cwd=str(BACKEND_DIR),
+        env=dict(os.environ),
     )
     async with Client(server) as client:
         yield MCPTools(client)

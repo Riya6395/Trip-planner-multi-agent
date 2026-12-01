@@ -209,17 +209,17 @@ async def itinerary_agent(state: PlanState, runtime: Runtime[Deps]) -> dict:
     cap = state["allocation"].get("activities")  # set only when the critic asked to cut activity cost
     prompt = build_prompt(days, weather, places, r.interests, feedback, cap)
     try:
-        draft = await runtime.context.llm.with_structured_output(ItineraryDraft).ainvoke(
-            [("system", SYSTEM.format(n=len(days))), ("human", prompt)]
-        )
+        draft = await runtime.context.llm.with_structured_output(
+            ItineraryDraft, method="json_schema"
+        ).ainvoke([("system", SYSTEM.format(n=len(days))), ("human", prompt)])
         plan, warnings = ground(draft, days, weather, places, r.travellers)
     except Exception as e:  # noqa: BLE001 - any model failure (down, bad output) falls back to rules
         plan = rule_based_plan(days, weather, places, r.travellers)
         warnings = [f"Itinerary agent: model failed ({type(e).__name__}), used rules"]
-    # On a revision the model has had its chance; code now guarantees what the critic asked for.
-    if feedback:
-        plan, rain_warnings = fix_rain(plan, places, r.travellers)
-        warnings += rain_warnings
+    # Evals showed the model often keeps outdoor places on rainy days, and budget fixes can use up
+    # every critic round first, so code always enforces this instead of waiting for a revision.
+    plan, rain_warnings = fix_rain(plan, places, r.travellers)
+    warnings += rain_warnings
     if cap is not None:
         plan, trim_warnings = trim_to_budget(plan, places, cap, r.travellers)
         warnings += trim_warnings

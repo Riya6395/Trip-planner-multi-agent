@@ -1,1 +1,5 @@
-body { font-family: system-ui, sans-serif; margin: 2rem; }
+@import 'tailwindcss';
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
