@@ -39,7 +39,12 @@ def apply_decision(state: PlanState, decision: dict) -> dict:
         total_inr=option.price_per_night_inr * current.nights * rooms,
     )
     # The user chose this hotel: the critic must not swap it out to save money.
-    return {"hotel": choice, "cost_cut": ["hotel"], "history": [f"You chose {option.name}"]}
+    return {
+        "hotel": choice,
+        "cost_cut": ["hotel"],
+        "locked": ["hotel"],
+        "history": [f"You chose {option.name}"],
+    }
 
 
 def approval_node(state: PlanState) -> dict:

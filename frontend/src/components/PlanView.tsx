@@ -169,6 +169,9 @@ export function PlanView({ plan, onEdit, busy }: { plan: TripPlan; onEdit?: (ops
               {plan.review.passed ? '✓ Checked by the critic' : '⚠ Critic found problems it could not fix'}
               {plan.review.rounds > 0 && ` after ${plan.review.rounds} revision round(s)`}
             </p>
+            {!plan.review.passed && plan.review.reason && (
+              <p className="mt-0.5 text-xs text-amber-200/80">{plan.review.reason}</p>
+            )}
           </div>
         )}
       </div>

@@ -54,7 +54,7 @@ export type Budget = {
   suggestion: string | null
 }
 
-export type Review = { passed: boolean; rounds: number; issues: string[]; history: string[] }
+export type Review = { passed: boolean; rounds: number; issues: string[]; history: string[]; reason?: string | null }
 
 export type Usage = { input_tokens: number; output_tokens: number; cost_usd: number; latency_s: number }
 

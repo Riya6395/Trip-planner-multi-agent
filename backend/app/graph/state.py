@@ -48,6 +48,7 @@ class PlanState(TypedDict, total=False):
     revision: int  # rounds of fixes so far
     feedback: dict[str, list[str]]  # agent name -> what the critic wants fixed
     cost_cut: Annotated[list[str], operator.add]  # agents already asked to cut cost
+    locked: Annotated[list[str], operator.add]  # parts the user chose themselves (e.g. "hotel")
     history: Annotated[list[str], operator.add]  # one line per revision round
     next: str  # where the critic routes: a revise_* node or END
     best: dict  # fewest-issues version seen so far: {"round", "issues", "plan"}

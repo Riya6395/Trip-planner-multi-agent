@@ -3,7 +3,7 @@ from datetime import date, datetime
 from langgraph.graph import END
 
 from app.agents.budget import summarise
-from app.agents.critic import MAX_ROUNDS, cost_owner, critic_agent, find_issues, route_after_critic
+from app.agents.critic import MAX_ROUNDS, cost_owner, critic_agent, explain, find_issues, route_after_critic
 from app.models import DayPlan, FlightOption, HotelChoice, HotelOption
 from app.tools import travel
 from tests.conftest import GOA, state_for
@@ -149,3 +149,58 @@ def test_keeps_latest_version_when_it_is_not_worse():
     earlier = {"round": 0, "issues": find_issues(good_state(days=[day("rain", [BEACH])])), "plan": {}}
     out = critic_agent(good_state(revision=1, best=earlier))
     assert "days" not in out and out["review"].passed
+
+
+# --- one-line reason when the critic gives up ---
+
+
+def over(food=12000, activities=0, flights=16000, hotel=15000, budget=40000):
+    return summarise(budget, flights_inr=flights, hotel_inr=hotel, activities_inr=activities, food_inr=food)
+
+
+def test_no_reason_when_passed():
+    assert explain([], good_state(), 0) is None
+    assert critic_agent(good_state())["review"].reason is None
+
+
+def test_reported_case_flights_cut_user_chose_hotel_free_activities():
+    state = good_state(budget=over(budget=40500), cost_cut=["flight", "hotel"], locked=["hotel"])
+    out = critic_agent({**state, "revision": 1})
+    assert out["next"] == END and not out["review"].passed
+    assert out["review"].reason == (
+        "Over budget by ₹2,500: flights were already cut to the cheapest, you chose the hotel, "
+        "activities are free and food (₹12,000) can't be cut."
+    )
+
+
+def test_budget_reason_when_everything_was_cut():
+    state = good_state(budget=over(activities=2000), cost_cut=["flight", "hotel", "itinerary"])
+    assert explain(find_issues(state), state, 1) == (
+        "Over budget by ₹5,000: flights were already cut to the cheapest, the hotel was already cut, "
+        "paid activities were already swapped out and food (₹12,000) can't be cut."
+    )
+
+
+def test_reason_when_rounds_ran_out():
+    state = good_state(days=[day("rain", [BEACH])])
+    assert explain(find_issues(state), state, MAX_ROUNDS).endswith(
+        f"the critic used all {MAX_ROUNDS} revision rounds."
+    )
+
+
+def test_reason_for_rain_and_extra_issue_count():
+    state = good_state(days=[day("rain", [BEACH]), day(activities=[])])
+    issues = [i._replace(agent=None) for i in find_issues(state)]  # nothing fixable left
+    assert explain(issues, state, 1) == (
+        "2027-01-10: 'Baga Beach' is outdoor but rain is expected (+1 more): "
+        "there aren't enough indoor places for every rainy day."
+    )
+
+
+def test_approval_marks_users_hotel_as_locked():
+    from app.agents.approval import apply_decision
+    from app.tools import travel as t
+
+    hotels = t.search_hotels("Goa", GOA.start_date, GOA.end_date).hotels
+    out = apply_decision(good_state(hotel_options=hotels), {"hotel": "Colva Beach Retreat"})
+    assert out["locked"] == ["hotel"]

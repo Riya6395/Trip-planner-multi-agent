@@ -70,7 +70,11 @@ def critic_agent(state: PlanState) -> dict:
             restore, issues = best["plan"], best["issues"]
             history.append(f"Kept the round {best['round']} version: later revisions had more problems")
         review = CriticReview(
-            passed=not issues, rounds=rounds, issues=[i.message for i in issues], history=history
+            passed=not issues,
+            rounds=rounds,
+            issues=[i.message for i in issues],
+            history=history,
+            reason=explain(issues, state, rounds),
         )
         return {**restore, "review": review, "next": END}
 
@@ -92,6 +96,51 @@ def critic_agent(state: PlanState) -> dict:
         update["allocation"] = {**state["allocation"], key: max(0, spent - over)}
         update["cost_cut"] = [target]
     return update
+
+
+def _and(parts: list[str]) -> str:
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def _budget_blockers(state: PlanState) -> str:
+    b, cut, locked = state["budget"], state.get("cost_cut", []), state.get("locked", [])
+    parts = []
+    if "flight" in cut:
+        parts.append("flights were already cut to the cheapest")
+    if "hotel" in locked:
+        parts.append("you chose the hotel")
+    elif "hotel" in cut:
+        parts.append("the hotel was already cut")
+    if b.activities_inr == 0:
+        parts.append("activities are free")
+    elif "itinerary" in cut:
+        parts.append("paid activities were already swapped out")
+    parts.append(f"food (₹{b.food_inr:,}) can't be cut")
+    return _and(parts)
+
+
+def explain(issues: list[Issue], state: PlanState, rounds: int) -> str | None:
+    """One line for the user: the main problem left and why the critic could not fix it."""
+    if not issues:
+        return None
+    top = issues[0]
+    if rounds >= MAX_ROUNDS and any(i.agent for i in issues):
+        why = f"the critic used all {MAX_ROUNDS} revision rounds"
+    elif top.over_budget_by:
+        why = _budget_blockers(state)
+    elif "rain is expected" in top.message:
+        why = "there aren't enough indoor places for every rainy day"
+    elif "no activities" in top.message:
+        why = "there aren't enough places to fill every day"
+    elif "no flight" in top.message:
+        why = "no flight was available"
+    elif "no hotel" in top.message:
+        why = "no hotel was available"
+    else:
+        why = None
+    more = f" (+{len(issues) - 1} more)" if len(issues) > 1 else ""
+    text = top.message[0].upper() + top.message[1:] + more
+    return f"{text}: {why}." if why else f"{text}."
 
 
 def route_after_critic(state: PlanState) -> str:

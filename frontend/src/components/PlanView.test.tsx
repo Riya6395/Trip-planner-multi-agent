@@ -84,3 +84,14 @@ test('critic history and open issues are not listed, only the verdict', () => {
   expect(screen.queryByText(/sent flight agent back/)).not.toBeInTheDocument()
   expect(screen.queryByText('over budget by ₹2,500')).not.toBeInTheDocument()
 })
+
+test('a failed review shows its one-line reason', () => {
+  const reason = 'Over budget by ₹2,500: flights were already cut to the cheapest and you chose the hotel.'
+  render(<PlanView plan={{ ...PLAN, review: { passed: false, rounds: 1, history: [], issues: ['x'], reason } }} />)
+  expect(screen.getByText(reason)).toBeInTheDocument()
+})
+
+test('a passed review shows no reason line', () => {
+  render(<PlanView plan={{ ...PLAN, review: { passed: true, rounds: 0, history: [], issues: [], reason: 'stale' } }} />)
+  expect(screen.queryByText('stale')).not.toBeInTheDocument()
+})

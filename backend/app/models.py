@@ -131,6 +131,9 @@ class CriticReview(BaseModel):
     rounds: int = Field(description="How many times the critic sent work back")
     issues: list[str] = Field(default_factory=list, description="Problems still left in the final plan")
     history: list[str] = Field(default_factory=list, description="What each revision round asked for")
+    reason: str | None = Field(
+        None, description="One line: the main problem left and why it could not be fixed"
+    )
 
 
 class Usage(BaseModel):
