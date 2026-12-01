@@ -1,5 +1,6 @@
 import logging
 from collections.abc import AsyncIterator
+from contextlib import AsyncExitStack
 from typing import Annotated
 
 import psycopg
@@ -44,7 +45,12 @@ def parse(body: ParseIn, llm: Annotated[BaseChatModel, Depends(get_llm)]) -> Par
 
 
 async def get_tools() -> AsyncIterator[MCPTools]:
-    async with open_tools() as tools:
+    async with AsyncExitStack() as stack:
+        try:
+            tools = await stack.enter_async_context(open_tools())
+        except Exception as e:  # only startup failures; errors during planning are handled below
+            log.exception("tool server failed to start")
+            raise HTTPException(503, "Travel tools are unavailable right now. Try again shortly.") from e
         yield tools
 
 

@@ -41,9 +41,12 @@ docker compose up --build
 
 ```
 supervisor ──▶ flight ──┐
-           ├─▶ hotel ───┼─▶ itinerary (LLM) ─▶ budget
-           └─▶ weather ─┘
+           ├─▶ hotel ───┼─▶ itinerary (LLM) ─▶ budget ─▶ critic ─▶ done
+           └─▶ weather ─┘                        ▲          │
+                                                 └─ revise ◀┘  (flight / hotel / itinerary, max 2 rounds)
 ```
+The critic sends the top problem back to the one agent that owns it; every round is recorded in
+`plan.review.history`, and the loop never returns a plan worse than one it already had.
 Agents call travel tools only through an MCP server (`backend/app/tools/mcp_server.py`), backed by mock data
 for Goa, Tokyo, Paris and Dubai. Every warning in the plan says which agent raised it.
 

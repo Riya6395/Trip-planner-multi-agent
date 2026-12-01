@@ -55,6 +55,4 @@ async def budget_agent(state: PlanState, runtime: Runtime[Deps]) -> dict:
         warnings.append("Budget agent: total excludes missing flights")
     if hotel is None and n_days > 1:
         warnings.append("Budget agent: total excludes the hotel (none chosen)")
-    if not summary.within_budget:
-        warnings.append(f"Budget agent: {summary.suggestion}")
     return {"budget": summary, "warnings": warnings}

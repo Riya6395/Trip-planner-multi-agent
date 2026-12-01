@@ -29,6 +29,10 @@ def test_graph_shape():
         "weather",
         "itinerary",
         "budget",
+        "critic",
+        "revise_flight",
+        "revise_hotel",
+        "revise_itinerary",
         "__end__",
     }
     edges = {(e.source, e.target) for e in g.edges}
@@ -62,4 +66,58 @@ async def test_warnings_from_parallel_agents_are_all_kept(mcp_tools):
     )
     plan = await run_plan(monsoon_poor, mcp_tools, FakeLLM(DRAFT))
     sources = {w.split(":")[0].split(" (")[0] for w in plan.warnings}
-    assert {"Flight agent", "Hotel agent", "Weather agent", "Budget agent"} <= sources
+    assert {"Flight agent", "Hotel agent", "Weather agent"} <= sources
+    assert len(plan.warnings) == len(set(plan.warnings))  # repeats from revision rounds removed
+    assert not plan.review.passed and "over budget" in plan.review.issues[0]
+
+
+# --- critic loop ---
+
+INDOOR = ItineraryDraft(
+    days=[
+        DraftDay(places=["Basilica of Bom Jesus"]),
+        DraftDay(places=["Se Cathedral"]),
+        DraftDay(places=["Goa State Museum"]),
+        DraftDay(places=["Mangueshi Temple"]),
+    ]
+)
+EXPENSIVE = ItineraryDraft(
+    days=[
+        DraftDay(places=["Dudhsagar Falls Jeep Safari"]),
+        DraftDay(places=["Goan Cooking Class"]),
+        DraftDay(places=["Spice Plantation Tour"]),
+        DraftDay(places=["Baga Beach"]),
+    ]
+)
+
+
+async def test_clean_plan_passes_first_time(mcp_tools):
+    plan = await run_plan(GOA, mcp_tools, FakeLLM(DRAFT))
+    assert plan.review.passed and plan.review.rounds == 0 and plan.review.history == []
+
+
+async def test_rainy_outdoor_plan_is_sent_back_and_fixed(mcp_tools):
+    monsoon = GOA.model_copy(
+        update={"start_date": date(2027, 7, 1), "end_date": date(2027, 7, 4), "budget_inr": 200000}
+    )
+    llm = FakeLLM([DRAFT, INDOOR])  # first draft is all outdoor, second is indoor
+    plan = await run_plan(monsoon, mcp_tools, llm)
+    assert plan.review.passed and plan.review.rounds == 1
+    assert plan.review.history[0].startswith("Round 1: sent itinerary agent back")
+    assert "A reviewer rejected your last plan" in llm.calls[1][1][1]  # feedback reached the model
+    assert not any(a.outdoor for d in plan.days if d.weather == "rain" for a in d.activities)
+
+
+async def test_over_budget_is_cut_by_biggest_costs_in_turn(mcp_tools):
+    plan = await run_plan(GOA.model_copy(update={"budget_inr": 50000}), mcp_tools, FakeLLM(EXPENSIVE))
+    assert plan.review.passed and plan.review.rounds == 2
+    assert [h.split(":")[0] for h in plan.review.history] == ["Round 1", "Round 2"]
+    assert "flight agent" in plan.review.history[0] and "hotel agent" in plan.review.history[1]
+    assert plan.budget.within_budget
+
+
+async def test_stops_after_max_rounds_and_reports_what_is_left(mcp_tools):
+    paris = GOA.model_copy(update={"destination": "Paris", "travellers": 1, "budget_inr": 90000})
+    plan = await run_plan(paris, mcp_tools, FakeLLM(DRAFT))
+    assert plan.review.rounds == 2 and not plan.review.passed
+    assert any("over budget" in i for i in plan.review.issues)

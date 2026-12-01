@@ -43,3 +43,52 @@ async def test_passes_timeout_to_client():
 
     assert await MCPTools(Recorder(), timeout_s=5).call("x", a=1) == {"ok": True}
     assert seen == {"name": "x", "args": {"a": 1}, "timeout": 5}
+
+
+# --- retries (phase 4) ---
+
+
+class Flaky:
+    """Fails with a transport error `failures` times, then succeeds."""
+
+    def __init__(self, failures, result=None):
+        self.failures, self.attempts = failures, 0
+        self.result = result or SimpleNamespace(is_error=False, structured_content={"ok": True}, content=[])
+
+    async def call_tool(self, *a, **k):
+        self.attempts += 1
+        if self.attempts <= self.failures:
+            raise ConnectionError
+        return self.result
+
+
+async def test_retries_once_after_a_transport_glitch():
+    client = Flaky(failures=1)
+    assert await MCPTools(client, retries=1, backoff_s=0).call("x") == {"ok": True}
+    assert client.attempts == 2
+
+
+async def test_gives_up_after_all_retries():
+    client = Flaky(failures=5)
+    with pytest.raises(ToolCallError, match="unreachable \\(ConnectionError\\)"):
+        await MCPTools(client, retries=2, backoff_s=0).call("x")
+    assert client.attempts == 3
+
+
+async def test_tool_errors_are_never_retried():
+    error = SimpleNamespace(
+        is_error=True, content=[SimpleNamespace(text="No data for 'X'")], structured_content=None
+    )
+    client = Flaky(failures=0, result=error)
+    with pytest.raises(ToolCallError, match="No data"):
+        await MCPTools(client, retries=3, backoff_s=0).call("x")
+    assert client.attempts == 1
+
+
+async def test_defaults_come_from_settings(monkeypatch):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "tool_retries", 4)
+    monkeypatch.setattr(settings, "tool_timeout_s", 3)
+    tools = MCPTools(Flaky(0))
+    assert (tools.retries, tools.timeout_s) == (4, 3)

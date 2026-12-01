@@ -48,6 +48,7 @@ Rows **2, 6, 10, 11** are what make this stand out from tutorial projects — mo
 | **Weather** (A2A service later) | Daily forecast; flags rainy days | `get_weather` (MCP) → OpenWeather later |
 | **Itinerary** | LLM arranges real places into days; code drops invented places, falls back to rules if the LLM fails | `search_places` (MCP) + LLM |
 | **Budget** | Totals flights, hotel, activities, food; says what to cut if over | none (uses supervisor's city info) |
+| **Critic** | Checks missing flights/hotel, over budget, outdoor-on-rain, empty days. Sends the top problem back to the one agent that owns it, with feedback and a tightened budget for that part. Max 2 rounds; keeps the best version if a revision made things worse | none (rules) |
 
 Design rule: **LLM only where judgement is needed** (parsing, itinerary). Picking the cheapest/best option is plain code — cheaper, faster, testable.
 | **Critic** | Checks dates, budget, grounding, clashes; sends work back | other agents' outputs |

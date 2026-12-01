@@ -1,17 +1,22 @@
 class FakeLLM:
-    """Stands in for a chat model: returns a fixed structured result and records the prompt."""
+    """Stands in for a chat model.
+
+    result: returned on every call; a list is returned one item per call (for multi-round tests).
+    error: raised instead. messages / calls: what the model was sent.
+    """
 
     def __init__(self, result=None, error: Exception | None = None):
-        self.result, self.error, self.messages = result, error, None
+        self.result, self.error, self.messages, self.calls = result, error, None, []
 
     def with_structured_output(self, schema):
         return self
 
     def invoke(self, messages):
         self.messages = messages
+        self.calls.append(messages)
         if self.error:
             raise self.error
-        return self.result
+        return self.result.pop(0) if isinstance(self.result, list) else self.result
 
     async def ainvoke(self, messages):
         return self.invoke(messages)

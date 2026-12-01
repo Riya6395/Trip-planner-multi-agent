@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     data_source: Literal["mock", "real"] = "mock"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:4b"
+    llm_timeout_s: float = 90  # a stuck model call fails instead of hanging the request
+    tool_timeout_s: float = 20
+    tool_retries: int = 1  # extra attempts when the tool server is unreachable or times out
 
 
 settings = Settings()

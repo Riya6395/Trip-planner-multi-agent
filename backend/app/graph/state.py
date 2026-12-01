@@ -4,7 +4,16 @@ from typing import Annotated, Any, Protocol, TypedDict
 
 from langchain_core.language_models import BaseChatModel
 
-from app.models import BudgetSummary, CityInfo, DayPlan, DayWeather, FlightOption, HotelChoice, TripRequest
+from app.models import (
+    BudgetSummary,
+    CityInfo,
+    CriticReview,
+    DayPlan,
+    DayWeather,
+    FlightOption,
+    HotelChoice,
+    TripRequest,
+)
 
 
 class Tools(Protocol):
@@ -32,3 +41,11 @@ class PlanState(TypedDict, total=False):
     days: list[DayPlan]
     budget: BudgetSummary
     warnings: Annotated[list[str], operator.add]
+    # Critic loop
+    revision: int  # rounds of fixes so far
+    feedback: dict[str, list[str]]  # agent name -> what the critic wants fixed
+    cost_cut: Annotated[list[str], operator.add]  # agents already asked to cut cost
+    history: Annotated[list[str], operator.add]  # one line per revision round
+    next: str  # where the critic routes: a revise_* node or END
+    best: dict  # fewest-issues version seen so far: {"round", "issues", "plan"}
+    review: CriticReview

@@ -32,3 +32,8 @@ def test_same_instance_is_reused():
 def test_picks_up_changed_settings_after_cache_clear(monkeypatch):
     monkeypatch.setattr(settings, "ollama_model", "other-model")
     assert llm_module.get_llm().model == "other-model"
+
+
+def test_has_request_timeout(monkeypatch):
+    monkeypatch.setattr(settings, "llm_timeout_s", 12)
+    assert llm_module.get_llm().client_kwargs == {"timeout": 12}

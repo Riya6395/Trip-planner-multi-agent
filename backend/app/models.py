@@ -124,6 +124,13 @@ class BudgetSummary(BaseModel):
     suggestion: str | None = None
 
 
+class CriticReview(BaseModel):
+    passed: bool = Field(description="True when the critic found no problems")
+    rounds: int = Field(description="How many times the critic sent work back")
+    issues: list[str] = Field(default_factory=list, description="Problems still left in the final plan")
+    history: list[str] = Field(default_factory=list, description="What each revision round asked for")
+
+
 class TripPlan(BaseModel):
     request: TripRequest
     outbound: FlightOption | None = None
@@ -132,4 +139,5 @@ class TripPlan(BaseModel):
     weather: list[DayWeather] = Field(default_factory=list)
     days: list[DayPlan] = Field(default_factory=list)
     budget: BudgetSummary | None = None
+    review: CriticReview | None = None
     warnings: list[str] = Field(default_factory=list)

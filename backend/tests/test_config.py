@@ -30,3 +30,8 @@ def test_invalid_data_source_is_rejected(monkeypatch):
     monkeypatch.setenv("DATA_SOURCE", "live")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_failure_handling_defaults():
+    s = Settings(_env_file=None)
+    assert (s.llm_timeout_s, s.tool_timeout_s, s.tool_retries) == (90, 20, 1)

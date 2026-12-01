@@ -64,7 +64,8 @@ async def test_agent_warns_about_missing_parts():
     ]
 
 
-async def test_agent_warns_when_over_budget():
+async def test_agent_leaves_over_budget_to_the_critic():
     small = GOA.model_copy(update={"budget_inr": 20000})
     out = await budget_agent(full_state(request=small), None)
-    assert not out["budget"].within_budget and out["warnings"][0].startswith("Budget agent: Over budget")
+    assert not out["budget"].within_budget and out["budget"].suggestion.startswith("Over budget")
+    assert out["warnings"] == []  # the critic reports it (and tries to fix it)

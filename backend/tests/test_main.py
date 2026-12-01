@@ -178,3 +178,26 @@ def test_plan_hides_unexpected_errors(plan_deps, monkeypatch):
     monkeypatch.setattr("app.main.run_plan", broken)
     res = client.post("/api/plan", json=GOA_BODY)
     assert res.status_code == 500 and "internal detail" not in res.text
+
+
+def test_plan_returns_503_when_tool_server_cannot_start(monkeypatch):
+    from contextlib import asynccontextmanager
+
+    @asynccontextmanager
+    async def broken_tools():
+        raise OSError("cannot spawn")
+        yield
+
+    monkeypatch.setattr("app.main.open_tools", broken_tools)
+    app.dependency_overrides[get_llm] = lambda: FakeLLM()
+    try:
+        res = client.post("/api/plan", json=GOA_BODY)
+    finally:
+        app.dependency_overrides.clear()
+    assert res.status_code == 503 and "unavailable" in res.json()["detail"]
+    assert "spawn" not in res.text
+
+
+def test_plan_includes_critic_review(plan_deps):
+    body = client.post("/api/plan", json=GOA_BODY).json()
+    assert body["review"]["passed"] in (True, False) and "history" in body["review"]
