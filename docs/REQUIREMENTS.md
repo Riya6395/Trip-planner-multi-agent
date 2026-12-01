@@ -41,12 +41,15 @@ Rows **2, 6, 10, 11** are what make this stand out from tutorial projects — mo
 
 | Agent | Job | Tools |
 |---|---|---|
-| **Supervisor** | Parses the request into `TripRequest`, routes work, merges results | none |
-| **Flight** | 2–3 flight options inside budget | Amadeus test API (MCP) |
-| **Hotel** | Stays near the planned sights, within budget | Amadeus hotels (MCP) |
-| **Weather** (A2A service) | Forecast / climate; flags rainy days | OpenWeather |
-| **Itinerary** | Day-by-day plan grouped by area | Google Places / Maps (MCP) |
-| **Budget** | Totals costs, currency, what to cut if over | currency API |
+| **Parser** (front of Supervisor) | Free text → `TripRequest`, one follow-up question if info is missing | LLM |
+| **Supervisor** | Checks the destination is supported, splits budget (40% flights / 35% hotel / 25% daily), fans out | `get_city_info` (MCP) |
+| **Flight** | Outbound + return: fewest stops, then cheapest, within flight budget | `search_flights` (MCP) → Amadeus later |
+| **Hotel** | Best-rated hotel within hotel budget; rooms = ⌈travellers/2⌉ | `search_hotels` (MCP) → Amadeus later |
+| **Weather** (A2A service later) | Daily forecast; flags rainy days | `get_weather` (MCP) → OpenWeather later |
+| **Itinerary** | LLM arranges real places into days; code drops invented places, falls back to rules if the LLM fails | `search_places` (MCP) + LLM |
+| **Budget** | Totals flights, hotel, activities, food; says what to cut if over | none (uses supervisor's city info) |
+
+Design rule: **LLM only where judgement is needed** (parsing, itinerary). Picking the cheapest/best option is plain code — cheaper, faster, testable.
 | **Critic** | Checks dates, budget, grounding, clashes; sends work back | other agents' outputs |
 
 ## 3. Functional requirements (kept small on purpose)

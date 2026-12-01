@@ -1,0 +1,38 @@
+{
+  "city": "Tokyo", "country": "Japan", "currency": "JPY", "airport": "NRT",
+  "aliases": ["tokyo", "japan"],
+  "food_per_day_inr": 4000,
+  "flights": [
+    {"airline": "Japan Airlines", "code": "JL", "number": 7067, "depart": "21:40", "duration_min": 600, "stops": 1, "price_inr": 38500},
+    {"airline": "Singapore Airlines", "code": "SQ", "number": 523, "depart": "23:55", "duration_min": 735, "stops": 1, "price_inr": 34200},
+    {"airline": "Air India", "code": "AI", "number": 306, "depart": "20:30", "duration_min": 560, "stops": 1, "price_inr": 31900},
+    {"airline": "Thai Airways", "code": "TG", "number": 330, "depart": "01:10", "duration_min": 810, "stops": 1, "price_inr": 27800}
+  ],
+  "hotels": [
+    {"name": "Park Hyatt Tokyo", "area": "Shinjuku", "rating": 4.8, "price_per_night_inr": 62000},
+    {"name": "Hotel Gracery Shinjuku", "area": "Shinjuku", "rating": 4.3, "price_per_night_inr": 11500},
+    {"name": "Richmond Hotel Asakusa", "area": "Asakusa", "rating": 4.4, "price_per_night_inr": 8900},
+    {"name": "Shibuya Stream Excel Hotel", "area": "Shibuya", "rating": 4.5, "price_per_night_inr": 16800},
+    {"name": "Khaosan Tokyo Origami", "area": "Asakusa", "rating": 4.2, "price_per_night_inr": 3100}
+  ],
+  "places": [
+    {"name": "Senso-ji Temple", "area": "Asakusa", "category": "temple", "tags": ["temple", "culture", "history"], "cost_inr": 0, "hours": 1.5, "outdoor": true},
+    {"name": "Tokyo Skytree", "area": "Asakusa", "category": "views", "tags": ["views", "landmark"], "cost_inr": 1900, "hours": 1.5, "outdoor": false},
+    {"name": "Meiji Jingu Shrine", "area": "Harajuku", "category": "temple", "tags": ["temple", "shrine", "nature", "culture"], "cost_inr": 0, "hours": 1.5, "outdoor": true},
+    {"name": "Takeshita Street", "area": "Harajuku", "category": "shopping", "tags": ["shopping", "street food", "food"], "cost_inr": 0, "hours": 1.5, "outdoor": true},
+    {"name": "Shibuya Crossing and Sky", "area": "Shibuya", "category": "views", "tags": ["views", "landmark", "nightlife"], "cost_inr": 1300, "hours": 1.5, "outdoor": true},
+    {"name": "teamLab Planets", "area": "Toyosu", "category": "museum", "tags": ["museum", "art", "digital art"], "cost_inr": 2200, "hours": 2, "outdoor": false},
+    {"name": "Tokyo National Museum", "area": "Ueno", "category": "museum", "tags": ["museum", "history", "art", "culture"], "cost_inr": 600, "hours": 2.5, "outdoor": false},
+    {"name": "Ueno Park", "area": "Ueno", "category": "nature", "tags": ["park", "nature", "walking"], "cost_inr": 0, "hours": 1.5, "outdoor": true},
+    {"name": "Tsukiji Outer Market", "area": "Ginza", "category": "food", "tags": ["food", "market", "street food"], "cost_inr": 1500, "hours": 2, "outdoor": true},
+    {"name": "Akihabara Electric Town", "area": "Akihabara", "category": "shopping", "tags": ["shopping", "anime", "gaming", "electronics"], "cost_inr": 0, "hours": 2.5, "outdoor": false},
+    {"name": "Shinjuku Gyoen Garden", "area": "Shinjuku", "category": "nature", "tags": ["park", "garden", "nature"], "cost_inr": 280, "hours": 2, "outdoor": true},
+    {"name": "Omoide Yokocho Food Alley", "area": "Shinjuku", "category": "food", "tags": ["food", "nightlife", "street food"], "cost_inr": 1800, "hours": 1.5, "outdoor": false}
+  ],
+  "climate": {
+    "1": {"temp_c": 6, "rain_chance": 0.15}, "2": {"temp_c": 7, "rain_chance": 0.2}, "3": {"temp_c": 10, "rain_chance": 0.3},
+    "4": {"temp_c": 15, "rain_chance": 0.35}, "5": {"temp_c": 20, "rain_chance": 0.35}, "6": {"temp_c": 23, "rain_chance": 0.55},
+    "7": {"temp_c": 27, "rain_chance": 0.45}, "8": {"temp_c": 28, "rain_chance": 0.35}, "9": {"temp_c": 24, "rain_chance": 0.5},
+    "10": {"temp_c": 19, "rain_chance": 0.35}, "11": {"temp_c": 14, "rain_chance": 0.2}, "12": {"temp_c": 9, "rain_chance": 0.15}
+  }
+}

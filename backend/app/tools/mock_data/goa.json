@@ -1,0 +1,38 @@
+{
+  "city": "Goa", "country": "India", "currency": "INR", "airport": "GOI",
+  "aliases": ["goa", "north goa", "south goa", "panaji", "panjim"],
+  "food_per_day_inr": 1500,
+  "flights": [
+    {"airline": "IndiGo", "code": "6E", "number": 6411, "depart": "06:10", "duration_min": 75, "stops": 0, "price_inr": 4200},
+    {"airline": "Air India", "code": "AI", "number": 2853, "depart": "11:45", "duration_min": 80, "stops": 0, "price_inr": 5100},
+    {"airline": "Akasa Air", "code": "QP", "number": 1327, "depart": "17:30", "duration_min": 75, "stops": 0, "price_inr": 3900},
+    {"airline": "SpiceJet", "code": "SG", "number": 3011, "depart": "20:15", "duration_min": 165, "stops": 1, "price_inr": 3300}
+  ],
+  "hotels": [
+    {"name": "Taj Fort Aguada Resort", "area": "Candolim", "rating": 4.8, "price_per_night_inr": 18500},
+    {"name": "The Park Calangute", "area": "Calangute", "rating": 4.3, "price_per_night_inr": 7800},
+    {"name": "Panjim Inn Heritage", "area": "Panaji", "rating": 4.4, "price_per_night_inr": 4600},
+    {"name": "Colva Beach Retreat", "area": "Colva", "rating": 4.0, "price_per_night_inr": 3200},
+    {"name": "Zostel Goa Anjuna", "area": "Anjuna", "rating": 4.1, "price_per_night_inr": 1400}
+  ],
+  "places": [
+    {"name": "Baga Beach", "area": "Calangute", "category": "beach", "tags": ["beach", "nightlife", "water sports"], "cost_inr": 0, "hours": 3, "outdoor": true},
+    {"name": "Fort Aguada", "area": "Candolim", "category": "history", "tags": ["fort", "history", "views"], "cost_inr": 50, "hours": 1.5, "outdoor": true},
+    {"name": "Basilica of Bom Jesus", "area": "Old Goa", "category": "church", "tags": ["church", "history", "heritage", "architecture"], "cost_inr": 0, "hours": 1, "outdoor": false},
+    {"name": "Se Cathedral", "area": "Old Goa", "category": "church", "tags": ["church", "history", "architecture"], "cost_inr": 0, "hours": 1, "outdoor": false},
+    {"name": "Fontainhas Latin Quarter Walk", "area": "Panaji", "category": "culture", "tags": ["culture", "architecture", "walking", "photography"], "cost_inr": 0, "hours": 2, "outdoor": true},
+    {"name": "Goa State Museum", "area": "Panaji", "category": "museum", "tags": ["museum", "history", "culture"], "cost_inr": 20, "hours": 1.5, "outdoor": false},
+    {"name": "Anjuna Flea Market", "area": "Anjuna", "category": "shopping", "tags": ["shopping", "market"], "cost_inr": 0, "hours": 2, "outdoor": true},
+    {"name": "Dudhsagar Falls Jeep Safari", "area": "Mollem", "category": "nature", "tags": ["nature", "waterfall", "adventure"], "cost_inr": 3000, "hours": 6, "outdoor": true},
+    {"name": "Spice Plantation Tour", "area": "Ponda", "category": "nature", "tags": ["nature", "food", "culture"], "cost_inr": 900, "hours": 3, "outdoor": true},
+    {"name": "Palolem Beach", "area": "Canacona", "category": "beach", "tags": ["beach", "relaxing", "kayaking"], "cost_inr": 0, "hours": 3, "outdoor": true},
+    {"name": "Mangueshi Temple", "area": "Ponda", "category": "temple", "tags": ["temple", "culture", "architecture"], "cost_inr": 0, "hours": 1, "outdoor": false},
+    {"name": "Goan Cooking Class", "area": "Panaji", "category": "food", "tags": ["food", "cooking", "culture"], "cost_inr": 2500, "hours": 3, "outdoor": false}
+  ],
+  "climate": {
+    "1": {"temp_c": 27, "rain_chance": 0.02}, "2": {"temp_c": 27, "rain_chance": 0.02}, "3": {"temp_c": 29, "rain_chance": 0.03},
+    "4": {"temp_c": 30, "rain_chance": 0.05}, "5": {"temp_c": 31, "rain_chance": 0.15}, "6": {"temp_c": 28, "rain_chance": 0.85},
+    "7": {"temp_c": 27, "rain_chance": 0.9}, "8": {"temp_c": 27, "rain_chance": 0.85}, "9": {"temp_c": 27, "rain_chance": 0.6},
+    "10": {"temp_c": 29, "rain_chance": 0.2}, "11": {"temp_c": 29, "rain_chance": 0.05}, "12": {"temp_c": 28, "rain_chance": 0.02}
+  }
+}

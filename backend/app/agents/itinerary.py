@@ -1,0 +1,145 @@
+"""Itinerary agent: the LLM arranges real places into days; code checks every name against tool results."""
+
+from datetime import date, timedelta
+
+from langgraph.runtime import Runtime
+from pydantic import BaseModel, Field
+
+from app.graph.state import Deps, PlanState
+from app.models import DayPlan, DayWeather, Place, PlaceSearch
+from app.tools.client import ToolCallError
+
+MAX_PER_DAY = 4
+FALLBACK_PER_DAY = 3
+
+
+class DraftDay(BaseModel):
+    places: list[str] = Field(description="Exact place names from the list, in visiting order")
+    note: str = Field("", description="One short sentence about the day")
+
+
+class ItineraryDraft(BaseModel):
+    days: list[DraftDay]
+
+
+SYSTEM = """You plan day-by-day travel itineraries.
+Rules:
+- Return exactly {n} days, in order.
+- Use ONLY place names from the list, copied exactly. Never invent places.
+- 2 or 3 places per day; never repeat a place.
+- Keep each day in one or two nearby areas.
+- On rainy days choose indoor places.
+- Prefer places marked [match]: they fit the traveller's interests."""
+
+
+def build_prompt(
+    days: list[date], weather: dict[date, str], places: list[Place], interests: list[str]
+) -> str:
+    day_lines = [
+        f"Day {i + 1}: {d.isoformat()}, {weather.get(d, 'unknown weather')}" for i, d in enumerate(days)
+    ]
+    place_lines = [
+        f"- {p.name} | {p.area} | {p.category} | {'outdoor' if p.outdoor else 'indoor'} | ₹{p.cost_inr}"
+        + (" | [match]" if p.matches_interests else "")
+        for p in places
+    ]
+    return "\n".join(
+        [
+            f"Interests: {', '.join(interests) or 'none given'}",
+            "",
+            "Days:",
+            *day_lines,
+            "",
+            "Places:",
+            *place_lines,
+        ]
+    )
+
+
+def ground(
+    draft: ItineraryDraft, days: list[date], weather: dict[date, str], places: list[Place], travellers: int
+) -> tuple[list[DayPlan], list[str]]:
+    """Turn the model's draft into DayPlans using only real places. Returns plans and warnings."""
+    by_name = {p.name.lower(): p for p in places}
+    used: set[str] = set()
+    plans, warnings = [], []
+    for i, day in enumerate(days):
+        draft_day = draft.days[i] if i < len(draft.days) else None  # match by position; ignore model's dates
+        picks: list[Place] = []
+        for name in draft_day.places if draft_day else []:
+            p = by_name.get(name.strip().lower())
+            if p is None:
+                warnings.append(f"Itinerary agent: dropped '{name}' (not in place search results)")
+            elif p.name not in used and len(picks) < MAX_PER_DAY:
+                picks.append(p)
+                used.add(p.name)
+        if not picks:
+            picks = _fallback_day(places, used, weather.get(day) == "rain")
+            used.update(p.name for p in picks)
+            warnings.append(f"Itinerary agent: day {i + 1} filled by rules (model gave no usable places)")
+        if weather.get(day) == "rain":
+            warnings += [f"Itinerary agent: outdoor '{p.name}' on rainy {day}" for p in picks if p.outdoor]
+        note = draft_day.note if draft_day else ""
+        plans.append(_day_plan(day, weather, picks, travellers, note))
+    return plans, warnings
+
+
+def _fallback_day(places: list[Place], used: set[str], rainy: bool) -> list[Place]:
+    # Interest matches first; indoor first on rainy days; then stay in the first pick's area.
+    pool = [p for p in places if p.name not in used]
+    pool.sort(key=lambda p: (not p.matches_interests, rainy and p.outdoor))
+    if not pool:
+        return []
+    first = pool[0]
+    rest = sorted(
+        pool[1:], key=lambda p: (p.area != first.area, not p.matches_interests, rainy and p.outdoor)
+    )
+    return [first, *rest[: FALLBACK_PER_DAY - 1]]
+
+
+def rule_based_plan(
+    days: list[date], weather: dict[date, str], places: list[Place], travellers: int
+) -> list[DayPlan]:
+    used: set[str] = set()
+    plans = []
+    for day in days:
+        picks = _fallback_day(places, used, weather.get(day) == "rain")
+        used.update(p.name for p in picks)
+        plans.append(_day_plan(day, weather, picks, travellers, ""))
+    return plans
+
+
+def _day_plan(day: date, weather: dict[date, str], picks: list[Place], travellers: int, note: str) -> DayPlan:
+    return DayPlan(
+        date=day,
+        weather=weather.get(day, "unknown"),
+        activities=picks,
+        cost_inr=sum(p.cost_inr for p in picks) * travellers,
+        note=note,
+    )
+
+
+async def itinerary_agent(state: PlanState, runtime: Runtime[Deps]) -> dict:
+    r = state["request"]
+    days = [r.start_date + timedelta(days=i) for i in range((r.end_date - r.start_date).days + 1)]
+    weather = {w.date: w.condition for w in state.get("weather", []) if isinstance(w, DayWeather)}
+    try:
+        raw = await runtime.context.tools.call(
+            "search_places", city=state["city"].city, interests=r.interests
+        )
+    except ToolCallError as e:
+        return {"days": [], "warnings": [f"Itinerary agent: {e}"]}
+    places = PlaceSearch.model_validate(raw).places
+
+    try:
+        draft = await runtime.context.llm.with_structured_output(ItineraryDraft).ainvoke(
+            [
+                ("system", SYSTEM.format(n=len(days))),
+                ("human", build_prompt(days, weather, places, r.interests)),
+            ]
+        )
+    except Exception as e:  # noqa: BLE001 - any model failure (down, bad output) falls back to rules
+        plan = rule_based_plan(days, weather, places, r.travellers)
+        return {"days": plan, "warnings": [f"Itinerary agent: model failed ({type(e).__name__}), used rules"]}
+    plan, warnings = ground(draft, days, weather, places, r.travellers)
+    return {"days": plan, "warnings": warnings}

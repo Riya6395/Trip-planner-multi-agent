@@ -1,4 +1,5 @@
 import logging
+from collections.abc import AsyncIterator
 from typing import Annotated
 
 import psycopg
@@ -8,8 +9,10 @@ from pydantic import BaseModel, Field
 
 from app.agents.parser import parse_request
 from app.config import settings
+from app.graph.build import run_plan
 from app.llm import get_llm
-from app.models import ParseResult, TripRequest
+from app.models import REQUIRED, ParseResult, TripPlan, TripRequest
+from app.tools.client import MCPTools, open_tools
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="Trip Planner Multi-Agent")
@@ -38,3 +41,26 @@ def parse(body: ParseIn, llm: Annotated[BaseChatModel, Depends(get_llm)]) -> Par
     except Exception as e:  # model down, or output that fails validation
         log.exception("parser failed")
         raise HTTPException(502, "The language model could not read that request. Try again.") from e
+
+
+async def get_tools() -> AsyncIterator[MCPTools]:
+    async with open_tools() as tools:
+        yield tools
+
+
+@app.post("/api/plan")
+async def plan(
+    request: TripRequest,
+    llm: Annotated[BaseChatModel, Depends(get_llm)],
+    tools: Annotated[MCPTools, Depends(get_tools)],
+) -> TripPlan:
+    missing = [f for f in REQUIRED if getattr(request, f) is None]
+    if missing:
+        raise HTTPException(422, f"Missing: {', '.join(missing)}. Use /api/parse to fill them in first.")
+    if request.end_date < request.start_date:
+        raise HTTPException(422, "end_date is before start_date")
+    try:
+        return await run_plan(request, tools, llm)
+    except Exception as e:  # agents handle tool/model failures; this is for bugs we did not expect
+        log.exception("planning failed")
+        raise HTTPException(500, "Planning failed. Try again.") from e

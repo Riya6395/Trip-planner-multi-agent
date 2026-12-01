@@ -1,12 +1,14 @@
+from datetime import date
+
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
 from app.config import settings
 from app.llm import get_llm
-from app.main import app
+from app.main import app, get_tools
 from app.models import TripRequest
-from tests.fakes import FakeLLM
+from tests.fakes import FakeLLM, FakeTools
 
 client = TestClient(app)
 
@@ -106,3 +108,73 @@ def test_parse_returns_502_when_model_fails(llm):
     res = client.post("/api/parse", json={"message": "Dubai trip"})
     assert res.status_code == 502
     assert "ollama" not in res.text  # internal error details are not leaked to the user
+
+
+# --- /api/plan ---
+
+GOA_BODY = {
+    "destination": "Goa",
+    "start_date": "2027-01-10",
+    "end_date": "2027-01-13",
+    "travellers": 2,
+    "budget_inr": 100000,
+    "interests": ["beaches"],
+}
+
+
+@pytest.fixture
+def plan_deps():
+    from app.tools import travel
+
+    tools = FakeTools(
+        results={
+            "get_city_info": travel.get_city_info("Goa").model_dump(mode="json"),
+            "search_flights": travel.search_flights("Hyderabad", "Goa", date(2027, 1, 10)).model_dump(
+                mode="json"
+            ),
+            "search_hotels": travel.search_hotels("Goa", date(2027, 1, 10), date(2027, 1, 13)).model_dump(
+                mode="json"
+            ),
+            "get_weather": travel.get_weather("Goa", date(2027, 1, 10), date(2027, 1, 13)).model_dump(
+                mode="json"
+            ),
+            "search_places": travel.search_places("Goa", ["beaches"]).model_dump(mode="json"),
+        }
+    )
+    fake_llm = FakeLLM(error=ValueError("no model in tests"))  # itinerary falls back to rules
+
+    async def fake_tools():
+        yield tools
+
+    app.dependency_overrides[get_tools] = fake_tools
+    app.dependency_overrides[get_llm] = lambda: fake_llm
+    yield tools
+    app.dependency_overrides.clear()
+
+
+def test_plan_returns_full_trip_plan(plan_deps):
+    res = client.post("/api/plan", json=GOA_BODY)
+    assert res.status_code == 200
+    body = res.json()
+    assert body["outbound"]["source"] == "mock:flights" and body["hotel"]["nights"] == 3
+    assert len(body["days"]) == 4 and body["budget"]["within_budget"] is True
+
+
+def test_plan_rejects_incomplete_request(plan_deps):
+    res = client.post("/api/plan", json={"destination": "Goa"})
+    assert res.status_code == 422 and "start_date, end_date, budget_inr" in res.json()["detail"]
+    assert plan_deps.calls == []  # no agent ran
+
+
+def test_plan_rejects_reversed_dates(plan_deps):
+    res = client.post("/api/plan", json={**GOA_BODY, "end_date": "2027-01-01"})
+    assert res.status_code == 422 and "before" in res.json()["detail"]
+
+
+def test_plan_hides_unexpected_errors(plan_deps, monkeypatch):
+    async def broken(*a, **k):
+        raise RuntimeError("internal detail")
+
+    monkeypatch.setattr("app.main.run_plan", broken)
+    res = client.post("/api/plan", json=GOA_BODY)
+    assert res.status_code == 500 and "internal detail" not in res.text
