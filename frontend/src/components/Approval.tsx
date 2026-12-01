@@ -1,24 +1,16 @@
 import { useState } from 'react'
 import { inr } from '../format'
-import type { Approval as ApprovalData, Flight } from '../types'
-
-function FlightLine({ label, f }: { label: string; f: Flight | null }) {
-  if (!f) return <p className="text-sm text-amber-700">{label}: no flight found</p>
-  const time = f.depart.slice(11, 16)
-  return (
-    <p className="text-sm">
-      <span className="font-medium">{label}:</span> {f.airline} {f.flight_no}, {f.depart.slice(0, 10)} {time},{' '}
-      {f.stops ? `${f.stops} stop` : 'non-stop'}, {inr(f.price_inr)} per person
-    </p>
-  )
-}
+import type { Approval as ApprovalData } from '../types'
+import { Flights } from './Flights'
 
 export function Approval({
   approval,
+  travellers,
   onDecide,
   busy,
 }: {
   approval: ApprovalData
+  travellers: number
   onDecide: (hotel: string | null) => void
   busy?: boolean
 }) {
@@ -28,11 +20,10 @@ export function Approval({
   const nights = approval.hotel?.nights ?? 0
 
   return (
-    <section className="flex flex-col gap-3 rounded-xl border-2 border-emerald-400 bg-white p-4">
+    <section className="flex flex-col gap-3 rounded-xl border-2 border-emerald-500/60 bg-slate-900 p-4">
       <h2 className="font-semibold">Check flights and hotel</h2>
-      <FlightLine label="Outbound" f={approval.outbound} />
-      <FlightLine label="Return" f={approval.inbound} />
-      <p className="text-sm text-slate-600">
+      <Flights outbound={approval.outbound} inbound={approval.inbound} travellers={travellers} />
+      <p className="text-sm text-slate-400">
         Weather: {rainy ? `${rainy} rainy day(s); indoor plans will be used then` : 'dry all trip'}
       </p>
       {approval.hotel_options.length > 0 && (
@@ -46,10 +37,11 @@ export function Approval({
                 value={h.name}
                 checked={choice === h.name}
                 onChange={() => setChoice(h.name)}
+                className="accent-emerald-500"
               />
               <span>
                 {h.name} · {h.area} · ★{h.rating} · {inr(h.price_per_night_inr)}/night
-                {h.name === current && <span className="ml-1 text-emerald-700">(agent's pick)</span>}
+                {h.name === current && <span className="ml-1 text-emerald-400">(agent's pick)</span>}
               </span>
             </label>
           ))}
@@ -58,7 +50,7 @@ export function Approval({
       <button
         onClick={() => onDecide(choice === current ? null : choice)}
         disabled={busy}
-        className="self-start rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
+        className="self-start rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-40"
       >
         Approve and build itinerary
       </button>

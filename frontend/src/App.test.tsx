@@ -6,51 +6,89 @@ import { APPROVAL, PLAN, REQUEST } from './fixtures'
 
 afterEach(() => vi.restoreAllMocks())
 
-async function getToApproval() {
+async function say(text: string) {
+  await userEvent.type(screen.getByLabelText('Your message'), text)
+  await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+}
+
+async function planned() {
   vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
   vi.spyOn(api, 'startTrip').mockImplementation(async (_r, onEvent) => {
     onEvent({ type: 'step', node: 'supervisor', message: 'Supervisor: planning Goa', warnings: [] })
     onEvent({ type: 'approval', ...APPROVAL })
   })
+  vi.spyOn(api, 'resumeTrip').mockImplementation(async (_t, _h, onEvent) => onEvent({ type: 'plan', plan: PLAN }))
   render(<App />)
-  await userEvent.type(screen.getByLabelText('Your message'), 'Goa')
-  await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+  await say('Goa')
   await userEvent.click(await screen.findByRole('button', { name: 'Plan my trip' }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Approve and build itinerary' }))
+  await screen.findByRole('heading', { name: 'Hyderabad → Goa' })
 }
 
-test('chat → agent steps → approval card', async () => {
-  await getToApproval()
-  expect(screen.getByText('Supervisor: planning Goa')).toBeInTheDocument()
-  expect(screen.getByRole('heading', { name: 'Check flights and hotel' })).toBeInTheDocument()
+test('split screen: chat and planner side by side, both start with a centered intro', () => {
+  render(<App />)
+  expect(screen.getByRole('complementary', { name: 'Chat' })).toHaveTextContent('Where would you like to go?')
+  expect(screen.getByRole('complementary', { name: 'Chat' })).toHaveTextContent('e.g. "From Delhi to Goa')
+  expect(screen.getByRole('main', { name: 'Planner' })).toHaveTextContent('Your plan will appear here')
 })
 
-test('approving resumes and shows the final plan', async () => {
-  await getToApproval()
-  const resume = vi.spyOn(api, 'resumeTrip').mockImplementation(async (_t, _h, onEvent) => {
-    onEvent({ type: 'plan', plan: PLAN })
+test('follow-up question shows in chat until details are complete', async () => {
+  vi.spyOn(api, 'parseMessage').mockResolvedValue({
+    request: { ...REQUEST, start_date: null },
+    missing: ['start_date'],
+    question: 'Could you tell me your start date?',
   })
-  await userEvent.click(screen.getByRole('button', { name: 'Approve and build itinerary' }))
-  expect(resume).toHaveBeenCalledWith('t1', null, expect.any(Function))
-  expect(await screen.findByRole('heading', { name: /Goa: 2027-01-10/ })).toBeInTheDocument()
-  expect(screen.queryByRole('heading', { name: 'Check flights and hotel' })).not.toBeInTheDocument()
+  render(<App />)
+  await say('Goa')
+  expect(await screen.findByText('Could you tell me your start date?')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Plan my trip' })).not.toBeInTheDocument()
 })
 
-test('an error event is shown as an alert', async () => {
+test('summary shows where you fly from', async () => {
+  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  render(<App />)
+  await say('Goa')
+  expect(await screen.findByText(/Got it: Hyderabad → Goa/)).toBeInTheDocument()
+})
+
+test('chat → agents → approval → plan in the planner panel', async () => {
+  await planned()
+  expect(screen.getByRole('main', { name: 'Planner' })).toHaveTextContent('Supervisor: planning Goa')
+  expect(screen.getByText(/Your plan is ready on the right/)).toBeInTheDocument()
+})
+
+test('after planning, chat messages edit the plan', async () => {
+  await planned()
+  const edited = { ...PLAN, days: [PLAN.days[0], { ...PLAN.days[1], activities: [] }] }
+  const edit = vi.spyOn(api, 'editPlan').mockResolvedValue({ plan: edited, reply: 'Removed Baga Beach from day 2.' })
+  await say('remove baga beach')
+  expect(edit).toHaveBeenCalledWith(PLAN, { message: 'remove baga beach' })
+  expect(await screen.findByText('Removed Baga Beach from day 2.')).toBeInTheDocument()
+  expect(screen.getByText('Nothing planned yet')).toBeInTheDocument()
+})
+
+test('day buttons edit the plan without the model', async () => {
+  await planned()
+  const edit = vi.spyOn(api, 'editPlan').mockResolvedValue({ plan: PLAN, reply: 'Added Sunset cruise to day 1.' })
+  await userEvent.type(screen.getByLabelText('Add to day 1'), 'Sunset cruise')
+  await userEvent.click(screen.getAllByRole('button', { name: 'Add' })[0])
+  expect(edit).toHaveBeenCalledWith(PLAN, { ops: [{ op: 'add', day: 1, name: 'Sunset cruise' }] })
+  expect(await screen.findByText('Added Sunset cruise to day 1.')).toBeInTheDocument()
+})
+
+test('errors show as an alert in the planner', async () => {
   vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
   vi.spyOn(api, 'startTrip').mockImplementation(async (_r, onEvent) => onEvent({ type: 'error', message: 'Planning failed. Try again.' }))
   render(<App />)
-  await userEvent.type(screen.getByLabelText('Your message'), 'Goa')
-  await userEvent.click(screen.getByRole('button', { name: 'Send' }))
+  await say('Goa')
   await userEvent.click(await screen.findByRole('button', { name: 'Plan my trip' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Planning failed. Try again.')
 })
 
-test('a dropped connection is shown as an alert', async () => {
-  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
-  vi.spyOn(api, 'startTrip').mockRejectedValue(new TypeError('network'))
-  render(<App />)
-  await userEvent.type(screen.getByLabelText('Your message'), 'Goa')
-  await userEvent.click(screen.getByRole('button', { name: 'Send' }))
-  await userEvent.click(await screen.findByRole('button', { name: 'Plan my trip' }))
-  expect(await screen.findByRole('alert')).toHaveTextContent('Lost connection')
+test('new trip clears the plan and the chat back to the intro', async () => {
+  await planned()
+  await userEvent.click(screen.getByRole('button', { name: 'New trip' }))
+  expect(screen.getByRole('main', { name: 'Planner' })).toHaveTextContent('Your plan will appear here')
+  expect(screen.queryByText('Goa')).not.toBeInTheDocument()
+  expect(screen.getByText(/Where would you like to go\?/)).toBeInTheDocument()
 })

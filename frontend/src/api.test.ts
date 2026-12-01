@@ -49,3 +49,14 @@ test('parseMessage throws the server detail on failure', async () => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ detail: 'model down' }, { status: 502 }))
   await expect(parseMessage('hi', null)).rejects.toThrow('model down')
 })
+
+test('editPlan sends the plan with a message or ops', async () => {
+  const { editPlan } = await import('./api')
+  const { PLAN } = await import('./fixtures')
+  const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ plan: PLAN, reply: 'ok' }))
+  await editPlan(PLAN, { message: 'add x on day 1' })
+  await editPlan(PLAN, { ops: [{ op: 'remove', day: 1, name: 'x' }] })
+  expect(spy.mock.calls[0][0]).toBe('/api/plan/edit')
+  expect(JSON.parse(spy.mock.calls[0][1]!.body as string)).toMatchObject({ message: 'add x on day 1' })
+  expect(JSON.parse(spy.mock.calls[1][1]!.body as string).ops).toEqual([{ op: 'remove', day: 1, name: 'x' }])
+})

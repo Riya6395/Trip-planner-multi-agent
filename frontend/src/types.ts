@@ -37,6 +37,7 @@ export type Place = {
   matches_interests: boolean
   lat?: number | null
   lon?: number | null
+  source?: string
 }
 
 export type DayPlan = { date: string; weather: string; activities: Place[]; cost_inr: number; note: string }
@@ -87,3 +88,6 @@ export type TripEvent =
   | ({ type: 'approval' } & Approval)
   | { type: 'plan'; plan: TripPlan }
   | { type: 'error'; message: string }
+
+export type EditOp = { op: 'add' | 'remove'; day: number; name: string; cost_inr?: number | null }
+export type EditResult = { plan: TripPlan; reply: string }

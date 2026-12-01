@@ -11,11 +11,13 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from pydantic import BaseModel, Field
 
+from app.agents.editor import HELP, EditOp, apply_ops, interpret
 from app.agents.parser import parse_request
 from app.api import trips
 from app.config import settings
 from app.graph.build import SERDE, build_graph, run_plan
 from app.guardrails.input import OFF_TOPIC_REPLY, check_message, off_topic
+from app.guardrails.output import guard as guard_plan
 from app.llm import get_fast_llm, get_llm
 from app.memory import (
     InMemoryPreferenceStore,
@@ -24,8 +26,8 @@ from app.memory import (
     preferences_from,
     starting_draft,
 )
-from app.models import REQUIRED, ParseResult, TripPlan, TripRequest
-from app.tools.client import MCPTools, open_tools
+from app.models import REQUIRED, ParseResult, PlaceSearch, TripPlan, TripRequest
+from app.tools.client import MCPTools, ToolCallError, open_tools
 
 log = logging.getLogger(__name__)
 
@@ -131,3 +133,46 @@ async def plan(
     if user_id and result.days:
         await memory.remember(user_id, preferences_from(request))
     return result
+
+
+class EditIn(BaseModel):
+    plan: TripPlan
+    message: str | None = Field(None, min_length=1, max_length=500)  # chat: "add Baga Beach on day 2"
+    ops: list[EditOp] | None = None  # buttons: exact edits, no model needed
+
+
+class EditOut(BaseModel):
+    plan: TripPlan
+    reply: str
+
+
+@app.post("/api/plan/edit")
+async def edit_plan(
+    body: EditIn,
+    llm: Annotated[BaseChatModel, Depends(get_fast_llm)],
+    tools: Annotated[MCPTools, Depends(get_tools)],
+) -> EditOut:
+    if body.message:
+        guard = check_message(body.message)
+        if not guard.allowed:
+            raise HTTPException(400, guard.reason)
+    try:
+        raw = await tools.call(
+            "search_places", city=body.plan.request.destination, interests=body.plan.request.interests
+        )
+        places = PlaceSearch.model_validate(raw).places
+    except ToolCallError:
+        places = []  # still editable; new items are kept as the traveller's own
+    ops = body.ops
+    if ops is None:
+        if not body.message:
+            raise HTTPException(422, "Send a message or ops")
+        try:
+            ops = await interpret(body.message, body.plan, places, llm)
+        except Exception as e:
+            log.exception("editor failed")
+            raise HTTPException(502, "The language model could not read that change. Try again.") from e
+    if not ops:
+        return EditOut(plan=body.plan, reply=HELP)
+    plan, done = apply_ops(body.plan, ops, places)
+    return EditOut(plan=guard_plan(plan), reply=" ".join(done))

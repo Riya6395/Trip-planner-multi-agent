@@ -2,7 +2,7 @@
 
 from app.models import TripPlan
 
-TOOL_SOURCES = ("mock:", "real:")
+TOOL_SOURCES = ("mock:", "real:", "user:")  # user: things the traveller added themselves
 
 
 def check_plan(plan: TripPlan) -> list[str]:

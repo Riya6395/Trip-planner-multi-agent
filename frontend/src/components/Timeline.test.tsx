@@ -16,7 +16,7 @@ test('lists each agent step in order', () => {
 
 test('shows warnings under their step', () => {
   render(<Timeline steps={[step('hotel', 'Hotel agent: x', ['Hotel agent: over budget'])]} running={false} />)
-  expect(screen.getByText('Hotel agent: over budget')).toHaveClass('text-amber-700')
+  expect(screen.getByText('Hotel agent: over budget')).toHaveClass('text-amber-300')
 })
 
 test('shows a working indicator while running', () => {

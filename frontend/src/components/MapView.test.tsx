@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
-import * as maps from '../maps'
 import { PLAN } from '../fixtures'
+import * as maps from '../maps'
 import { MapView } from './MapView'
 
 const withCoords = PLAN.days.map((d, i) => ({
@@ -9,7 +9,7 @@ const withCoords = PLAN.days.map((d, i) => ({
 }))
 
 function fakeMaps() {
-  const markers: unknown[] = []
+  const markers: { title: string }[] = []
   const fitBounds = vi.fn()
   const api = {
     Map: vi.fn(function () {
@@ -19,7 +19,7 @@ function fakeMaps() {
       return { extend: vi.fn() }
     }),
     importLibrary: vi.fn(async () => ({
-      AdvancedMarkerElement: vi.fn(function (opts: unknown) {
+      AdvancedMarkerElement: vi.fn(function (opts: { title: string }) {
         markers.push(opts)
       }),
       PinElement: vi.fn(function () {
@@ -45,14 +45,14 @@ test('hidden when no place has coordinates', () => {
 })
 
 test('puts one numbered pin per located place and fits them in view', async () => {
-  const { api, markers, fitBounds } = fakeMaps()
+  const f = fakeMaps()
   vi.spyOn(maps, 'mapsKey').mockReturnValue('k')
-  const load = vi.spyOn(maps, 'loadGoogleMaps').mockResolvedValue(api)
+  const load = vi.spyOn(maps, 'loadGoogleMaps').mockResolvedValue(f.api)
   render(<MapView days={withCoords} />)
-  await waitFor(() => expect(markers).toHaveLength(2))
+  await waitFor(() => expect(f.markers).toHaveLength(2))
   expect(load).toHaveBeenCalledWith('k')
-  expect(markers.map((m) => (m as { title: string }).title)).toEqual(['Day 1: Goa State Museum', 'Day 2: Baga Beach'])
-  expect(fitBounds).toHaveBeenCalled()
+  expect(f.markers.map((m) => m.title)).toEqual(['Day 1: Goa State Museum', 'Day 2: Baga Beach'])
+  expect(f.fitBounds).toHaveBeenCalled()
   expect(screen.getByText(/2 of 2 places have a known location/)).toBeInTheDocument()
 })
 
@@ -64,9 +64,8 @@ test('shows a message when Google Maps fails to load', async () => {
 })
 
 test('explains a rejected key instead of showing a broken map', async () => {
-  const { api } = fakeMaps()
   vi.spyOn(maps, 'mapsKey').mockReturnValue('k')
-  vi.spyOn(maps, 'loadGoogleMaps').mockResolvedValue(api)
+  vi.spyOn(maps, 'loadGoogleMaps').mockResolvedValue(fakeMaps().api)
   render(<MapView days={withCoords} />)
   window.dispatchEvent(new Event('maps-auth-failure'))
   expect(await screen.findByText(/Google rejected the Maps key/)).toBeInTheDocument()

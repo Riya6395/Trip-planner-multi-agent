@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { loadGoogleMaps, mapsKey } from '../maps'
 import { pinsFor } from '../format'
+import { loadGoogleMaps, mapsKey } from '../maps'
 import type { DayPlan } from '../types'
 
 /** Each day's places as numbered pins. Hidden when there is no Maps key or no coordinates. */
@@ -24,7 +24,12 @@ export function MapView({ days }: { days: DayPlan[] }) {
       .then(async (maps) => {
         if (cancelled || !el.current) return
         const { AdvancedMarkerElement, PinElement } = (await maps.importLibrary('marker')) as google.maps.MarkerLibrary
-        const map = new maps.Map(el.current, { mapId: 'DEMO_MAP_ID', disableDefaultUI: true, zoomControl: true })
+        const map = new maps.Map(el.current, {
+          mapId: 'DEMO_MAP_ID',
+          disableDefaultUI: true,
+          zoomControl: true,
+          colorScheme: 'DARK',
+        })
         const bounds = new maps.LatLngBounds()
         for (const p of pins) {
           const pin = new PinElement({ glyphText: String(p.day), background: '#4f46e5', borderColor: '#312e81', glyphColor: '#fff' })
@@ -41,9 +46,9 @@ export function MapView({ days }: { days: DayPlan[] }) {
 
   if (!key || !pins.length) return null
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <section className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
       {error ? (
-        <p className="p-4 text-sm text-slate-500">Map unavailable: {error}</p>
+        <p className="p-4 text-sm text-slate-400">Map unavailable: {error}</p>
       ) : (
         <div ref={el} className="h-72 w-full" role="region" aria-label="Map of planned places" />
       )}

@@ -1,4 +1,4 @@
-import type { ParseResult, TripEvent, TripRequest } from './types'
+import type { EditOp, EditResult, ParseResult, TripEvent, TripPlan, TripRequest } from './types'
 import { getUserId } from './user'
 
 const headers = () => ({ 'Content-Type': 'application/json', 'X-User-Id': getUserId() })
@@ -54,3 +54,10 @@ export const startTrip = (req: TripRequest, onEvent: (e: TripEvent) => void) =>
 
 export const resumeTrip = (threadId: string, hotel: string | null, onEvent: (e: TripEvent) => void) =>
   streamEvents(`/api/trips/${threadId}/resume`, hotel ? { hotel } : { approve: true }, onEvent)
+
+/** Change a finished plan: by chat message (the model reads it) or exact ops (from buttons). */
+export async function editPlan(plan: TripPlan, change: { message: string } | { ops: EditOp[] }): Promise<EditResult> {
+  const res = await fetch('/api/plan/edit', { method: 'POST', headers: headers(), body: JSON.stringify({ plan, ...change }) })
+  if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? `Request failed (${res.status})`)
+  return res.json()
+}
