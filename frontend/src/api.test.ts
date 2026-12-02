@@ -65,8 +65,8 @@ describe('downloadPlanPdf', () => {
   test('saves the PDF under the name the server gives', async () => {
     const { downloadPlanPdf } = await import('./api')
     const { PLAN } = await import('./fixtures')
-    const pdf = new Response(new Blob(['%PDF-1.3'], { type: 'application/pdf' }), {
-      headers: { 'Content-Disposition': 'attachment; filename="trip-goa-2027-01-10.pdf"' },
+    const pdf = new Response('%PDF-1.3', {
+      headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="trip-goa-2027-01-10.pdf"' },
     })
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(pdf)
     URL.createObjectURL = vi.fn(() => 'blob:x')
@@ -85,7 +85,7 @@ describe('downloadPlanPdf', () => {
   test('falls back to a default file name', async () => {
     const { downloadPlanPdf } = await import('./api')
     const { PLAN } = await import('./fixtures')
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob(['%PDF'])))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('%PDF'))
     URL.createObjectURL = vi.fn(() => 'blob:y')
     URL.revokeObjectURL = vi.fn()
     let name = ''
