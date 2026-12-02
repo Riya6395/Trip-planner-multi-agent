@@ -27,8 +27,9 @@ services:
 
   weather-agent:
     build: ./backend
-    command: ["uv", "run", "--no-dev", "uvicorn", "app.a2a_services.weather:app", "--host", "0.0.0.0", "--port", "9001"]
+    command: ["uv", "run", "--no-dev", "uvicorn", "app.a2a_services.weather:app", "--host", "0.0.0.0", "--port", "9001", "--reload"]
     env_file: .env
+    volumes: [./backend/app:/app/app]  # same live code (and city data) as the backend
     environment:
       WEATHER_AGENT_PUBLIC_URL: http://weather-agent:9001
     ports: ["9001:9001"]

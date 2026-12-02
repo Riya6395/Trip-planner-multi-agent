@@ -8,7 +8,6 @@ export function Chat({
   onSend,
   busy,
   placeholder,
-  action,
   intro,
 }: {
   messages: ChatMessage[]
@@ -16,7 +15,6 @@ export function Chat({
   onSend: (text: string) => void
   busy?: boolean
   placeholder: string
-  action?: { label: string; onClick: () => void }
 }) {
   const [input, setInput] = useState('')
   const end = useRef<HTMLLIElement>(null)
@@ -58,15 +56,6 @@ export function Chat({
         {busy && <li className="self-start animate-pulse text-sm text-slate-500">Thinking…</li>}
         <li ref={end} aria-hidden />
       </ul>
-      {action && (
-        <button
-          onClick={action.onClick}
-          disabled={busy}
-          className="mx-4 mb-2 self-start rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-400 disabled:opacity-40"
-        >
-          {action.label}
-        </button>
-      )}
       <form onSubmit={send} className="flex gap-2 border-t border-slate-800 p-3">
         <label htmlFor="trip-message" className="sr-only">
           Your message

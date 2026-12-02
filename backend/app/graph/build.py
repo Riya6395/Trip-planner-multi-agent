@@ -21,6 +21,7 @@ from app.agents.itinerary import itinerary_agent
 from app.agents.supervisor import SPECIALISTS, route_after_supervisor, supervisor_agent
 from app.agents.weather import weather_agent
 from app.graph.state import Deps, PlanState, Tools
+from app.graph.tracking import tracked
 from app.guardrails.output import guard
 from app.models import TripPlan, TripRequest
 from app.observability import tracing_callbacks, track_usage
@@ -39,18 +40,22 @@ AGENTS = {"flight": flight_agent, "hotel": hotel_agent, "itinerary": itinerary_a
 
 def build_graph(checkpointer=None):
     g = StateGraph(PlanState, context_schema=Deps)
-    g.add_node("supervisor", supervisor_agent)
-    g.add_node("flight", flight_agent)
-    g.add_node("hotel", hotel_agent)
-    g.add_node("weather", weather_agent)
-    g.add_node("approval", approval_node)
-    g.add_node("itinerary", itinerary_agent)
-    g.add_node("budget", budget_agent)
-    g.add_node("critic", critic_agent)
+    nodes = {
+        "supervisor": supervisor_agent,
+        "flight": flight_agent,
+        "hotel": hotel_agent,
+        "weather": weather_agent,
+        "approval": approval_node,
+        "itinerary": itinerary_agent,
+        "budget": budget_agent,
+        "critic": critic_agent,
+        **{f"revise_{name}": AGENTS[name] for name in FIXERS},
+    }
+    for name, fn in nodes.items():
+        g.add_node(name, tracked(name, fn))  # every step is logged with its status (see tracking.py)
     # Separate nodes for revisions: the first-pass join (all three specialists → itinerary)
     # must not fire again when only one agent re-runs.
     for name in FIXERS:
-        g.add_node(f"revise_{name}", AGENTS[name])
         g.add_edge(f"revise_{name}", "budget")
 
     g.add_edge(START, "supervisor")

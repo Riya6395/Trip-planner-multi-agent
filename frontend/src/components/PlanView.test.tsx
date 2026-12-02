@@ -7,7 +7,7 @@ test('header shows where from and where to, with dates and flights', () => {
   render(<PlanView plan={PLAN} />)
   expect(screen.getByRole('heading', { name: 'Hyderabad → Goa' })).toBeInTheDocument()
   expect(screen.getByText('2027-01-10 to 2027-01-11 · 2 travellers')).toBeInTheDocument()
-  expect(screen.getByText('Akasa Air QP 1327')).toBeInTheDocument()
+  expect(screen.getByText('✈ Akasa Air QP 1327')).toBeInTheDocument()
   expect(screen.getByText(/Panjim Inn Heritage \(Panaji\) · 1 nights/)).toBeInTheDocument()
 })
 
@@ -94,4 +94,38 @@ test('a failed review shows its one-line reason', () => {
 test('a passed review shows no reason line', () => {
   render(<PlanView plan={{ ...PLAN, review: { passed: true, rounds: 0, history: [], issues: [], reason: 'stale' } }} />)
   expect(screen.queryByText('stale')).not.toBeInTheDocument()
+})
+
+describe('Download PDF button', () => {
+  test('downloads the current plan', async () => {
+    const download = vi.spyOn(await import('../api'), 'downloadPlanPdf').mockResolvedValue()
+    render(<PlanView plan={PLAN} />)
+    await userEvent.click(screen.getByRole('button', { name: '⬇ Download PDF' }))
+    expect(download).toHaveBeenCalledWith(PLAN)
+    vi.restoreAllMocks()
+  })
+
+  test('shows progress while preparing', async () => {
+    let finish = () => {}
+    vi.spyOn(await import('../api'), 'downloadPlanPdf').mockReturnValue(new Promise<void>((r) => (finish = r)))
+    render(<PlanView plan={PLAN} />)
+    await userEvent.click(screen.getByRole('button', { name: '⬇ Download PDF' }))
+    expect(screen.getByRole('button', { name: 'Preparing…' })).toBeDisabled()
+    finish()
+    expect(await screen.findByRole('button', { name: '⬇ Download PDF' })).toBeEnabled()
+    vi.restoreAllMocks()
+  })
+
+  test('shows the error if the download fails', async () => {
+    vi.spyOn(await import('../api'), 'downloadPlanPdf').mockRejectedValue(new Error('Download failed (500)'))
+    render(<PlanView plan={PLAN} />)
+    await userEvent.click(screen.getByRole('button', { name: '⬇ Download PDF' }))
+    expect(await screen.findByText('Download failed (500)')).toBeInTheDocument()
+    vi.restoreAllMocks()
+  })
+
+  test('no download button when the trip could not be planned', () => {
+    render(<PlanView plan={{ ...PLAN, days: [], warnings: ['Supervisor: No data'] }} />)
+    expect(screen.queryByRole('button', { name: /Download PDF/ })).not.toBeInTheDocument()
+  })
 })

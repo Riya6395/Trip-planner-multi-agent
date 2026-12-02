@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react'
+import { downloadPlanPdf } from '../api'
 import { directionsUrl, inr } from '../format'
 import type { Budget, DayPlan, EditOp, TripPlan } from '../types'
 import { Flights } from './Flights'
 import { MapView } from './MapView'
 
 const PARTS: [keyof Budget, string, string][] = [
-  ['flights_inr', 'Flights', 'bg-sky-400'],
+  ['flights_inr', 'Travel', 'bg-sky-400'],
   ['hotel_inr', 'Hotel', 'bg-amber-400'],
   ['activities_inr', 'Activities', 'bg-pink-400'],
   ['food_inr', 'Food', 'bg-lime-400'],
@@ -35,6 +36,31 @@ function BudgetBar({ b }: { b: Budget }) {
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+function DownloadButton({ plan }: { plan: TripPlan }) {
+  const [state, setState] = useState<'idle' | 'busy' | string>('idle')
+  async function download() {
+    setState('busy')
+    try {
+      await downloadPlanPdf(plan)
+      setState('idle')
+    } catch (e) {
+      setState((e as Error).message)
+    }
+  }
+  return (
+    <div className="shrink-0 text-right">
+      <button
+        onClick={download}
+        disabled={state === 'busy'}
+        className="rounded-md border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+      >
+        {state === 'busy' ? 'Preparing…' : '⬇ Download PDF'}
+      </button>
+      {state !== 'idle' && state !== 'busy' && <p className="mt-1 text-xs text-red-400">{state}</p>}
     </div>
   )
 }
@@ -144,12 +170,17 @@ export function PlanView({ plan, onEdit, busy }: { plan: TripPlan; onEdit?: (ops
   return (
     <section className="flex flex-col gap-4">
       <div className={card}>
-        <h2 className="text-lg font-semibold">
-          {r.origin} → {r.destination}
-        </h2>
-        <p className="text-sm text-slate-400">
-          {r.start_date} to {r.end_date} · {r.travellers} traveller{r.travellers === 1 ? '' : 's'}
-        </p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold">
+              {r.origin} → {r.destination}
+            </h2>
+            <p className="text-sm text-slate-400">
+              {r.start_date} to {r.end_date} · {r.travellers} traveller{r.travellers === 1 ? '' : 's'}
+            </p>
+          </div>
+          <DownloadButton plan={plan} />
+        </div>
         <div className="mt-3">
           <Flights outbound={plan.outbound} inbound={plan.inbound} travellers={r.travellers ?? 1} />
         </div>

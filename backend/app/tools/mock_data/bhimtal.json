@@ -1,0 +1,227 @@
+{
+  "city": "Bhimtal",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "hills",
+  "lat": 29.3433,
+  "lon": 79.553,
+  "aliases": [
+    "bhimtal",
+    "bhim tal"
+  ],
+  "nearest_airport": {
+    "city": "Pantnagar",
+    "airport": "PGH",
+    "transfer_km": 55
+  },
+  "food_per_day_inr": 900,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 7417,
+      "depart": "07:40",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4300
+    },
+    {
+      "airline": "Alliance Air",
+      "code": "9I",
+      "number": 701,
+      "depart": "12:10",
+      "duration_min": 70,
+      "stops": 0,
+      "price_inr": 3600
+    }
+  ],
+  "hotels": [
+    {
+      "name": "KMVN Tourist Rest House Bhimtal",
+      "area": "Bhimtal Lake",
+      "rating": 3.9,
+      "price_per_night_inr": 2200
+    },
+    {
+      "name": "Bhimtal Lakeview Resort",
+      "area": "Bhimtal Lake",
+      "rating": 4.3,
+      "price_per_night_inr": 5200
+    },
+    {
+      "name": "Sattal Forest Retreat",
+      "area": "Sattal",
+      "rating": 4.5,
+      "price_per_night_inr": 7800
+    },
+    {
+      "name": "Naukuchiatal Lakeside Homestay",
+      "area": "Naukuchiatal",
+      "rating": 4.2,
+      "price_per_night_inr": 3000
+    }
+  ],
+  "places": [
+    {
+      "name": "Bhimtal Lake",
+      "area": "Bhimtal",
+      "category": "lake",
+      "tags": [
+        "lake",
+        "boating",
+        "nature"
+      ],
+      "cost_inr": 250,
+      "hours": 2,
+      "outdoor": true,
+      "lat": 29.34306,
+      "lon": 79.55917
+    },
+    {
+      "name": "Bhimtal Island Aquarium",
+      "area": "Bhimtal",
+      "category": "museum",
+      "tags": [
+        "aquarium",
+        "family"
+      ],
+      "cost_inr": 50,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Naukuchiatal",
+      "area": "Naukuchiatal",
+      "category": "lake",
+      "tags": [
+        "lake",
+        "boating",
+        "paragliding",
+        "adventure"
+      ],
+      "cost_inr": 300,
+      "hours": 2.5,
+      "outdoor": true,
+      "lat": 29.32,
+      "lon": 79.59
+    },
+    {
+      "name": "Sattal",
+      "area": "Sattal",
+      "category": "nature",
+      "tags": [
+        "lake",
+        "birdwatching",
+        "nature",
+        "trek"
+      ],
+      "cost_inr": 0,
+      "hours": 3,
+      "outdoor": true,
+      "lat": 29.34833,
+      "lon": 79.53167
+    },
+    {
+      "name": "Victoria Dam",
+      "area": "Bhimtal",
+      "category": "views",
+      "tags": [
+        "views",
+        "photography"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": true
+    },
+    {
+      "name": "Folk Culture Museum Bhimtal",
+      "area": "Bhimtal",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "culture",
+        "history"
+      ],
+      "cost_inr": 50,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Butterfly Research Centre Bhimtal",
+      "area": "Jones Estate",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "butterflies",
+        "museum"
+      ],
+      "cost_inr": 100,
+      "hours": 1.5,
+      "outdoor": false
+    },
+    {
+      "name": "Hidimba Parvat",
+      "area": "Bhimtal",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "trek",
+        "views"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": 9,
+      "rain_chance": 0.15
+    },
+    "2": {
+      "temp_c": 11,
+      "rain_chance": 0.15
+    },
+    "3": {
+      "temp_c": 15,
+      "rain_chance": 0.1
+    },
+    "4": {
+      "temp_c": 19,
+      "rain_chance": 0.1
+    },
+    "5": {
+      "temp_c": 22,
+      "rain_chance": 0.15
+    },
+    "6": {
+      "temp_c": 22,
+      "rain_chance": 0.5
+    },
+    "7": {
+      "temp_c": 21,
+      "rain_chance": 0.85
+    },
+    "8": {
+      "temp_c": 21,
+      "rain_chance": 0.85
+    },
+    "9": {
+      "temp_c": 20,
+      "rain_chance": 0.5
+    },
+    "10": {
+      "temp_c": 17,
+      "rain_chance": 0.1
+    },
+    "11": {
+      "temp_c": 13,
+      "rain_chance": 0.05
+    },
+    "12": {
+      "temp_c": 10,
+      "rain_chance": 0.1
+    }
+  }
+}

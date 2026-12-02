@@ -1,5 +1,6 @@
 import pytest
 
+from app.agents.editor import EditOp, EditRequest
 from app.agents.itinerary import DraftDay, ItineraryDraft
 from app.models import TripRequest
 from evals import run
@@ -128,3 +129,94 @@ async def test_main_writes_json_and_markdown(tmp_path, monkeypatch):
     summary = await run.main(["--only", "easy-goa", "--label", "t", "--out", str(tmp_path)])
     assert summary["scenarios"] == 1
     assert (tmp_path / "t.json").exists() and (tmp_path / "t.md").read_text().startswith("# Eval results — t")
+
+
+# --- conversations and edits (eval v2) ---
+
+
+class SequenceLLM(ScriptedLLM):
+    """Parser gets one TripRequest per message, in order."""
+
+    def __init__(self, requests):
+        super().__init__(requests[0])
+        self.requests = list(requests)
+
+    def with_structured_output(self, schema, **kwargs):
+        super().with_structured_output(schema)
+        if schema is TripRequest:
+            self.result = self.requests.pop(0) if len(self.requests) > 1 else self.requests[0]
+        return self
+
+
+async def test_conversation_scenario_builds_on_each_reply(mcp_tools):
+    s = {
+        "id": "c",
+        "category": "conversation",
+        "messages": ["goa 30k", "10 jan 2027", "5 days"],
+        "expect": {
+            "outcome": "plan",
+            "destination": "Goa",
+            "start_date": "2027-01-10",
+            "end_date": "2027-01-14",
+        },
+    }
+    llm = SequenceLLM(
+        [
+            TripRequest(destination="Goa", budget_inr=30000),
+            TripRequest(start_date="2027-01-10"),
+            TripRequest(),
+        ]
+    )  # "5 days" is filled by the parser's code fallback
+    r = await run.run_scenario(s, llm, mcp_tools)
+    assert r["outcome"] == "plan" and r["checks"]["parse"]["passed"], r["checks"]["parse"]
+
+
+async def test_conversation_that_stays_incomplete_is_a_follow_up(mcp_tools):
+    s = {
+        "id": "c",
+        "category": "conversation",
+        "messages": ["goa 30k", "10 jan 2027"],
+        "expect": {"outcome": "follow_up", "missing": ["end_date"]},
+    }
+    llm = SequenceLLM(
+        [TripRequest(destination="Goa", budget_inr=30000), TripRequest(start_date="2027-01-10")]
+    )
+    r = await run.run_scenario(s, llm, mcp_tools)
+    assert r["outcome"] == "follow_up" and all(c["passed"] for c in r["checks"].values())
+
+
+EDIT = {
+    "id": "e",
+    "category": "edit",
+    "edit": {
+        "destination": "Goa",
+        "days": [["Baga Beach"], ["Se Cathedral"]],
+        "message": "add Fort Aguada on day 2",
+    },
+    "expect": {"add": [2, "Fort Aguada"]},
+}
+
+
+async def test_edit_scenario_passes_when_model_ops_are_right():
+    llm = FakeLLM(EditRequest(ops=[EditOp(op="add", day=2, name="Fort Aguada")]))
+    r = await run.run_scenario(EDIT, llm, tools=None)
+    assert r["outcome"] == "edit" and r["checks"]["edit"] == {
+        "passed": True,
+        "detail": "add Fort Aguada on day 2",
+    }
+    assert "Traveller: add Fort Aguada on day 2" in llm.messages[1][1]
+
+
+async def test_edit_scenario_fails_on_wrong_day_and_reports_crashes():
+    wrong = await run.run_scenario(
+        EDIT, FakeLLM(EditRequest(ops=[EditOp(op="add", day=1, name="Fort Aguada")])), None
+    )
+    assert not wrong["checks"]["edit"]["passed"]
+    crash = await run.run_scenario(EDIT, FakeLLM(error=TimeoutError("slow")), None)
+    assert crash["error"] == "TimeoutError: slow" and not crash["checks"]["edit"]["passed"]
+
+
+def test_edit_base_plan_is_built_from_mock_places():
+    plan = run.edit_base_plan(EDIT["edit"])
+    assert [[a.name for a in d.activities] for d in plan.days] == [["Baga Beach"], ["Se Cathedral"]]
+    assert plan.request.end_date.isoformat() == "2027-01-11" and plan.budget.total_inr == 0

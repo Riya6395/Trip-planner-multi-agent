@@ -27,10 +27,16 @@ const HOTELS = [
   { name: 'Colva Beach Retreat', area: 'Colva', rating: 4.0, price_per_night_inr: 3200 },
 ]
 
+const OUT = flight('QP 1327', '2027-01-10')
+const IN = flight('QP 1328', '2027-01-11')
+const CHEAPER_OUT = { ...flight('SG 3011', '2027-01-10'), airline: 'SpiceJet', stops: 1, price_inr: 3300, depart: '2027-01-10T20:15:00', arrive: '2027-01-10T23:00:00' }
+
 export const APPROVAL: Approval = {
   thread_id: 't1',
-  outbound: flight('QP 1327', '2027-01-10'),
-  inbound: flight('QP 1328', '2027-01-11'),
+  outbound: OUT,
+  inbound: IN,
+  outbound_options: [OUT, CHEAPER_OUT],
+  inbound_options: [IN],
   hotel: { hotel: HOTELS[0], nights: 1, rooms: 1, total_inr: 4600 },
   hotel_options: HOTELS,
   weather: [{ date: '2027-01-10', condition: 'rain', temp_c: 27, rain_chance: 0.6 }],

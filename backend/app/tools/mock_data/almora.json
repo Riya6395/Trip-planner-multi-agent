@@ -1,0 +1,204 @@
+{
+  "city": "Almora",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "hills",
+  "lat": 29.5971,
+  "lon": 79.6591,
+  "aliases": [
+    "almora"
+  ],
+  "nearest_airport": {
+    "city": "Pantnagar",
+    "airport": "PGH",
+    "transfer_km": 120
+  },
+  "food_per_day_inr": 900,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 7417,
+      "depart": "07:40",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4300
+    },
+    {
+      "airline": "Alliance Air",
+      "code": "9I",
+      "number": 701,
+      "depart": "12:10",
+      "duration_min": 70,
+      "stops": 0,
+      "price_inr": 3600
+    }
+  ],
+  "hotels": [
+    {
+      "name": "KMVN Holiday Home Almora",
+      "area": "Mall Road",
+      "rating": 3.8,
+      "price_per_night_inr": 2300
+    },
+    {
+      "name": "Kasar Devi Ridge Retreat",
+      "area": "Kasar Devi",
+      "rating": 4.6,
+      "price_per_night_inr": 6800
+    },
+    {
+      "name": "Almora Old Town Inn",
+      "area": "Lala Bazaar",
+      "rating": 4.0,
+      "price_per_night_inr": 2600
+    }
+  ],
+  "places": [
+    {
+      "name": "Kasar Devi Temple",
+      "area": "Kasar Devi",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "views",
+        "spiritual"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": false
+    },
+    {
+      "name": "Bright End Corner",
+      "area": "Almora",
+      "category": "views",
+      "tags": [
+        "views",
+        "sunset",
+        "himalaya"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": true
+    },
+    {
+      "name": "Jageshwar Temples",
+      "area": "Jageshwar",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "history",
+        "architecture"
+      ],
+      "cost_inr": 0,
+      "hours": 3,
+      "outdoor": false,
+      "lat": 29.63731,
+      "lon": 79.85469
+    },
+    {
+      "name": "Chitai Golu Devta Temple",
+      "area": "Chitai",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "culture"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Govind Ballabh Pant Museum",
+      "area": "Almora",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "history",
+        "culture"
+      ],
+      "cost_inr": 20,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Lala Bazaar",
+      "area": "Almora",
+      "category": "shopping",
+      "tags": [
+        "shopping",
+        "market",
+        "food"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": true,
+      "lat": 29.5971,
+      "lon": 79.6591
+    },
+    {
+      "name": "Katarmal Sun Temple",
+      "area": "Katarmal",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "history",
+        "architecture"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": 8,
+      "rain_chance": 0.15
+    },
+    "2": {
+      "temp_c": 10,
+      "rain_chance": 0.15
+    },
+    "3": {
+      "temp_c": 14,
+      "rain_chance": 0.1
+    },
+    "4": {
+      "temp_c": 18,
+      "rain_chance": 0.1
+    },
+    "5": {
+      "temp_c": 21,
+      "rain_chance": 0.15
+    },
+    "6": {
+      "temp_c": 21,
+      "rain_chance": 0.5
+    },
+    "7": {
+      "temp_c": 20,
+      "rain_chance": 0.85
+    },
+    "8": {
+      "temp_c": 20,
+      "rain_chance": 0.85
+    },
+    "9": {
+      "temp_c": 19,
+      "rain_chance": 0.5
+    },
+    "10": {
+      "temp_c": 16,
+      "rain_chance": 0.1
+    },
+    "11": {
+      "temp_c": 12,
+      "rain_chance": 0.05
+    },
+    "12": {
+      "temp_c": 9,
+      "rain_chance": 0.1
+    }
+  }
+}

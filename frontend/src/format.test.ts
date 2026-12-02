@@ -71,3 +71,18 @@ describe('directionsUrl', () => {
     expect(url.searchParams.get('waypoints')).toBeNull()
   })
 })
+
+test('flightKey matches the backend id', async () => {
+  const { flightKey } = await import('./format')
+  expect(flightKey({ flight_no: 'AI 805 / IX 1101', depart: '2027-01-10T09:00:00' })).toBe('AI 805 / IX 1101@2027-01-10T09:00:00')
+})
+
+test('legDetail and modeIcon describe flights and road trips', async () => {
+  const { legDetail, modeIcon } = await import('./format')
+  const { APPROVAL } = await import('./fixtures')
+  const f = APPROVAL.outbound!
+  expect([legDetail(f), modeIcon(f)]).toEqual(['non-stop', '✈'])
+  expect(legDetail({ ...f, stops: 2 })).toBe('2 stops')
+  expect([legDetail({ ...f, mode: 'cab', distance_km: 84 }), modeIcon({ ...f, mode: 'cab' })]).toEqual(['84 km by road', '🚕'])
+  expect(modeIcon({ ...f, mode: 'shared_taxi' })).toBe('🚙')
+})

@@ -1,0 +1,230 @@
+{
+  "city": "Mussoorie",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "hills",
+  "lat": 30.4598,
+  "lon": 78.0644,
+  "aliases": [
+    "mussoorie",
+    "masuri"
+  ],
+  "nearest_airport": {
+    "city": "Dehradun",
+    "airport": "DED",
+    "transfer_km": 60
+  },
+  "food_per_day_inr": 1100,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 2134,
+      "depart": "06:40",
+      "duration_min": 60,
+      "stops": 0,
+      "price_inr": 3900
+    },
+    {
+      "airline": "Air India",
+      "code": "AI",
+      "number": 9681,
+      "depart": "11:25",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4600
+    },
+    {
+      "airline": "Akasa Air",
+      "code": "QP",
+      "number": 1561,
+      "depart": "16:50",
+      "duration_min": 60,
+      "stops": 0,
+      "price_inr": 3700
+    }
+  ],
+  "hotels": [
+    {
+      "name": "GMVN Garhwal Terrace Mussoorie",
+      "area": "Mall Road",
+      "rating": 3.8,
+      "price_per_night_inr": 3000
+    },
+    {
+      "name": "Mussoorie Mall Road Inn",
+      "area": "Mall Road",
+      "rating": 4.1,
+      "price_per_night_inr": 4200
+    },
+    {
+      "name": "Landour Heritage Cottage",
+      "area": "Landour",
+      "rating": 4.6,
+      "price_per_night_inr": 9500
+    },
+    {
+      "name": "Kempty Valley Resort",
+      "area": "Kempty",
+      "rating": 4.0,
+      "price_per_night_inr": 3800
+    }
+  ],
+  "places": [
+    {
+      "name": "Mall Road, Mussoorie",
+      "area": "Mall Road",
+      "category": "shopping",
+      "tags": [
+        "shopping",
+        "food",
+        "walking"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Kempty Falls",
+      "area": "Kempty",
+      "category": "nature",
+      "tags": [
+        "waterfall",
+        "nature",
+        "family"
+      ],
+      "cost_inr": 50,
+      "hours": 2,
+      "outdoor": true,
+      "lat": 30.48732,
+      "lon": 78.03621
+    },
+    {
+      "name": "Gun Hill",
+      "area": "Mall Road",
+      "category": "views",
+      "tags": [
+        "views",
+        "ropeway",
+        "himalaya"
+      ],
+      "cost_inr": 150,
+      "hours": 1.5,
+      "outdoor": true
+    },
+    {
+      "name": "Camel's Back Road",
+      "area": "Mussoorie",
+      "category": "nature",
+      "tags": [
+        "walking",
+        "views",
+        "sunset"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": true
+    },
+    {
+      "name": "Lal Tibba",
+      "area": "Landour",
+      "category": "views",
+      "tags": [
+        "views",
+        "himalaya"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": true
+    },
+    {
+      "name": "Company Garden, Mussoorie",
+      "area": "Mussoorie",
+      "category": "nature",
+      "tags": [
+        "garden",
+        "family"
+      ],
+      "cost_inr": 50,
+      "hours": 1,
+      "outdoor": true
+    },
+    {
+      "name": "George Everest's House",
+      "area": "Hathipaon",
+      "category": "history",
+      "tags": [
+        "history",
+        "trek",
+        "views"
+      ],
+      "cost_inr": 200,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Christ Church, Mussoorie",
+      "area": "Mall Road",
+      "category": "church",
+      "tags": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": 6,
+      "rain_chance": 0.15
+    },
+    "2": {
+      "temp_c": 8,
+      "rain_chance": 0.15
+    },
+    "3": {
+      "temp_c": 12,
+      "rain_chance": 0.1
+    },
+    "4": {
+      "temp_c": 16,
+      "rain_chance": 0.1
+    },
+    "5": {
+      "temp_c": 19,
+      "rain_chance": 0.15
+    },
+    "6": {
+      "temp_c": 19,
+      "rain_chance": 0.5
+    },
+    "7": {
+      "temp_c": 18,
+      "rain_chance": 0.85
+    },
+    "8": {
+      "temp_c": 18,
+      "rain_chance": 0.85
+    },
+    "9": {
+      "temp_c": 17,
+      "rain_chance": 0.5
+    },
+    "10": {
+      "temp_c": 14,
+      "rain_chance": 0.1
+    },
+    "11": {
+      "temp_c": 10,
+      "rain_chance": 0.05
+    },
+    "12": {
+      "temp_c": 7,
+      "rain_chance": 0.1
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "city": "Ranikhet",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "hills",
+  "lat": 29.6434,
+  "lon": 79.4322,
+  "aliases": [
+    "ranikhet"
+  ],
+  "nearest_airport": {
+    "city": "Pantnagar",
+    "airport": "PGH",
+    "transfer_km": 110
+  },
+  "food_per_day_inr": 900,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 7417,
+      "depart": "07:40",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4300
+    },
+    {
+      "airline": "Alliance Air",
+      "code": "9I",
+      "number": 701,
+      "depart": "12:10",
+      "duration_min": 70,
+      "stops": 0,
+      "price_inr": 3600
+    }
+  ],
+  "hotels": [
+    {
+      "name": "KMVN Tourist Rest House Ranikhet",
+      "area": "Ranikhet",
+      "rating": 3.8,
+      "price_per_night_inr": 2100
+    },
+    {
+      "name": "Ranikhet Pinewood Resort",
+      "area": "Upat",
+      "rating": 4.4,
+      "price_per_night_inr": 6200
+    },
+    {
+      "name": "Chaubatia Orchard Stay",
+      "area": "Chaubatia",
+      "rating": 4.3,
+      "price_per_night_inr": 4500
+    }
+  ],
+  "places": [
+    {
+      "name": "Jhula Devi Temple",
+      "area": "Ranikhet",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "culture"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Chaubatia Gardens",
+      "area": "Chaubatia",
+      "category": "nature",
+      "tags": [
+        "garden",
+        "orchards",
+        "views"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Upat Golf Course",
+      "area": "Upat",
+      "category": "nature",
+      "tags": [
+        "golf",
+        "views",
+        "nature"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": true,
+      "lat": 29.65,
+      "lon": 79.42
+    },
+    {
+      "name": "Kumaon Regimental Centre Museum",
+      "area": "Ranikhet",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "history",
+        "military"
+      ],
+      "cost_inr": 50,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Bhalu Dam",
+      "area": "Chaubatia",
+      "category": "nature",
+      "tags": [
+        "lake",
+        "picnic",
+        "nature"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": true
+    },
+    {
+      "name": "Haidakhan Babaji Temple",
+      "area": "Ranikhet",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "spiritual"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": 7,
+      "rain_chance": 0.15
+    },
+    "2": {
+      "temp_c": 9,
+      "rain_chance": 0.15
+    },
+    "3": {
+      "temp_c": 13,
+      "rain_chance": 0.1
+    },
+    "4": {
+      "temp_c": 17,
+      "rain_chance": 0.1
+    },
+    "5": {
+      "temp_c": 20,
+      "rain_chance": 0.15
+    },
+    "6": {
+      "temp_c": 20,
+      "rain_chance": 0.5
+    },
+    "7": {
+      "temp_c": 19,
+      "rain_chance": 0.85
+    },
+    "8": {
+      "temp_c": 19,
+      "rain_chance": 0.85
+    },
+    "9": {
+      "temp_c": 18,
+      "rain_chance": 0.5
+    },
+    "10": {
+      "temp_c": 15,
+      "rain_chance": 0.1
+    },
+    "11": {
+      "temp_c": 11,
+      "rain_chance": 0.05
+    },
+    "12": {
+      "temp_c": 8,
+      "rain_chance": 0.1
+    }
+  }
+}

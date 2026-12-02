@@ -37,7 +37,9 @@ async def flight_agent(state: PlanState, runtime: Runtime[Deps]) -> dict:
                 date=day.isoformat(),
                 travellers=r.travellers,
             )
-            out[leg], warning = pick_flight(FlightSearch.model_validate(raw).flights, r.travellers, per_leg)
+            search = FlightSearch.model_validate(raw)
+            out[f"{leg}_options"] = search.flights  # offered to the user at the approval step
+            out[leg], warning = pick_flight(search.flights, r.travellers, per_leg)
         except ToolCallError as e:
             out[leg], warning = None, str(e)
         if warning:

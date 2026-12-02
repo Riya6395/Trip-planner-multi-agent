@@ -62,3 +62,9 @@ async def test_agent_survives_tool_failure():
     out = await flight_agent(state_for(GOA), runtime(FakeTools(errors={"search_flights": "timeout"})))
     assert out["outbound"] is None and out["inbound"] is None
     assert out["warnings"][0] == "Flight agent (outbound): search_flights: timeout"
+
+
+async def test_agent_offers_all_options_for_approval(mcp_tools):
+    out = await flight_agent(state_for(GOA), runtime(mcp_tools))
+    assert len(out["outbound_options"]) == 4 and len(out["inbound_options"]) == 4
+    assert out["outbound"] in out["outbound_options"]

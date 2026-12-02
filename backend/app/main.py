@@ -5,7 +5,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 from typing import Annotated
 
 import psycopg
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from langchain_core.language_models import BaseChatModel
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
@@ -27,9 +27,15 @@ from app.memory import (
     starting_draft,
 )
 from app.models import REQUIRED, ParseResult, PlaceSearch, TripPlan, TripRequest
+from app.pdf import plan_pdf
 from app.tools.client import MCPTools, ToolCallError, open_tools
 
 log = logging.getLogger(__name__)
+# Our loggers (e.g. "trip.agents": one line per agent step) print next to uvicorn's in the terminal.
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s  %(message)s", datefmt="%H:%M:%S"
+)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 @asynccontextmanager
@@ -176,3 +182,17 @@ async def edit_plan(
         return EditOut(plan=body.plan, reply=HELP)
     plan, done = apply_ops(body.plan, ops, places)
     return EditOut(plan=guard_plan(plan), reply=" ".join(done))
+
+
+@app.post("/api/plan/pdf")
+def plan_as_pdf(plan: TripPlan) -> Response:
+    if not plan.days:
+        raise HTTPException(422, "There is no itinerary to download")
+    name = "".join(
+        c for c in f"trip-{plan.request.destination}-{plan.request.start_date}" if c.isalnum() or c in "-_"
+    )
+    return Response(
+        plan_pdf(plan),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{name.lower()}.pdf"'},
+    )

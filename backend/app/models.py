@@ -48,6 +48,9 @@ class FlightOption(BaseModel):
     arrive: datetime
     stops: int
     price_inr: int = Field(description="Price per person, one way")
+    mode: str = Field("flight", description="flight | bus | shared_taxi | cab")
+    distance_km: int | None = Field(None, description="Road distance, for road options")
+    note: str | None = Field(None, description="e.g. lands at the nearest airport, then a taxi transfer")
     source: str
 
 

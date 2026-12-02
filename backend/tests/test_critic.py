@@ -204,3 +204,10 @@ def test_approval_marks_users_hotel_as_locked():
     hotels = t.search_hotels("Goa", GOA.start_date, GOA.end_date).hotels
     out = apply_decision(good_state(hotel_options=hotels), {"hotel": "Colva Beach Retreat"})
     assert out["locked"] == ["hotel"]
+
+
+def test_reason_says_user_chose_the_flights():
+    state = good_state(budget=over(budget=40500), cost_cut=["flight", "hotel"], locked=["flight", "hotel"])
+    assert explain(find_issues(state), state, 0).startswith(
+        "Over budget by ₹2,500: you chose the flights, you chose the hotel"
+    )

@@ -20,7 +20,6 @@ async function planned() {
   vi.spyOn(api, 'resumeTrip').mockImplementation(async (_t, _h, onEvent) => onEvent({ type: 'plan', plan: PLAN }))
   render(<App />)
   await say('Goa')
-  await userEvent.click(await screen.findByRole('button', { name: 'Plan my trip' }))
   await userEvent.click(await screen.findByRole('button', { name: 'Approve and build itinerary' }))
   await screen.findByRole('heading', { name: 'Hyderabad → Goa' })
 }
@@ -41,11 +40,11 @@ test('follow-up question shows in chat until details are complete', async () => 
   render(<App />)
   await say('Goa')
   expect(await screen.findByText('Could you tell me your start date?')).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Plan my trip' })).not.toBeInTheDocument()
 })
 
 test('summary shows where you fly from', async () => {
   vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  vi.spyOn(api, 'startTrip').mockResolvedValue()
   render(<App />)
   await say('Goa')
   expect(await screen.findByText(/Got it: Hyderabad → Goa/)).toBeInTheDocument()
@@ -81,7 +80,6 @@ test('errors show as an alert in the planner', async () => {
   vi.spyOn(api, 'startTrip').mockImplementation(async (_r, onEvent) => onEvent({ type: 'error', message: 'Planning failed. Try again.' }))
   render(<App />)
   await say('Goa')
-  await userEvent.click(await screen.findByRole('button', { name: 'Plan my trip' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Planning failed. Try again.')
 })
 
@@ -91,4 +89,41 @@ test('new trip clears the plan and the chat back to the intro', async () => {
   expect(screen.getByRole('main', { name: 'Planner' })).toHaveTextContent('Your plan will appear here')
   expect(screen.queryByText('Goa')).not.toBeInTheDocument()
   expect(screen.getByText(/Where would you like to go\?/)).toBeInTheDocument()
+})
+
+test('planning starts by itself once every detail is known, with no button', async () => {
+  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  const start = vi.spyOn(api, 'startTrip').mockResolvedValue()
+  render(<App />)
+  await say('Goa 10-11 Jan 2027, 2 people, 60k')
+  expect(start).toHaveBeenCalledWith(REQUEST, expect.any(Function))
+  expect(await screen.findByText(/Got it: Hyderabad → Goa.*Planning now…/)).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Plan my trip' })).not.toBeInTheDocument()
+})
+
+test('planning does not start while details are missing', async () => {
+  vi.spyOn(api, 'parseMessage').mockResolvedValue({
+    request: { ...REQUEST, budget_inr: null },
+    missing: ['budget_inr'],
+    question: 'Could you tell me your total budget in ₹?',
+  })
+  const start = vi.spyOn(api, 'startTrip').mockResolvedValue()
+  render(<App />)
+  await say('Goa in January')
+  await screen.findByText('Could you tell me your total budget in ₹?')
+  expect(start).not.toHaveBeenCalled()
+})
+
+test('the follow-up answer that completes the details starts planning with the full request', async () => {
+  vi.spyOn(api, 'parseMessage')
+    .mockResolvedValueOnce({ request: { ...REQUEST, budget_inr: null }, missing: ['budget_inr'], question: 'Budget?' })
+    .mockResolvedValueOnce({ request: REQUEST, missing: [], question: null })
+  const start = vi.spyOn(api, 'startTrip').mockResolvedValue()
+  render(<App />)
+  await say('Goa')
+  await screen.findByText('Budget?')
+  expect(start).not.toHaveBeenCalled()
+  await say('60k')
+  expect(start).toHaveBeenCalledTimes(1)
+  expect(start.mock.calls[0][0].budget_inr).toBe(60000)
 })

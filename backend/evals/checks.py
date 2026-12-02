@@ -6,7 +6,7 @@ from app.models import TripPlan, TripRequest
 from app.tools import travel
 
 Check = tuple[bool, str] | None
-PARSE_FIELDS = ("destination", "start_date", "end_date", "travellers", "budget_inr")
+PARSE_FIELDS = ("origin", "destination", "start_date", "end_date", "travellers", "budget_inr")
 
 
 def outcome_of(complete: bool, plan: TripPlan | None) -> str:
@@ -126,3 +126,29 @@ def interest_match_rate(plan: TripPlan) -> float | None:
 def invented_places(plan: TripPlan) -> int:
     """Places the model made up that grounding removed before the user saw them."""
     return sum("not in place search results" in w for w in plan.warnings)
+
+
+def check_edit(expect: dict, before: TripPlan, after: TripPlan, ops: list) -> Check:
+    """Chat edit: did the model's ops make exactly the asked change?
+
+    expect: {"add": [day, name]} | {"remove": [day, name]} | {"no_change": true}
+    """
+
+    def names(plan: TripPlan, day: int) -> list[str]:
+        return [a.name.lower() for a in plan.days[day - 1].activities]
+
+    if expect.get("no_change"):
+        return not ops, "no edit made" if not ops else f"made unwanted edits: {ops}"
+    op, (day, name) = ("add", expect["add"]) if "add" in expect else ("remove", expect["remove"])
+    want = name.lower()
+    on_day = [n for n in names(after, day) if want in n or n in want]
+    if op == "add" and not on_day:
+        return False, f"'{name}' not on day {day}: {names(after, day)}"
+    if op == "remove" and on_day:
+        return False, f"'{name}' still on day {day}"
+    others = [
+        i + 1 for i in range(len(after.days)) if i + 1 != day and names(after, i + 1) != names(before, i + 1)
+    ]
+    if others:
+        return False, f"also changed day(s) {others}"
+    return True, f"{op} {name} on day {day}"

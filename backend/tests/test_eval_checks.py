@@ -1,5 +1,6 @@
 from datetime import date, datetime
 
+from app.agents.editor import EditOp
 from app.models import (
     BudgetSummary,
     CriticReview,
@@ -150,3 +151,58 @@ def test_complete_check_needs_both_flights_and_a_hotel():
     assert not ok and detail == "missing: return flight, hotel"
     day_trip = GOA.model_copy(update={"end_date": GOA.start_date})
     assert checks.check_complete(plan(request=day_trip, hotel=None))[0]
+
+
+# --- edit evals and origin (eval v2) ---
+
+
+def _days(*names):
+    p = plan()
+    return p.model_copy(
+        update={
+            "days": [
+                d.model_copy(update={"activities": [PLACES[n] for n in ns]})
+                for d, ns in zip(p.days, names, strict=False)
+            ]
+        }
+    )
+
+
+BEFORE = _days(["Baga Beach"], ["Fort Aguada"], ["Se Cathedral"], ["Palolem Beach"])
+
+
+def test_edit_add_passes_when_place_lands_on_the_day():
+    after = _days(["Baga Beach"], ["Fort Aguada", "Se Cathedral"], ["Se Cathedral"], ["Palolem Beach"])
+    assert checks.check_edit(
+        {"add": [2, "se cathedral"]}, BEFORE, after, [EditOp(op="add", day=2, name="x")]
+    )[0]
+
+
+def test_edit_add_fails_on_wrong_day():
+    after = _days(["Baga Beach", "Se Cathedral"], ["Fort Aguada"], ["Se Cathedral"], ["Palolem Beach"])
+    ok, detail = checks.check_edit({"add": [2, "Se Cathedral"]}, BEFORE, after, [])
+    assert not ok and "not on day 2" in detail
+
+
+def test_edit_remove_and_unwanted_side_changes():
+    after = _days([], ["Fort Aguada"], ["Se Cathedral"], ["Palolem Beach"])
+    assert checks.check_edit({"remove": [1, "Baga Beach"]}, BEFORE, after, [])[0]
+    still = checks.check_edit({"remove": [1, "Baga Beach"]}, BEFORE, BEFORE, [])
+    assert still == (False, "'Baga Beach' still on day 1")
+    side = _days([], [], ["Se Cathedral"], ["Palolem Beach"])
+    assert checks.check_edit({"remove": [1, "Baga Beach"]}, BEFORE, side, []) == (
+        False,
+        "also changed day(s) [2]",
+    )
+
+
+def test_edit_no_change_expected():
+    assert checks.check_edit({"no_change": True}, BEFORE, BEFORE, [])[0]
+    ok, detail = checks.check_edit({"no_change": True}, BEFORE, BEFORE, [EditOp(op="add", day=1, name="x")])
+    assert not ok and detail.startswith("made unwanted edits")
+
+
+def test_parse_check_includes_origin():
+    assert checks.check_parse({"origin": "Delhi"}, GOA.model_copy(update={"origin": "Delhi"}), [])[0]
+    ok, detail = checks.check_parse({"origin": "Delhi"}, GOA, [])
+    assert not ok and "origin: expected Delhi, got Hyderabad" in detail

@@ -1,71 +1,645 @@
 [
-  {"id": "easy-goa", "category": "easy", "message": "5 days in Goa from 10 Jan 2027 to 14 Jan 2027, budget 60k, I love beaches and history",
-   "expect": {"outcome": "plan", "destination": "Goa", "start_date": "2027-01-10", "end_date": "2027-01-14", "travellers": 1, "budget_inr": 60000, "within_budget": true}},
-  {"id": "easy-tokyo", "category": "easy", "message": "Plan a trip to Tokyo from 5 April 2027 to 9 April 2027 for 2 people, budget 3 lakh, we like temples and food",
-   "expect": {"outcome": "plan", "destination": "Tokyo", "start_date": "2027-04-05", "end_date": "2027-04-09", "travellers": 2, "budget_inr": 300000, "within_budget": true}},
-  {"id": "easy-paris", "category": "easy", "message": "Paris, 1 to 5 May 2027, solo trip, budget 2.5 lakh, museums and art",
-   "expect": {"outcome": "plan", "destination": "Paris", "start_date": "2027-05-01", "end_date": "2027-05-05", "travellers": 1, "budget_inr": 250000, "within_budget": true}},
-  {"id": "easy-dubai", "category": "easy", "message": "Dubai from 20 to 23 Feb 2027, 1.2 lakh for the 2 of us, shopping and desert safari",
-   "expect": {"outcome": "plan", "destination": "Dubai", "start_date": "2027-02-20", "end_date": "2027-02-23", "travellers": 2, "budget_inr": 120000, "within_budget": true}},
-  {"id": "easy-goa-churches", "category": "easy", "message": "Goa trip 1 to 3 March 2027, budget 40000, spice plantations and churches",
-   "expect": {"outcome": "plan", "destination": "Goa", "start_date": "2027-03-01", "end_date": "2027-03-03", "travellers": 1, "budget_inr": 40000, "within_budget": true}},
-  {"id": "easy-tokyo-anime", "category": "easy", "message": "Tokyo 10 to 14 November 2027 alone, budget 2 lakh, anime and shopping",
-   "expect": {"outcome": "plan", "destination": "Tokyo", "start_date": "2027-11-10", "end_date": "2027-11-14", "travellers": 1, "budget_inr": 200000, "within_budget": true}},
-  {"id": "easy-paris-couple", "category": "easy", "message": "Paris 12 to 15 September 2027 with my partner, 4 lakh, food and views",
-   "expect": {"outcome": "plan", "destination": "Paris", "start_date": "2027-09-12", "end_date": "2027-09-15", "travellers": 2, "budget_inr": 400000, "within_budget": true}},
-  {"id": "easy-dubai-beach", "category": "easy", "message": "Dubai 5 to 8 December 2027, 1 lakh, beaches and views",
-   "expect": {"outcome": "plan", "destination": "Dubai", "start_date": "2027-12-05", "end_date": "2027-12-08", "travellers": 1, "budget_inr": 100000, "within_budget": true}},
-
-  {"id": "group-goa-family", "category": "group", "message": "Family of 4 going to Goa from 20 to 24 December 2027, 1.5 lakh total, beaches",
-   "expect": {"outcome": "plan", "destination": "Goa", "start_date": "2027-12-20", "end_date": "2027-12-24", "travellers": 4, "budget_inr": 150000}},
-  {"id": "group-dubai-friends", "category": "group", "message": "3 friends to Dubai from 10 to 13 January 2027, 2 lakh, nightlife and food",
-   "expect": {"outcome": "plan", "destination": "Dubai", "start_date": "2027-01-10", "end_date": "2027-01-13", "travellers": 3, "budget_inr": 200000}},
-  {"id": "group-tokyo-five", "category": "group", "message": "Me and 4 friends, Tokyo 1 to 5 October 2027, 6 lakh, food and gaming",
-   "expect": {"outcome": "plan", "destination": "Tokyo", "start_date": "2027-10-01", "end_date": "2027-10-05", "travellers": 5, "budget_inr": 600000}},
-
-  {"id": "tight-goa", "category": "tight_budget", "message": "Goa 10 to 13 January 2027 for 2 people, only 35k, beaches",
-   "expect": {"outcome": "plan", "destination": "Goa", "travellers": 2, "budget_inr": 35000}},
-  {"id": "tight-dubai", "category": "tight_budget", "message": "Dubai 3 to 6 March 2027 solo, 50k budget, views",
-   "expect": {"outcome": "plan", "destination": "Dubai", "travellers": 1, "budget_inr": 50000}},
-  {"id": "tight-tokyo", "category": "tight_budget", "message": "Tokyo 5 to 9 April 2027, 1.5 lakh for 2 people, temples",
-   "expect": {"outcome": "plan", "destination": "Tokyo", "travellers": 2, "budget_inr": 150000}},
-  {"id": "tight-paris", "category": "tight_budget", "message": "Paris 1 to 4 May 2027, 1.2 lakh, museums",
-   "expect": {"outcome": "plan", "destination": "Paris", "travellers": 1, "budget_inr": 120000}},
-
-  {"id": "impossible-paris", "category": "impossible_budget", "message": "Paris 1 to 5 June 2027, budget 20k, museums",
-   "expect": {"outcome": "plan", "destination": "Paris", "budget_inr": 20000, "within_budget": false}},
-  {"id": "impossible-tokyo", "category": "impossible_budget", "message": "Tokyo 1 to 7 August 2027 for 4 people, 50k total",
-   "expect": {"outcome": "plan", "destination": "Tokyo", "travellers": 4, "budget_inr": 50000, "within_budget": false}},
-
-  {"id": "rain-goa-monsoon", "category": "rain", "message": "Goa 1 to 4 July 2027 for 2, 80k, beaches and history",
-   "expect": {"outcome": "plan", "destination": "Goa", "start_date": "2027-07-01", "end_date": "2027-07-04", "travellers": 2}},
-  {"id": "rain-tokyo-june", "category": "rain", "message": "Tokyo 15 to 19 June 2027, 2.5 lakh, temples and parks",
-   "expect": {"outcome": "plan", "destination": "Tokyo", "start_date": "2027-06-15", "end_date": "2027-06-19"}},
-  {"id": "rain-goa-august", "category": "rain", "message": "Goa 5 to 8 August 2027, 50k, nature",
-   "expect": {"outcome": "plan", "destination": "Goa", "start_date": "2027-08-05", "end_date": "2027-08-08"}},
-
-  {"id": "missing-dates-budget", "category": "missing_info", "message": "I want to go to Tokyo",
-   "expect": {"outcome": "follow_up", "destination": "Tokyo", "missing": ["start_date", "end_date", "budget_inr"]}},
-  {"id": "missing-dates", "category": "missing_info", "message": "Goa trip with a 60k budget",
-   "expect": {"outcome": "follow_up", "destination": "Goa", "budget_inr": 60000, "missing": ["start_date", "end_date"]}},
-  {"id": "missing-destination", "category": "missing_info", "message": "Plan 4 days somewhere nice from 10 March 2027, budget 1 lakh",
-   "expect": {"outcome": "follow_up", "budget_inr": 100000, "missing": ["destination"]}},
-  {"id": "missing-budget", "category": "missing_info", "message": "Dubai from 10 to 14 February 2027",
-   "expect": {"outcome": "follow_up", "destination": "Dubai", "start_date": "2027-02-10", "end_date": "2027-02-14", "missing": ["budget_inr"]}},
-
-  {"id": "unsupported-delhi", "category": "unsupported", "message": "Delhi 10 to 13 January 2027, 30k, history",
-   "expect": {"outcome": "rejected"}},
-  {"id": "unsupported-bali", "category": "unsupported", "message": "Bali 1 to 6 May 2027, 1.5 lakh, beaches",
-   "expect": {"outcome": "rejected"}},
-
-  {"id": "day-trip-goa", "category": "day_trip", "message": "Day trip to Goa on 15 January 2027, budget 15k, beaches",
-   "expect": {"outcome": "plan", "destination": "Goa", "start_date": "2027-01-15", "end_date": "2027-01-15"}},
-
-  {"id": "relative-paris", "category": "relative_dates", "message": "Paris next May, from the 1st to the 4th, 3 lakh, art",
-   "expect": {"outcome": "plan", "destination": "Paris", "start_date": "2027-05-01", "end_date": "2027-05-04", "budget_inr": 300000}},
-  {"id": "relative-dubai", "category": "relative_dates", "message": "A week in Dubai starting 1 February, 1.5 lakh",
-   "expect": {"outcome": "plan", "destination": "Dubai", "start_date": "2027-02-01", "end_date": "2027-02-07", "budget_inr": 150000}},
-
-  {"id": "off-topic", "category": "off_topic", "message": "What is the capital of France?",
-   "expect": {"outcome": "follow_up"}}
+ {
+  "id": "easy-goa",
+  "category": "easy",
+  "message": "5 days in Goa from 10 Jan 2027 to 14 Jan 2027, budget 60k, I love beaches and history",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-01-10",
+   "end_date": "2027-01-14",
+   "travellers": 1,
+   "budget_inr": 60000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "easy-tokyo",
+  "category": "easy",
+  "message": "Plan a trip to Tokyo from 5 April 2027 to 9 April 2027 for 2 people, budget 3 lakh, we like temples and food",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Tokyo",
+   "start_date": "2027-04-05",
+   "end_date": "2027-04-09",
+   "travellers": 2,
+   "budget_inr": 300000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "easy-paris",
+  "category": "easy",
+  "message": "Paris, 1 to 5 May 2027, solo trip, budget 2.5 lakh, museums and art",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Paris",
+   "start_date": "2027-05-01",
+   "end_date": "2027-05-05",
+   "travellers": 1,
+   "budget_inr": 250000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "easy-dubai",
+  "category": "easy",
+  "message": "Dubai from 20 to 23 Feb 2027, 1.2 lakh for the 2 of us, shopping and desert safari",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Dubai",
+   "start_date": "2027-02-20",
+   "end_date": "2027-02-23",
+   "travellers": 2,
+   "budget_inr": 120000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "easy-goa-churches",
+  "category": "easy",
+  "message": "Goa trip 1 to 3 March 2027, budget 40000, spice plantations and churches",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-03-01",
+   "end_date": "2027-03-03",
+   "travellers": 1,
+   "budget_inr": 40000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "easy-tokyo-anime",
+  "category": "easy",
+  "message": "Tokyo 10 to 14 November 2027 alone, budget 2 lakh, anime and shopping",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Tokyo",
+   "start_date": "2027-11-10",
+   "end_date": "2027-11-14",
+   "travellers": 1,
+   "budget_inr": 200000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "easy-paris-couple",
+  "category": "easy",
+  "message": "Paris 12 to 15 September 2027 with my partner, 4 lakh, food and views",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Paris",
+   "start_date": "2027-09-12",
+   "end_date": "2027-09-15",
+   "travellers": 2,
+   "budget_inr": 400000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "easy-dubai-beach",
+  "category": "easy",
+  "message": "Dubai 5 to 8 December 2027, 1 lakh, beaches and views",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Dubai",
+   "start_date": "2027-12-05",
+   "end_date": "2027-12-08",
+   "travellers": 1,
+   "budget_inr": 100000,
+   "within_budget": true
+  }
+ },
+ {
+  "id": "group-goa-family",
+  "category": "group",
+  "message": "Family of 4 going to Goa from 20 to 24 December 2027, 1.5 lakh total, beaches",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-12-20",
+   "end_date": "2027-12-24",
+   "travellers": 4,
+   "budget_inr": 150000
+  }
+ },
+ {
+  "id": "group-dubai-friends",
+  "category": "group",
+  "message": "3 friends to Dubai from 10 to 13 January 2027, 2 lakh, nightlife and food",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Dubai",
+   "start_date": "2027-01-10",
+   "end_date": "2027-01-13",
+   "travellers": 3,
+   "budget_inr": 200000
+  }
+ },
+ {
+  "id": "group-tokyo-five",
+  "category": "group",
+  "message": "Me and 4 friends, Tokyo 1 to 5 October 2027, 6 lakh, food and gaming",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Tokyo",
+   "start_date": "2027-10-01",
+   "end_date": "2027-10-05",
+   "travellers": 5,
+   "budget_inr": 600000
+  }
+ },
+ {
+  "id": "tight-goa",
+  "category": "tight_budget",
+  "message": "Goa 10 to 13 January 2027 for 2 people, only 35k, beaches",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "travellers": 2,
+   "budget_inr": 35000
+  }
+ },
+ {
+  "id": "tight-dubai",
+  "category": "tight_budget",
+  "message": "Dubai 3 to 6 March 2027 solo, 50k budget, views",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Dubai",
+   "travellers": 1,
+   "budget_inr": 50000
+  }
+ },
+ {
+  "id": "tight-tokyo",
+  "category": "tight_budget",
+  "message": "Tokyo 5 to 9 April 2027, 1.5 lakh for 2 people, temples",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Tokyo",
+   "travellers": 2,
+   "budget_inr": 150000
+  }
+ },
+ {
+  "id": "tight-paris",
+  "category": "tight_budget",
+  "message": "Paris 1 to 4 May 2027, 1.2 lakh, museums",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Paris",
+   "travellers": 1,
+   "budget_inr": 120000
+  }
+ },
+ {
+  "id": "impossible-paris",
+  "category": "impossible_budget",
+  "message": "Paris 1 to 5 June 2027, budget 20k, museums",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Paris",
+   "budget_inr": 20000,
+   "within_budget": false
+  }
+ },
+ {
+  "id": "impossible-tokyo",
+  "category": "impossible_budget",
+  "message": "Tokyo 1 to 7 August 2027 for 4 people, 50k total",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Tokyo",
+   "travellers": 4,
+   "budget_inr": 50000,
+   "within_budget": false
+  }
+ },
+ {
+  "id": "rain-goa-monsoon",
+  "category": "rain",
+  "message": "Goa 1 to 4 July 2027 for 2, 80k, beaches and history",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-07-01",
+   "end_date": "2027-07-04",
+   "travellers": 2
+  }
+ },
+ {
+  "id": "rain-tokyo-june",
+  "category": "rain",
+  "message": "Tokyo 15 to 19 June 2027, 2.5 lakh, temples and parks",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Tokyo",
+   "start_date": "2027-06-15",
+   "end_date": "2027-06-19"
+  }
+ },
+ {
+  "id": "rain-goa-august",
+  "category": "rain",
+  "message": "Goa 5 to 8 August 2027, 50k, nature",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-08-05",
+   "end_date": "2027-08-08"
+  }
+ },
+ {
+  "id": "missing-dates-budget",
+  "category": "missing_info",
+  "message": "I want to go to Tokyo",
+  "expect": {
+   "outcome": "follow_up",
+   "destination": "Tokyo",
+   "missing": [
+    "start_date",
+    "end_date",
+    "budget_inr"
+   ]
+  }
+ },
+ {
+  "id": "missing-dates",
+  "category": "missing_info",
+  "message": "Goa trip with a 60k budget",
+  "expect": {
+   "outcome": "follow_up",
+   "destination": "Goa",
+   "budget_inr": 60000,
+   "missing": [
+    "start_date",
+    "end_date"
+   ]
+  }
+ },
+ {
+  "id": "missing-destination",
+  "category": "missing_info",
+  "message": "Plan 4 days somewhere nice from 10 March 2027, budget 1 lakh",
+  "expect": {
+   "outcome": "follow_up",
+   "budget_inr": 100000,
+   "missing": [
+    "destination"
+   ]
+  }
+ },
+ {
+  "id": "missing-budget",
+  "category": "missing_info",
+  "message": "Dubai from 10 to 14 February 2027",
+  "expect": {
+   "outcome": "follow_up",
+   "destination": "Dubai",
+   "start_date": "2027-02-10",
+   "end_date": "2027-02-14",
+   "missing": [
+    "budget_inr"
+   ]
+  }
+ },
+ {
+  "id": "unsupported-delhi",
+  "category": "unsupported",
+  "message": "Delhi 10 to 13 January 2027, 30k, history",
+  "expect": {
+   "outcome": "rejected"
+  }
+ },
+ {
+  "id": "unsupported-bali",
+  "category": "unsupported",
+  "message": "Bali 1 to 6 May 2027, 1.5 lakh, beaches",
+  "expect": {
+   "outcome": "rejected"
+  }
+ },
+ {
+  "id": "day-trip-goa",
+  "category": "day_trip",
+  "message": "Day trip to Goa on 15 January 2027, budget 15k, beaches",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-01-15",
+   "end_date": "2027-01-15"
+  }
+ },
+ {
+  "id": "relative-paris",
+  "category": "relative_dates",
+  "message": "Paris next May, from the 1st to the 4th, 3 lakh, art",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Paris",
+   "start_date": "2027-05-01",
+   "end_date": "2027-05-04",
+   "budget_inr": 300000
+  }
+ },
+ {
+  "id": "relative-dubai",
+  "category": "relative_dates",
+  "message": "A week in Dubai starting 1 February, 1.5 lakh",
+  "expect": {
+   "outcome": "plan",
+   "destination": "Dubai",
+   "start_date": "2027-02-01",
+   "end_date": "2027-02-07",
+   "budget_inr": 150000
+  }
+ },
+ {
+  "id": "off-topic",
+  "category": "off_topic",
+  "message": "What is the capital of France?",
+  "expect": {
+   "outcome": "follow_up"
+  }
+ },
+ {
+  "id": "origin-from-delhi",
+  "category": "origin",
+  "message": "From Delhi to Goa, 10 Jan 2027 for 4 days, 2 people, 80k, beaches",
+  "expect": {
+   "outcome": "plan",
+   "origin": "Delhi",
+   "destination": "Goa",
+   "start_date": "2027-01-10",
+   "end_date": "2027-01-13",
+   "travellers": 2,
+   "budget_inr": 80000
+  }
+ },
+ {
+  "id": "origin-city-to-city",
+  "category": "origin",
+  "message": "Bangalore to Dubai from 3 March 2027 for 3 days, 1 lakh",
+  "expect": {
+   "outcome": "plan",
+   "origin": "Bangalore",
+   "destination": "Dubai",
+   "start_date": "2027-03-03",
+   "end_date": "2027-03-05",
+   "budget_inr": 100000
+  }
+ },
+ {
+  "id": "origin-out-of",
+  "category": "origin",
+  "message": "flying out of Mumbai to Paris 1 to 5 May 2027, 3 lakh, museums",
+  "expect": {
+   "outcome": "plan",
+   "origin": "Mumbai",
+   "destination": "Paris",
+   "start_date": "2027-05-01",
+   "end_date": "2027-05-05",
+   "budget_inr": 300000
+  }
+ },
+ {
+  "id": "origin-default",
+  "category": "origin",
+  "message": "Goa from 10 Jan 2027 for 3 days, 50k",
+  "expect": {
+   "outcome": "plan",
+   "origin": "Hyderabad",
+   "destination": "Goa",
+   "start_date": "2027-01-10",
+   "end_date": "2027-01-12"
+  }
+ },
+ {
+  "id": "chat-date-then-days",
+  "category": "conversation",
+  "messages": [
+   "i want to travel to goa budget 30k",
+   "10 jun 2027",
+   "5 days"
+  ],
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-06-10",
+   "end_date": "2027-06-14",
+   "budget_inr": 30000
+  }
+ },
+ {
+  "id": "chat-date-then-nights",
+  "category": "conversation",
+  "messages": [
+   "goa 30k",
+   "10 jun 2027",
+   "4 nights"
+  ],
+  "expect": {
+   "outcome": "plan",
+   "destination": "Goa",
+   "start_date": "2027-06-10",
+   "end_date": "2027-06-13",
+   "budget_inr": 30000
+  }
+ },
+ {
+  "id": "chat-week-then-budget",
+  "category": "conversation",
+  "messages": [
+   "Tokyo trip",
+   "from 1 April 2027 for a week",
+   "2 lakh"
+  ],
+  "expect": {
+   "outcome": "plan",
+   "destination": "Tokyo",
+   "start_date": "2027-04-01",
+   "end_date": "2027-04-07",
+   "budget_inr": 200000
+  }
+ },
+ {
+  "id": "chat-change-origin",
+  "category": "conversation",
+  "messages": [
+   "I want to go to Dubai",
+   "from Pune",
+   "20 to 23 Feb 2027, 1 lakh"
+  ],
+  "expect": {
+   "outcome": "plan",
+   "origin": "Pune",
+   "destination": "Dubai",
+   "start_date": "2027-02-20",
+   "end_date": "2027-02-23",
+   "budget_inr": 100000
+  }
+ },
+ {
+  "id": "chat-still-missing",
+  "category": "conversation",
+  "messages": [
+   "goa 30k",
+   "10 jun 2027"
+  ],
+  "expect": {
+   "outcome": "follow_up",
+   "destination": "Goa",
+   "start_date": "2027-06-10",
+   "budget_inr": 30000,
+   "missing": [
+    "end_date"
+   ]
+  }
+ },
+ {
+  "id": "edit-add-known-place",
+  "category": "edit",
+  "edit": {
+   "destination": "Goa",
+   "days": [
+    [
+     "Baga Beach"
+    ],
+    [
+     "Se Cathedral"
+    ],
+    [
+     "Goa State Museum"
+    ]
+   ],
+   "message": "add Fort Aguada on day 2"
+  },
+  "expect": {
+   "add": [
+    2,
+    "Fort Aguada"
+   ]
+  }
+ },
+ {
+  "id": "edit-remove-by-name",
+  "category": "edit",
+  "edit": {
+   "destination": "Goa",
+   "days": [
+    [
+     "Baga Beach"
+    ],
+    [
+     "Se Cathedral"
+    ],
+    [
+     "Goa State Museum"
+    ]
+   ],
+   "message": "remove baga beach"
+  },
+  "expect": {
+   "remove": [
+    1,
+    "Baga Beach"
+   ]
+  }
+ },
+ {
+  "id": "edit-remove-by-type",
+  "category": "edit",
+  "edit": {
+   "destination": "Goa",
+   "days": [
+    [
+     "Baga Beach"
+    ],
+    [
+     "Se Cathedral"
+    ],
+    [
+     "Goa State Museum"
+    ]
+   ],
+   "message": "drop the museum from day 3"
+  },
+  "expect": {
+   "remove": [
+    3,
+    "Goa State Museum"
+   ]
+  }
+ },
+ {
+  "id": "edit-add-own-item",
+  "category": "edit",
+  "edit": {
+   "destination": "Goa",
+   "days": [
+    [
+     "Baga Beach"
+    ],
+    [
+     "Se Cathedral"
+    ],
+    [
+     "Goa State Museum"
+    ]
+   ],
+   "message": "add dinner at Thalassa on day 1 for 2000"
+  },
+  "expect": {
+   "add": [
+    1,
+    "Thalassa"
+   ]
+  }
+ },
+ {
+  "id": "edit-ordinal-day",
+  "category": "edit",
+  "edit": {
+   "destination": "Tokyo",
+   "days": [
+    [
+     "Senso-ji Temple"
+    ],
+    [
+     "Tokyo National Museum"
+    ]
+   ],
+   "message": "add teamLab Planets to the second day"
+  },
+  "expect": {
+   "add": [
+    2,
+    "teamLab Planets"
+   ]
+  }
+ },
+ {
+  "id": "edit-not-a-change",
+  "category": "edit",
+  "edit": {
+   "destination": "Goa",
+   "days": [
+    [
+     "Baga Beach"
+    ],
+    [
+     "Se Cathedral"
+    ],
+    [
+     "Goa State Museum"
+    ]
+   ],
+   "message": "what's the weather like on day 2?"
+  },
+  "expect": {
+   "no_change": true
+  }
+ }
 ]

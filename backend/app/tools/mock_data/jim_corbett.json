@@ -1,0 +1,214 @@
+{
+  "city": "Jim Corbett",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "plains",
+  "lat": 29.3949,
+  "lon": 79.1311,
+  "aliases": [
+    "jim corbett",
+    "corbett",
+    "jim corbett national park",
+    "ramnagar"
+  ],
+  "nearest_airport": {
+    "city": "Pantnagar",
+    "airport": "PGH",
+    "transfer_km": 80
+  },
+  "food_per_day_inr": 1200,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 7417,
+      "depart": "07:40",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4300
+    },
+    {
+      "airline": "Alliance Air",
+      "code": "9I",
+      "number": 701,
+      "depart": "12:10",
+      "duration_min": 70,
+      "stops": 0,
+      "price_inr": 3600
+    }
+  ],
+  "hotels": [
+    {
+      "name": "Corbett Riverside Resort",
+      "area": "Dhikuli",
+      "rating": 4.4,
+      "price_per_night_inr": 8500
+    },
+    {
+      "name": "Ramnagar Jungle Lodge",
+      "area": "Ramnagar",
+      "rating": 4.0,
+      "price_per_night_inr": 3500
+    },
+    {
+      "name": "Kosi River Camp",
+      "area": "Garjiya",
+      "rating": 4.2,
+      "price_per_night_inr": 5000
+    },
+    {
+      "name": "KMVN Tourist Rest House Ramnagar",
+      "area": "Ramnagar",
+      "rating": 3.6,
+      "price_per_night_inr": 1900
+    }
+  ],
+  "places": [
+    {
+      "name": "Jim Corbett National Park Jeep Safari",
+      "area": "Bijrani",
+      "category": "wildlife",
+      "tags": [
+        "wildlife",
+        "safari",
+        "tigers",
+        "nature"
+      ],
+      "cost_inr": 1600,
+      "hours": 4,
+      "outdoor": true,
+      "lat": 29.54861,
+      "lon": 78.93528
+    },
+    {
+      "name": "Dhikala Zone Canter Safari",
+      "area": "Dhikala",
+      "category": "wildlife",
+      "tags": [
+        "wildlife",
+        "safari",
+        "nature"
+      ],
+      "cost_inr": 1500,
+      "hours": 5,
+      "outdoor": true
+    },
+    {
+      "name": "Corbett Museum",
+      "area": "Kaladhungi",
+      "category": "museum",
+      "tags": [
+        "museum",
+        "history",
+        "wildlife"
+      ],
+      "cost_inr": 20,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Garjiya Devi Temple",
+      "area": "Garjiya",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "river"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": true,
+      "lat": 29.4941,
+      "lon": 79.14123
+    },
+    {
+      "name": "Corbett Falls",
+      "area": "Kaladhungi",
+      "category": "nature",
+      "tags": [
+        "waterfall",
+        "nature",
+        "picnic"
+      ],
+      "cost_inr": 50,
+      "hours": 1.5,
+      "outdoor": true
+    },
+    {
+      "name": "Kosi River Rafting",
+      "area": "Ramnagar",
+      "category": "adventure",
+      "tags": [
+        "rafting",
+        "adventure",
+        "river"
+      ],
+      "cost_inr": 1200,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Sitabani Temple",
+      "area": "Sitabani",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "forest",
+        "birdwatching"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": 15,
+      "rain_chance": 0.1
+    },
+    "2": {
+      "temp_c": 18,
+      "rain_chance": 0.1
+    },
+    "3": {
+      "temp_c": 23,
+      "rain_chance": 0.05
+    },
+    "4": {
+      "temp_c": 29,
+      "rain_chance": 0.05
+    },
+    "5": {
+      "temp_c": 33,
+      "rain_chance": 0.1
+    },
+    "6": {
+      "temp_c": 33,
+      "rain_chance": 0.45
+    },
+    "7": {
+      "temp_c": 30,
+      "rain_chance": 0.8
+    },
+    "8": {
+      "temp_c": 29,
+      "rain_chance": 0.8
+    },
+    "9": {
+      "temp_c": 28,
+      "rain_chance": 0.45
+    },
+    "10": {
+      "temp_c": 25,
+      "rain_chance": 0.05
+    },
+    "11": {
+      "temp_c": 20,
+      "rain_chance": 0.02
+    },
+    "12": {
+      "temp_c": 16,
+      "rain_chance": 0.05
+    }
+  }
+}

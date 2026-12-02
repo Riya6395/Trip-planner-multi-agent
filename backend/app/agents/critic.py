@@ -105,7 +105,9 @@ def _and(parts: list[str]) -> str:
 def _budget_blockers(state: PlanState) -> str:
     b, cut, locked = state["budget"], state.get("cost_cut", []), state.get("locked", [])
     parts = []
-    if "flight" in cut:
+    if "flight" in locked:
+        parts.append("you chose the flights")
+    elif "flight" in cut:
         parts.append("flights were already cut to the cheapest")
     if "hotel" in locked:
         parts.append("you chose the hotel")

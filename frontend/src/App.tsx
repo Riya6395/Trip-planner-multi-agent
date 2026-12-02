@@ -5,7 +5,7 @@ import { Chat, type ChatMessage } from './components/Chat'
 import { PlanView } from './components/PlanView'
 import { Timeline } from './components/Timeline'
 import { summarise } from './format'
-import type { Approval as ApprovalData, EditOp, StepEvent, TripEvent, TripPlan, TripRequest } from './types'
+import type { Approval as ApprovalData, Choice, EditOp, StepEvent, TripEvent, TripPlan, TripRequest } from './types'
 
 const INTRO = {
   title: 'Where would you like to go? Tell me where from, the place, dates, budget and what you enjoy.',
@@ -15,7 +15,6 @@ const INTRO = {
 export default function App() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [draft, setDraft] = useState<TripRequest | null>(null)
-  const [ready, setReady] = useState(false)
   const [steps, setSteps] = useState<StepEvent[]>([])
   const [running, setRunning] = useState(false)
   const [approval, setApproval] = useState<ApprovalData | null>(null)
@@ -40,7 +39,7 @@ export default function App() {
     if (e.type === 'step') setSteps((s) => [...s, e])
     else if (e.type === 'approval') {
       setApproval(e)
-      say('Flights and hotel are ready on the right. Approve them (or pick another hotel) to build the days.')
+      say('Travel and hotel options are ready on the right. Pick the ones you want (or keep the agents\' picks) and approve.')
     } else if (e.type === 'plan') {
       setPlan(e.plan)
       if (e.plan.days.length)
@@ -60,24 +59,23 @@ export default function App() {
       }
       const res = await parseMessage(text, draft)
       setDraft(res.request)
-      setReady(res.missing.length === 0)
-      say(res.question ?? `Got it: ${summarise(res.request)}\nSay "from <city>" to change where you fly from.`)
+      if (res.question) {
+        say(res.question)
+        return
+      }
+      // Everything needed is known: start planning straight away, no extra click.
+      say(`Got it: ${summarise(res.request)} Planning now…`)
+      setSteps([])
+      setPlan(null)
+      setApproval(null)
+      await startTrip(res.request, onEvent)
     }).catch(() => {})
   }
 
-  function planTrip() {
-    if (!draft) return
-    setSteps([])
-    setPlan(null)
-    setApproval(null)
-    setReady(false)
-    return busy(() => startTrip(draft, onEvent))
-  }
-
-  function decide(hotel: string | null) {
+  function decide(choice: Choice) {
     const threadId = approval!.thread_id
     setApproval(null)
-    return busy(() => resumeTrip(threadId, hotel, onEvent))
+    return busy(() => resumeTrip(threadId, choice, onEvent))
   }
 
   function edit(ops: EditOp[]) {
@@ -94,7 +92,6 @@ export default function App() {
     setPlan(null)
     setApproval(null)
     setSteps([])
-    setReady(false)
     setMessages([]) // back to the centered intro
   }
 
@@ -120,7 +117,6 @@ export default function App() {
             onSend={send}
             busy={running}
             placeholder={hasPlan ? 'Change the plan, e.g. "add Baga Beach on day 2"' : 'Describe your trip…'}
-            action={ready && !hasPlan && !approval ? { label: 'Plan my trip', onClick: planTrip } : undefined}
           />
         </aside>
         <main className="flex min-h-0 flex-col gap-4 overflow-y-auto p-4" aria-label="Planner">

@@ -1,4 +1,4 @@
-import type { DayPlan, TripPlan, TripRequest } from './types'
+import type { DayPlan, Flight, TripPlan, TripRequest } from './types'
 
 export const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
 
@@ -48,4 +48,16 @@ export function directionsUrl(plan: TripPlan, dayIndex: number): string {
   if (mid.length) url.searchParams.set('waypoints', mid.join('|'))
   url.searchParams.set('travelmode', 'driving')
   return url.toString()
+}
+
+/** Same id the backend uses for an offered flight (a flight number can fly at different times). */
+export const flightKey = (f: { flight_no: string; depart: string }) => `${f.flight_no}@${f.depart}`
+
+const ICONS = { flight: '✈', bus: '🚌', shared_taxi: '🚙', cab: '🚕' }
+export const modeIcon = (f: Flight) => ICONS[f.mode ?? 'flight']
+
+/** "non-stop", "1 stop", or for road trips "84 km by road". */
+export function legDetail(f: Flight): string {
+  if (f.mode && f.mode !== 'flight') return `${f.distance_km} km by road`
+  return f.stops ? `${f.stops} stop${f.stops > 1 ? 's' : ''}` : 'non-stop'
 }

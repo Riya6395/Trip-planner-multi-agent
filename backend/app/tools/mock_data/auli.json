@@ -1,0 +1,199 @@
+{
+  "city": "Auli",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "hills",
+  "lat": 30.5281,
+  "lon": 79.5672,
+  "aliases": [
+    "auli",
+    "joshimath"
+  ],
+  "nearest_airport": {
+    "city": "Dehradun",
+    "airport": "DED",
+    "transfer_km": 280
+  },
+  "food_per_day_inr": 1000,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 2134,
+      "depart": "06:40",
+      "duration_min": 60,
+      "stops": 0,
+      "price_inr": 3900
+    },
+    {
+      "airline": "Air India",
+      "code": "AI",
+      "number": 9681,
+      "depart": "11:25",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4600
+    },
+    {
+      "airline": "Akasa Air",
+      "code": "QP",
+      "number": 1561,
+      "depart": "16:50",
+      "duration_min": 60,
+      "stops": 0,
+      "price_inr": 3700
+    }
+  ],
+  "hotels": [
+    {
+      "name": "GMVN Tourist Rest House Auli",
+      "area": "Auli",
+      "rating": 3.9,
+      "price_per_night_inr": 3500
+    },
+    {
+      "name": "Auli Ski Resort",
+      "area": "Auli",
+      "rating": 4.5,
+      "price_per_night_inr": 9000
+    },
+    {
+      "name": "Joshimath Valley Homestay",
+      "area": "Joshimath",
+      "rating": 4.1,
+      "price_per_night_inr": 2200
+    }
+  ],
+  "places": [
+    {
+      "name": "Joshimath–Auli Ropeway",
+      "area": "Joshimath",
+      "category": "views",
+      "tags": [
+        "ropeway",
+        "views",
+        "himalaya"
+      ],
+      "cost_inr": 1000,
+      "hours": 2,
+      "outdoor": true,
+      "lat": 30.555,
+      "lon": 79.565
+    },
+    {
+      "name": "Auli Ski Slopes",
+      "area": "Auli",
+      "category": "adventure",
+      "tags": [
+        "skiing",
+        "snow",
+        "adventure"
+      ],
+      "cost_inr": 2000,
+      "hours": 4,
+      "outdoor": true,
+      "lat": 30.52892,
+      "lon": 79.57026
+    },
+    {
+      "name": "Gorson Bugyal",
+      "area": "Auli",
+      "category": "nature",
+      "tags": [
+        "trek",
+        "meadow",
+        "views"
+      ],
+      "cost_inr": 0,
+      "hours": 4,
+      "outdoor": true
+    },
+    {
+      "name": "Auli Artificial Lake",
+      "area": "Auli",
+      "category": "nature",
+      "tags": [
+        "lake",
+        "views"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": true
+    },
+    {
+      "name": "Narsingh Temple, Joshimath",
+      "area": "Joshimath",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "spiritual"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "Chattrakund Lake",
+      "area": "Auli",
+      "category": "nature",
+      "tags": [
+        "lake",
+        "trek"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": -3,
+      "rain_chance": 0.35
+    },
+    "2": {
+      "temp_c": -1,
+      "rain_chance": 0.35
+    },
+    "3": {
+      "temp_c": 3,
+      "rain_chance": 0.25
+    },
+    "4": {
+      "temp_c": 7,
+      "rain_chance": 0.15
+    },
+    "5": {
+      "temp_c": 11,
+      "rain_chance": 0.15
+    },
+    "6": {
+      "temp_c": 13,
+      "rain_chance": 0.5
+    },
+    "7": {
+      "temp_c": 13,
+      "rain_chance": 0.85
+    },
+    "8": {
+      "temp_c": 13,
+      "rain_chance": 0.85
+    },
+    "9": {
+      "temp_c": 11,
+      "rain_chance": 0.5
+    },
+    "10": {
+      "temp_c": 7,
+      "rain_chance": 0.1
+    },
+    "11": {
+      "temp_c": 3,
+      "rain_chance": 0.1
+    },
+    "12": {
+      "temp_c": -1,
+      "rain_chance": 0.25
+    }
+  }
+}

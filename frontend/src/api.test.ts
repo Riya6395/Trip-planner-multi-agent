@@ -36,10 +36,10 @@ test('streamEvents turns an HTTP error into an error event', async () => {
   expect(seen).toEqual([{ type: 'error', message: 'Missing: budget_inr' }])
 })
 
-test('resumeTrip sends the chosen hotel, or a plain approval', async () => {
+test('resumeTrip sends the choices, or a plain approval', async () => {
   const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => sseResponse([]))
-  await resumeTrip('t1', 'Colva Beach Retreat', () => {})
-  await resumeTrip('t1', null, () => {})
+  await resumeTrip('t1', { hotel: 'Colva Beach Retreat' }, () => {})
+  await resumeTrip('t1', {}, () => {})
   expect(spy.mock.calls[0][0]).toBe('/api/trips/t1/resume')
   expect(JSON.parse(spy.mock.calls[0][1]!.body as string)).toEqual({ hotel: 'Colva Beach Retreat' })
   expect(JSON.parse(spy.mock.calls[1][1]!.body as string)).toEqual({ approve: true })
@@ -59,4 +59,47 @@ test('editPlan sends the plan with a message or ops', async () => {
   expect(spy.mock.calls[0][0]).toBe('/api/plan/edit')
   expect(JSON.parse(spy.mock.calls[0][1]!.body as string)).toMatchObject({ message: 'add x on day 1' })
   expect(JSON.parse(spy.mock.calls[1][1]!.body as string).ops).toEqual([{ op: 'remove', day: 1, name: 'x' }])
+})
+
+describe('downloadPlanPdf', () => {
+  test('saves the PDF under the name the server gives', async () => {
+    const { downloadPlanPdf } = await import('./api')
+    const { PLAN } = await import('./fixtures')
+    const pdf = new Response(new Blob(['%PDF-1.3'], { type: 'application/pdf' }), {
+      headers: { 'Content-Disposition': 'attachment; filename="trip-goa-2027-01-10.pdf"' },
+    })
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(pdf)
+    URL.createObjectURL = vi.fn(() => 'blob:x')
+    URL.revokeObjectURL = vi.fn()
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      expect(this.download).toBe('trip-goa-2027-01-10.pdf')
+      expect(this.href).toBe('blob:x')
+    })
+    await downloadPlanPdf(PLAN)
+    expect(fetchSpy.mock.calls[0][0]).toBe('/api/plan/pdf')
+    expect(JSON.parse(fetchSpy.mock.calls[0][1]!.body as string).request.destination).toBe('Goa')
+    expect(click).toHaveBeenCalled()
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:x')
+  })
+
+  test('falls back to a default file name', async () => {
+    const { downloadPlanPdf } = await import('./api')
+    const { PLAN } = await import('./fixtures')
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Blob(['%PDF'])))
+    URL.createObjectURL = vi.fn(() => 'blob:y')
+    URL.revokeObjectURL = vi.fn()
+    let name = ''
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      name = this.download
+    })
+    await downloadPlanPdf(PLAN)
+    expect(name).toBe('trip-plan.pdf')
+  })
+
+  test('throws the server message on failure', async () => {
+    const { downloadPlanPdf } = await import('./api')
+    const { PLAN } = await import('./fixtures')
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ detail: 'There is no itinerary to download' }, { status: 422 }))
+    await expect(downloadPlanPdf(PLAN)).rejects.toThrow('There is no itinerary to download')
+  })
 })

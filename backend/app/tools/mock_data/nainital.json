@@ -1,0 +1,224 @@
+{
+  "city": "Nainital",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "hills",
+  "lat": 29.3919,
+  "lon": 79.4542,
+  "aliases": [
+    "nainital",
+    "naini tal",
+    "naini"
+  ],
+  "nearest_airport": {
+    "city": "Pantnagar",
+    "airport": "PGH",
+    "transfer_km": 65
+  },
+  "food_per_day_inr": 1100,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 7417,
+      "depart": "07:40",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4300
+    },
+    {
+      "airline": "Alliance Air",
+      "code": "9I",
+      "number": 701,
+      "depart": "12:10",
+      "duration_min": 70,
+      "stops": 0,
+      "price_inr": 3600
+    }
+  ],
+  "hotels": [
+    {
+      "name": "KMVN Sukhatal Tourist Rest House",
+      "area": "Sukhatal",
+      "rating": 3.8,
+      "price_per_night_inr": 2400
+    },
+    {
+      "name": "Mall Road Heritage Hotel Nainital",
+      "area": "Mall Road",
+      "rating": 4.2,
+      "price_per_night_inr": 6000
+    },
+    {
+      "name": "Naini Lake Grand",
+      "area": "Mallital",
+      "rating": 4.5,
+      "price_per_night_inr": 9500
+    },
+    {
+      "name": "Tallital Budget Inn",
+      "area": "Tallital",
+      "rating": 3.9,
+      "price_per_night_inr": 1800
+    }
+  ],
+  "places": [
+    {
+      "name": "Naini Lake",
+      "area": "Mallital",
+      "category": "lake",
+      "tags": [
+        "lake",
+        "boating"
+      ],
+      "cost_inr": 300,
+      "hours": 1.5,
+      "outdoor": true,
+      "lat": 29.3875,
+      "lon": 79.4575
+    },
+    {
+      "name": "Naina Devi Temple",
+      "area": "Mallital",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "culture"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false
+    },
+    {
+      "name": "The Mall Road, Nainital",
+      "area": "Mall Road",
+      "category": "shopping",
+      "tags": [
+        "shopping",
+        "food",
+        "walking"
+      ],
+      "cost_inr": 0,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Snow View Point",
+      "area": "Sher Ka Danda",
+      "category": "views",
+      "tags": [
+        "views",
+        "ropeway",
+        "himalaya"
+      ],
+      "cost_inr": 350,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Tiffin Top",
+      "area": "Ayarpatta",
+      "category": "nature",
+      "tags": [
+        "trek",
+        "views",
+        "nature"
+      ],
+      "cost_inr": 0,
+      "hours": 3,
+      "outdoor": true
+    },
+    {
+      "name": "Nainital Zoo",
+      "area": "Sher Ka Danda",
+      "category": "nature",
+      "tags": [
+        "zoo",
+        "wildlife",
+        "family"
+      ],
+      "cost_inr": 100,
+      "hours": 2,
+      "outdoor": true,
+      "lat": 29.381,
+      "lon": 79.469
+    },
+    {
+      "name": "Eco Cave Gardens",
+      "area": "Mallital",
+      "category": "nature",
+      "tags": [
+        "caves",
+        "garden",
+        "family"
+      ],
+      "cost_inr": 60,
+      "hours": 1.5,
+      "outdoor": true
+    },
+    {
+      "name": "St. John in the Wilderness, Nainital",
+      "area": "Mallital",
+      "category": "church",
+      "tags": [
+        "church",
+        "history",
+        "architecture"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": false
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": 7,
+      "rain_chance": 0.15
+    },
+    "2": {
+      "temp_c": 9,
+      "rain_chance": 0.15
+    },
+    "3": {
+      "temp_c": 13,
+      "rain_chance": 0.1
+    },
+    "4": {
+      "temp_c": 17,
+      "rain_chance": 0.1
+    },
+    "5": {
+      "temp_c": 20,
+      "rain_chance": 0.15
+    },
+    "6": {
+      "temp_c": 20,
+      "rain_chance": 0.5
+    },
+    "7": {
+      "temp_c": 19,
+      "rain_chance": 0.85
+    },
+    "8": {
+      "temp_c": 19,
+      "rain_chance": 0.85
+    },
+    "9": {
+      "temp_c": 18,
+      "rain_chance": 0.5
+    },
+    "10": {
+      "temp_c": 15,
+      "rain_chance": 0.1
+    },
+    "11": {
+      "temp_c": 11,
+      "rain_chance": 0.05
+    },
+    "12": {
+      "temp_c": 8,
+      "rain_chance": 0.1
+    }
+  }
+}

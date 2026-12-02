@@ -1,4 +1,4 @@
-import { clock, duration, inr } from '../format'
+import { clock, duration, inr, legDetail, modeIcon } from '../format'
 import type { Flight } from '../types'
 
 export function FlightRow({ label, f, travellers }: { label: string; f: Flight | null; travellers: number }) {
@@ -14,7 +14,7 @@ export function FlightRow({ label, f, travellers }: { label: string; f: Flight |
           {label} · {f.depart.slice(0, 10)}
         </span>
         <span>
-          {f.airline} {f.flight_no}
+          {modeIcon(f)} {f.airline} {f.flight_no}
         </span>
       </div>
       <div className="mt-1 flex items-center gap-3">
@@ -25,13 +25,14 @@ export function FlightRow({ label, f, travellers }: { label: string; f: Flight |
         <div className="flex-1 text-center text-xs text-slate-500">
           <p>{duration(f.depart, f.arrive)}</p>
           <div className="my-1 h-px bg-slate-700" />
-          <p>{f.stops ? `${f.stops} stop` : 'non-stop'}</p>
+          <p>{legDetail(f)}</p>
         </div>
         <div className="text-right">
           <p className="text-lg font-semibold">{clock(f.arrive)}</p>
           <p className="text-xs text-slate-400">{f.destination}</p>
         </div>
       </div>
+      {f.note && <p className="mt-1 text-xs text-sky-300">{f.note}</p>}
       <p className="mt-1 text-right text-xs text-slate-400">
         {inr(f.price_inr)} per person{travellers > 1 && ` · ${inr(f.price_inr * travellers)} for ${travellers}`}
       </p>

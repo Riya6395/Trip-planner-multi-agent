@@ -98,3 +98,16 @@ def test_failure_ends_stream_with_error_event(client, monkeypatch):
 )
 def test_step_descriptions(node, update, text):
     assert trips.describe_step(node, update) == text
+
+
+def test_resume_with_chosen_flight(client):
+    ev = events(client.post("/api/trips", json=BODY))
+    tid, approval = ev[0]["thread_id"], ev[-1]
+    assert len(approval["outbound_options"]) == 4 and len(approval["inbound_options"]) == 4
+    pick = next(f for f in approval["outbound_options"] if f["flight_no"] == "6E 6411")
+    done = events(
+        client.post(f"/api/trips/{tid}/resume", json={"outbound": f"{pick['flight_no']}@{pick['depart']}"})
+    )
+    plan = done[-1]["plan"]
+    assert plan["outbound"]["flight_no"] == "6E 6411"
+    assert "You chose IndiGo 6E 6411 (outbound)" in plan["review"]["history"]

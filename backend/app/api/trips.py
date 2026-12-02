@@ -32,6 +32,8 @@ router = APIRouter(prefix="/api/trips")
 class Decision(BaseModel):
     approve: bool = True
     hotel: str | None = None  # name of another offered hotel
+    outbound: str | None = None  # key of another offered flight: "<flight_no>@<depart ISO time>"
+    inbound: str | None = None
 
 
 def _sse(event: dict) -> str:
@@ -157,7 +159,8 @@ async def resume_trip(
     snapshot = await _waiting(request, thread_id)
     if not snapshot.interrupts:
         raise HTTPException(409, "This trip is not waiting for approval")
-    resume = {"hotel": decision.hotel} if decision.hotel else {"approve": True}
+    choice = decision.model_dump(include={"hotel", "outbound", "inbound"}, exclude_none=True)
+    resume = choice or {"approve": True}
     return _streaming(_stream(request, Command(resume=resume), thread_id, llm, user_id))
 
 

@@ -31,13 +31,6 @@ test('send is disabled for empty input and while busy', () => {
   expect(screen.getByText('Thinking…')).toBeInTheDocument()
 })
 
-test('shows the action button when given and runs it', async () => {
-  const onClick = vi.fn()
-  render(<Chat messages={MSGS} onSend={() => {}} placeholder="x" action={{ label: 'Plan my trip', onClick }} />)
-  await userEvent.click(screen.getByRole('button', { name: 'Plan my trip' }))
-  expect(onClick).toHaveBeenCalled()
-})
-
 test('placeholder tells the user what to type', () => {
   render(<Chat messages={MSGS} onSend={() => {}} placeholder='Change the plan, e.g. "add Baga Beach on day 2"' />)
   expect(screen.getByPlaceholderText(/add Baga Beach on day 2/)).toBeInTheDocument()

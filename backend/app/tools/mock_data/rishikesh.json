@@ -1,0 +1,243 @@
+{
+  "city": "Rishikesh",
+  "country": "India",
+  "currency": "INR",
+  "state": "Uttarakhand",
+  "terrain": "plains",
+  "lat": 30.0869,
+  "lon": 78.2676,
+  "aliases": [
+    "rishikesh",
+    "hrishikesh"
+  ],
+  "nearest_airport": {
+    "city": "Dehradun",
+    "airport": "DED",
+    "transfer_km": 20
+  },
+  "food_per_day_inr": 900,
+  "flights": [
+    {
+      "airline": "IndiGo",
+      "code": "6E",
+      "number": 2134,
+      "depart": "06:40",
+      "duration_min": 60,
+      "stops": 0,
+      "price_inr": 3900
+    },
+    {
+      "airline": "Air India",
+      "code": "AI",
+      "number": 9681,
+      "depart": "11:25",
+      "duration_min": 65,
+      "stops": 0,
+      "price_inr": 4600
+    },
+    {
+      "airline": "Akasa Air",
+      "code": "QP",
+      "number": 1561,
+      "depart": "16:50",
+      "duration_min": 60,
+      "stops": 0,
+      "price_inr": 3700
+    }
+  ],
+  "hotels": [
+    {
+      "name": "GMVN Bharat Bhoomi Tourist Complex",
+      "area": "Rishikesh",
+      "rating": 3.8,
+      "price_per_night_inr": 2200
+    },
+    {
+      "name": "Ganga Riverside Ashram Stay",
+      "area": "Tapovan",
+      "rating": 4.3,
+      "price_per_night_inr": 3000
+    },
+    {
+      "name": "Rishikesh Valley Resort",
+      "area": "Shivpuri",
+      "rating": 4.6,
+      "price_per_night_inr": 9000
+    },
+    {
+      "name": "Laxman Jhula Backpackers",
+      "area": "Laxman Jhula",
+      "rating": 4.1,
+      "price_per_night_inr": 1200
+    }
+  ],
+  "places": [
+    {
+      "name": "Laxman Jhula",
+      "area": "Laxman Jhula",
+      "category": "landmark",
+      "tags": [
+        "bridge",
+        "river",
+        "walking"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": true,
+      "lat": 30.12636,
+      "lon": 78.32989
+    },
+    {
+      "name": "Ram Jhula",
+      "area": "Swarg Ashram",
+      "category": "landmark",
+      "tags": [
+        "bridge",
+        "river",
+        "walking"
+      ],
+      "cost_inr": 0,
+      "hours": 1,
+      "outdoor": true,
+      "lat": 30.1233,
+      "lon": 78.3145
+    },
+    {
+      "name": "Triveni Ghat",
+      "area": "Rishikesh",
+      "category": "spiritual",
+      "tags": [
+        "ganga aarti",
+        "river",
+        "spiritual",
+        "temple"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": true,
+      "lat": 29.98468,
+      "lon": 78.91548
+    },
+    {
+      "name": "Beatles Ashram",
+      "area": "Swarg Ashram",
+      "category": "history",
+      "tags": [
+        "history",
+        "music",
+        "art"
+      ],
+      "cost_inr": 600,
+      "hours": 2,
+      "outdoor": true,
+      "lat": 30.10975,
+      "lon": 78.31277
+    },
+    {
+      "name": "Parmarth Niketan",
+      "area": "Swarg Ashram",
+      "category": "spiritual",
+      "tags": [
+        "ganga aarti",
+        "yoga",
+        "spiritual",
+        "temple"
+      ],
+      "cost_inr": 0,
+      "hours": 1.5,
+      "outdoor": false,
+      "lat": 30.11923,
+      "lon": 78.31221
+    },
+    {
+      "name": "Ganga River Rafting Shivpuri",
+      "area": "Shivpuri",
+      "category": "adventure",
+      "tags": [
+        "rafting",
+        "adventure",
+        "river"
+      ],
+      "cost_inr": 1500,
+      "hours": 3,
+      "outdoor": true
+    },
+    {
+      "name": "Neer Garh Waterfall",
+      "area": "Neer",
+      "category": "nature",
+      "tags": [
+        "waterfall",
+        "trek",
+        "nature"
+      ],
+      "cost_inr": 30,
+      "hours": 2,
+      "outdoor": true
+    },
+    {
+      "name": "Neelkanth Mahadev Temple",
+      "area": "Neelkanth",
+      "category": "temple",
+      "tags": [
+        "temple",
+        "spiritual"
+      ],
+      "cost_inr": 0,
+      "hours": 3,
+      "outdoor": false,
+      "lat": 30.0807,
+      "lon": 78.3409
+    }
+  ],
+  "climate": {
+    "1": {
+      "temp_c": 14,
+      "rain_chance": 0.1
+    },
+    "2": {
+      "temp_c": 17,
+      "rain_chance": 0.1
+    },
+    "3": {
+      "temp_c": 22,
+      "rain_chance": 0.05
+    },
+    "4": {
+      "temp_c": 28,
+      "rain_chance": 0.05
+    },
+    "5": {
+      "temp_c": 32,
+      "rain_chance": 0.1
+    },
+    "6": {
+      "temp_c": 32,
+      "rain_chance": 0.45
+    },
+    "7": {
+      "temp_c": 30,
+      "rain_chance": 0.8
+    },
+    "8": {
+      "temp_c": 29,
+      "rain_chance": 0.8
+    },
+    "9": {
+      "temp_c": 28,
+      "rain_chance": 0.45
+    },
+    "10": {
+      "temp_c": 24,
+      "rain_chance": 0.05
+    },
+    "11": {
+      "temp_c": 19,
+      "rain_chance": 0.02
+    },
+    "12": {
+      "temp_c": 15,
+      "rain_chance": 0.05
+    }
+  }
+}

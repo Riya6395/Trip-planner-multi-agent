@@ -22,6 +22,9 @@ export type Flight = {
   arrive: string
   stops: number
   price_inr: number
+  mode?: 'flight' | 'bus' | 'shared_taxi' | 'cab'
+  distance_km?: number | null
+  note?: string | null
 }
 
 export type Hotel = { name: string; area: string; rating: number; price_per_night_inr: number }
@@ -75,6 +78,8 @@ export type Approval = {
   thread_id: string
   outbound: Flight | null
   inbound: Flight | null
+  outbound_options?: Flight[]
+  inbound_options?: Flight[]
   hotel: HotelChoice | null
   hotel_options: Hotel[]
   weather: DayWeather[]
@@ -91,3 +96,6 @@ export type TripEvent =
 
 export type EditOp = { op: 'add' | 'remove'; day: number; name: string; cost_inr?: number | null }
 export type EditResult = { plan: TripPlan; reply: string }
+
+/** What the traveller changed at approval; omitted fields keep the agents' picks. */
+export type Choice = { hotel?: string; outbound?: string; inbound?: string }

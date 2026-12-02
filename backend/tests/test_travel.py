@@ -12,7 +12,7 @@ def test_city_info_resolves_aliases_and_case():
 
 
 def test_unknown_city_lists_supported_ones():
-    with pytest.raises(travel.ToolInputError, match="Mock data covers: Dubai, Goa, Paris, Tokyo"):
+    with pytest.raises(travel.ToolInputError, match="Mock data covers: Almora, Auli, Bhimtal, .*Tokyo"):
         travel.get_city_info("Atlantis")
 
 

@@ -39,6 +39,8 @@ class PlanState(TypedDict, total=False):
     inbound: FlightOption | None
     hotel: HotelChoice | None
     hotel_options: list[HotelOption]
+    outbound_options: list[FlightOption]
+    inbound_options: list[FlightOption]
     interactive: bool  # pause for the user's approval after flights + hotel are chosen
     weather: list[DayWeather]
     days: list[DayPlan]

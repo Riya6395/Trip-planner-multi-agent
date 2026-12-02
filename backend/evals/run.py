@@ -9,18 +9,22 @@ import json
 import logging
 import time
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from statistics import mean
 
 from langchain_core.callbacks import get_usage_metadata_callback
 from langchain_core.language_models import BaseChatModel
 
+from app.agents.budget import summarise as budget_summary
+from app.agents.editor import apply_ops, interpret
 from app.agents.parser import parse_request
 from app.baseline.single_agent import run_single_agent
 from app.config import settings
 from app.graph.build import run_plan
 from app.llm import get_fast_llm, get_llm
+from app.models import DayPlan, TripPlan, TripRequest
+from app.tools import travel
 from app.tools.client import open_tools
 from app.tools.mcp_server import server
 from evals import checks
@@ -46,12 +50,19 @@ async def run_scenario(
     system: str = "multi",
     fast_llm: BaseChatModel | None = None,
 ) -> dict:
+    if "edit" in s:
+        return await run_edit_scenario(s, fast_llm or llm)
     expect = s["expect"]
     started = time.perf_counter()
     plan, error = None, None
     with get_usage_metadata_callback() as usage:
         try:
-            parsed = await asyncio.to_thread(parse_request, s["message"], fast_llm or llm, None, TODAY)
+            draft = None
+            for message in s.get("messages") or [
+                s["message"]
+            ]:  # a conversation: each reply builds on the last
+                parsed = await asyncio.to_thread(parse_request, message, fast_llm or llm, draft, TODAY)
+                draft = parsed.request
             if parsed.complete:
                 plan = await SYSTEMS[system](parsed.request, tools, llm)
         except Exception as e:  # noqa: BLE001 - a crash is a result to report, not a reason to stop the run
@@ -98,6 +109,49 @@ async def run_scenario(
     return result
 
 
+def edit_base_plan(spec: dict) -> TripPlan:
+    """A fixed plan built straight from the mock places, so an edit eval tests only the editor."""
+    places = {p.name: p for p in travel.search_places(spec["destination"]).places}
+    start = date(2027, 1, 10)
+    days = [
+        DayPlan(
+            date=start + timedelta(days=i),
+            weather="sunny",
+            activities=[places[n] for n in names],
+            cost_inr=sum(places[n].cost_inr for n in names),
+        )
+        for i, names in enumerate(spec["days"])
+    ]
+    request = TripRequest(
+        destination=spec["destination"],
+        start_date=start,
+        end_date=start + timedelta(days=len(days) - 1),
+        budget_inr=100000,
+    )
+    budget = budget_summary(100000, 0, 0, sum(d.cost_inr for d in days), 0)
+    return TripPlan(request=request, days=days, budget=budget)
+
+
+async def run_edit_scenario(s: dict, llm: BaseChatModel) -> dict:
+    spec = s["edit"]
+    before = edit_base_plan(spec)
+    places = travel.search_places(spec["destination"]).places
+    started = time.perf_counter()
+    result = {"id": s["id"], "category": s["category"], "outcome": "edit", "checks": {}, "error": None}
+    with get_usage_metadata_callback() as usage:
+        try:
+            ops = await interpret(spec["message"], before, places, llm)
+            after, _ = apply_ops(before, ops, places)
+            ok, detail = checks.check_edit(s["expect"], before, after, ops)
+        except Exception as e:  # noqa: BLE001 - a crash is a result to report, not a reason to stop the run
+            ok, detail = False, f"{type(e).__name__}: {e}"
+            result["error"] = detail
+    result["checks"]["edit"] = {"passed": ok, "detail": detail}
+    result["latency_s"] = round(time.perf_counter() - started, 2)
+    result["tokens"] = sum(u["total_tokens"] for u in usage.usage_metadata.values())
+    return result
+
+
 def summarise(results: list[dict]) -> dict:
     def rate(name: str, rows=results) -> tuple[int, int]:
         ran = [r["checks"][name]["passed"] for r in rows if name in r["checks"]]
@@ -106,7 +160,7 @@ def summarise(results: list[dict]) -> dict:
     plans = [r for r in results if r.get("outcome") == "plan"]
     revised = [r for r in plans if r.get("critic_rounds")]
     judged = [r["judge"] for r in plans if r.get("judge")]
-    names = ["outcome", "parse", "budget", *checks.PLAN_CHECKS]
+    names = ["outcome", "parse", "budget", *checks.PLAN_CHECKS, "edit"]
     per_check = {n: rate(n) for n in names if rate(n)[1]}
     all_passed = sum(all(c["passed"] for c in r["checks"].values()) for r in results)
     matches = [r["interest_match"] for r in plans if r.get("interest_match") is not None]
