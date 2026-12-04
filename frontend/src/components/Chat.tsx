@@ -63,7 +63,7 @@ export function Chat({
         <li ref={end} aria-hidden />
       </ul>
       <div className="px-3 pb-2">
-        <form onSubmit={send} className="rounded-[24px] border border-line bg-card p-2 pl-4 focus-within:border-ink-3">
+        <form onSubmit={send} className="rounded-[24px] border border-line bg-card p-2 pl-4 transition-colors has-[input:focus]:border-marigold has-[input:focus]:ring-2 has-[input:focus]:ring-marigold/25">
           <label htmlFor="trip-message" className="sr-only">
             Your message
           </label>

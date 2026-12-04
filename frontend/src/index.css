@@ -54,10 +54,13 @@ body {
   @apply bg-night text-[15px] leading-[1.45] text-ink antialiased;
 }
 
-/* Keyboard focus is always visible, in the action color. */
-:where(button, a, input, [role='radio']):focus-visible {
-  outline: 2px solid var(--color-marigold);
-  outline-offset: 2px;
+/* Keyboard focus is always visible, in the action color. In the base layer so a component can show
+   focus its own way (the chat composer highlights its whole box instead). */
+@layer base {
+  :where(button, a, input, [role='radio']):focus-visible {
+    outline: 2px solid var(--color-marigold);
+    outline-offset: 2px;
+  }
 }
 
 /* Prices and times line up. */
