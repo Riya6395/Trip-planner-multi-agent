@@ -3,6 +3,7 @@
 import json
 import math
 import random
+import re
 from datetime import date, datetime, time, timedelta
 from functools import cache
 from pathlib import Path
@@ -32,6 +33,17 @@ class ToolInputError(ValueError):
 def _cities() -> dict[str, dict]:
     data = [json.loads(p.read_text()) for p in sorted(DATA_DIR.glob("*.json"))]
     return {alias: d for d in data for alias in d["aliases"]}
+
+
+def find_place(text: str) -> str | None:
+    """The first place we have data for that the text names ("weather in bhimtal?" -> "Bhimtal")."""
+    words = re.sub(r"[^a-z ]", " ", text.lower())
+    hits = [
+        (m.start(), d["city"])
+        for alias, d in _cities().items()
+        if (m := re.search(rf"\b{re.escape(alias)}\b", words))
+    ]
+    return min(hits)[1] if hits else None
 
 
 def _city(name: str) -> dict:

@@ -5,11 +5,11 @@ import type { StepEvent } from '../types'
 const COLOURS: Record<string, string> = {
   supervisor: 'bg-ink-2',
   flight: 'bg-sky',
-  hotel: 'bg-[#b39dff]',
+  hotel: 'bg-violet',
   weather: 'bg-sky',
   approval: 'bg-marigold',
-  itinerary: 'bg-[#ff9ec7]',
-  budget: 'bg-[#9fe3d2]',
+  itinerary: 'bg-pink',
+  budget: 'bg-mint',
   critic: 'bg-warn',
 }
 

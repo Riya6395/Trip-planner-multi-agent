@@ -83,3 +83,12 @@ def test_plural_interests_are_normalised(word, singular):
 def test_beaches_interest_matches_beach_places():
     places = travel.search_places("Goa", ["beaches"]).places
     assert {p.name for p in places if p.matches_interests} == {"Baga Beach", "Palolem Beach"}
+
+
+def test_find_place_names_known_places_in_free_text():
+    from app.tools.travel import find_place
+
+    assert find_place("what is the weather in bhimtal?") == "Bhimtal"
+    assert find_place("weather in GOA please") == "Goa"
+    assert find_place("how is the weather") is None
+    assert find_place("") is None

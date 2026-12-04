@@ -11,7 +11,15 @@ export type TripRequest = {
   diet: string | null
 }
 
-export type ParseResult = { request: TripRequest; missing: string[]; question: string | null }
+export type ParseResult = {
+  request: TripRequest
+  missing: string[]
+  question: string | null
+  reply?: string | null
+  /** ask: need details · answer: small talk, weather, a question · confirm: "Shall I plan?" · plan: they said yes */
+  action?: 'ask' | 'answer' | 'confirm' | 'plan'
+  topic?: string | null
+}
 
 export type Flight = {
   airline: string

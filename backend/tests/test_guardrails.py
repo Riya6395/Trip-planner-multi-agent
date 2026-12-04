@@ -1,8 +1,7 @@
 import pytest
 
-from app.guardrails.input import check_message, off_topic
+from app.guardrails.input import check_message
 from app.guardrails.output import check_plan, guard
-from app.models import ParseResult, TripRequest
 from tests.test_eval_checks import plan as base_plan
 
 
@@ -47,14 +46,6 @@ def test_blocks_card_numbers(text):
 )
 def test_allows_normal_trip_messages(text):
     assert check_message(text).allowed
-
-
-def test_off_topic_only_for_fresh_conversations_with_nothing_understood():
-    empty = ParseResult(request=TripRequest(), missing=["destination"], question="?")
-    assert off_topic(empty, had_draft=False)
-    assert not off_topic(empty, had_draft=True)  # a follow-up answer like "yes" is fine
-    goa = ParseResult(request=TripRequest(destination="Goa"), missing=["budget_inr"], question="?")
-    assert not off_topic(goa, had_draft=False)
 
 
 def test_clean_plan_passes_output_guard():

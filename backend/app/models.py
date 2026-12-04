@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -23,6 +24,13 @@ class ParseResult(BaseModel):
     request: TripRequest
     missing: list[str]
     question: str | None = Field(None, description="Follow-up to ask when something required is missing")
+    reply: str | None = Field(None, description="What the chat says back (answer, follow-up or confirm)")
+    # ask: need more details · answer: explored (greeting, weather, question) · confirm: asked "shall I plan?"
+    # plan: the traveller said yes, start planning
+    action: Literal["ask", "answer", "confirm", "plan"] = "ask"
+    topic: str | None = Field(
+        None, description="What the last answer was about, e.g. weather, for follow-ups"
+    )
 
     @property
     def complete(self) -> bool:

@@ -27,7 +27,7 @@ const STATUS_STYLE: Record<string, { stroke: string; fill: string; label: string
 }
 const ICON: Record<string, string> = { ok: '✓', warning: '⚠', failed: '✗', waiting: '⏸', running: '…', idle: '' }
 const BAR: Record<string, string> = { ok: 'bg-ok', warning: 'bg-warn', failed: 'bg-bad', waiting: 'bg-marigold' }
-const CALL_COLOR: Record<TraceCall['kind'], string> = { mcp: 'text-sky', a2a: 'text-sky', llm: 'text-[#b39dff]' }
+const CALL_COLOR: Record<TraceCall['kind'], string> = { mcp: 'text-sky', a2a: 'text-sky', llm: 'text-violet' }
 
 function pos(node: string, i: number): [number, number] {
   return POS[node] ?? [80 + (i % 6) * 140, 310]
@@ -114,7 +114,7 @@ function Timeline({ runs, onSelect }: { runs: TraceRun[]; onSelect: (node: strin
                       <span className={`absolute inset-y-0 rounded ${BAR[s.status] ?? 'bg-ink-3'}`}
                         style={{ left: `${(s.start_ms / total) * 100}%`, width: `max(3px, ${(s.duration_ms / total) * 100}%)` }} />
                       {s.calls.filter((c) => c.kind === 'llm').map((c, j) => (
-                        <span key={j} title="LLM call" className="absolute -bottom-1 h-1 rounded bg-[#b39dff]"
+                        <span key={j} title="LLM call" className="absolute -bottom-1 h-1 rounded bg-violet"
                           style={{ left: `${(c.start_ms / total) * 100}%`, width: `max(3px, ${(c.ms / total) * 100}%)` }} />
                       ))}
                     </span>

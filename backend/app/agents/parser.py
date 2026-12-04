@@ -148,6 +148,9 @@ def _apply_duration(r: TripRequest, message: str) -> TripRequest:
 def _merge(base: TripRequest, new: TripRequest) -> TripRequest:
     # Only fields the new message actually set overwrite the draft, so follow-up answers keep earlier info.
     updates = {k: v for k, v in new.model_dump(exclude_unset=True).items() if v not in (None, [])}
+    # A small model sometimes puts an interest in destination ("we like lakes" -> destination "lakes").
+    if str(updates.get("destination", "")).lower() in {i.lower() for i in new.interests}:
+        del updates["destination"]
     return base.model_copy(update=updates)
 
 

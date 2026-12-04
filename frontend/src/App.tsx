@@ -7,16 +7,19 @@ import { Timeline } from './components/Timeline'
 import { TraceView } from './components/TraceView'
 import { summarise } from './format'
 import { applyTraceEvent } from './trace'
+import { ThemeSwitch } from './components/ThemeSwitch'
 import type { Approval as ApprovalData, Choice, EditOp, GraphShape, StepEvent, TraceRun, TripEvent, TripPlan, TripRequest } from './types'
 
 const INTRO = {
-  title: 'Where would you like to go? Tell me where from, the place, dates, budget and what you enjoy.',
+  title: 'Hi! Where would you like to go? Ask me about places or the weather, or tell me your trip.',
   example: 'From Delhi to Goa, 10 Jun 2027 for 5 days, 2 people, 60k, beaches',
 }
 
 export default function App() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [draft, setDraft] = useState<TripRequest | null>(null)
+  const [awaitingConfirm, setAwaitingConfirm] = useState(false) // we asked "Shall I plan this for you?"
+  const [topic, setTopic] = useState<string | null>(null) // e.g. weather, so "and on 12 June?" follows on
   const [steps, setSteps] = useState<StepEvent[]>([])
   const [running, setRunning] = useState(false)
   const [approval, setApproval] = useState<ApprovalData | null>(null)
@@ -64,14 +67,17 @@ export default function App() {
         say(res.reply)
         return
       }
-      const res = await parseMessage(text, draft)
+      const res = await parseMessage(text, draft, awaitingConfirm, topic)
       setDraft(res.request)
-      if (res.question) {
-        say(res.question)
+      setAwaitingConfirm(res.action === 'confirm')
+      setTopic(res.topic ?? null)
+      // Explore freely; plan only after the traveller says yes to "Shall I plan this for you?"
+      if (res.action !== 'plan') {
+        const reply = res.reply ?? res.question ?? ''
+        say(res.action === 'confirm' ? `Got it: ${summarise(res.request)} ${reply}` : reply)
         return
       }
-      // Everything needed is known: start planning straight away, no extra click.
-      say(`Got it: ${summarise(res.request)} Planning now…`)
+      say(res.reply ?? 'Planning now…')
       setSteps([])
       setPlan(null)
       setApproval(null)
@@ -97,6 +103,8 @@ export default function App() {
 
   function startOver() {
     setDraft(null)
+    setAwaitingConfirm(false)
+    setTopic(null)
     setPlan(null)
     setApproval(null)
     setSteps([])
@@ -111,18 +119,19 @@ export default function App() {
       <header className="flex items-center justify-between border-b border-line px-4 py-3">
         <div>
           <h1 className="flex items-center gap-2 text-[17px] font-semibold">
-            <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-lg bg-marigold text-[15px] text-on-marigold">
-              ✦
-            </span>
+            <img src="/favicon.svg" alt="" className="h-7 w-7" />
             Trip Planner
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-3">AI agents plan flights, hotel, weather-aware days and budget; a critic checks it.</p>
         </div>
-        {(plan || draft) && (
-          <button onClick={startOver} disabled={running} className="min-h-9 rounded-lg border border-line px-3 text-[13px] font-medium text-ink-2 hover:bg-raised hover:text-ink disabled:opacity-40">
-            New trip
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          <ThemeSwitch />
+          {(plan || draft) && (
+            <button onClick={startOver} disabled={running} className="min-h-9 rounded-lg border border-line px-3 text-[13px] font-medium text-ink-2 hover:bg-raised hover:text-ink disabled:opacity-40">
+              New trip
+            </button>
+          )}
+        </div>
       </header>
       <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] md:grid-cols-[minmax(320px,380px)_1fr] md:grid-rows-1">
         <aside className="min-h-0 border-b border-line md:border-r md:border-b-0" aria-label="Chat">

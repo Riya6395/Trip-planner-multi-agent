@@ -3,11 +3,16 @@ import { getUserId } from './user'
 
 const headers = () => ({ 'Content-Type': 'application/json', 'X-User-Id': getUserId() })
 
-export async function parseMessage(message: string, draft: TripRequest | null): Promise<ParseResult> {
+export async function parseMessage(
+  message: string,
+  draft: TripRequest | null,
+  awaitingConfirm = false,
+  lastTopic: string | null = null,
+): Promise<ParseResult> {
   const res = await fetch('/api/parse', {
     method: 'POST',
     headers: headers(),
-    body: JSON.stringify({ message, draft }),
+    body: JSON.stringify({ message, draft, awaiting_confirm: awaitingConfirm, last_topic: lastTopic }),
   })
   if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? `Request failed (${res.status})`)
   return res.json()

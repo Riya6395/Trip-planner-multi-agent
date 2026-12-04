@@ -222,10 +222,20 @@ def test_parse_blocks_prompt_injection_before_the_model(llm):
     assert llm.messages is None  # the model never saw it
 
 
-def test_parse_answers_off_topic_with_a_redirect(llm, memory):
-    llm.result = TripRequest()
-    res = client.post("/api/parse", json={"message": "What is the capital of France?"})
-    assert res.json()["question"].startswith("I can only help plan trips")
+def test_parse_answers_off_topic_kindly_instead_of_demanding_details(llm, memory):
+    from langchain_core.messages import AIMessage
+
+    llm.result = [TripRequest(), AIMessage("Paris! I'm here for trips though: where would you like to go?")]
+    body = client.post("/api/parse", json={"message": "What is the capital of France?"}).json()
+    assert body["action"] == "answer" and body["reply"].startswith("Paris!") and body["question"] is None
+
+
+def test_parse_greeting_and_confirm_need_no_model(llm):
+    assert client.post("/api/parse", json={"message": "hey"}).json()["action"] == "answer"
+    draft = {"destination": "Dubai", "start_date": "2099-02-20", "end_date": "2099-02-26", "budget_inr": 9}
+    body = client.post("/api/parse", json={"message": "yes", "draft": draft, "awaiting_confirm": True}).json()
+    assert body["action"] == "plan" and body["request"]["destination"] == "Dubai"
+    assert llm.calls == []
 
 
 def test_parse_starts_returning_user_from_memory(llm, memory):

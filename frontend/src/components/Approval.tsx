@@ -149,7 +149,7 @@ export function Approval({
       <button
         onClick={approve}
         disabled={busy}
-        className="self-start rounded-xl bg-marigold px-5 py-2.5 text-[15px] font-semibold text-on-marigold hover:brightness-110 disabled:opacity-40"
+        className="self-start rounded-xl bg-action px-5 py-2.5 text-[15px] font-semibold text-on-action hover:brightness-110 disabled:opacity-40"
       >
         Approve and build itinerary
       </button>

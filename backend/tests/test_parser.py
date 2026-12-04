@@ -183,3 +183,9 @@ def test_follow_up_can_change_origin():
 def test_destination_named_as_origin_is_ignored():
     r = parse_request("from goa to goa", FakeLLM(TripRequest(destination="Goa")), today=TODAY)
     assert r.request.origin == "Hyderabad"
+
+
+def test_an_interest_is_never_taken_as_the_destination():
+    llm = FakeLLM(TripRequest(destination="lakes", interests=["lakes"], budget_inr=30000))
+    r = parse_request("30k, we like lakes", llm, TripRequest(destination="Bhimtal"), today=date(2026, 12, 1))
+    assert r.request.destination == "Bhimtal" and r.request.budget_inr == 30000

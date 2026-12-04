@@ -1,4 +1,3 @@
-import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import AsyncExitStack, asynccontextmanager
@@ -11,12 +10,12 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from pydantic import BaseModel, Field
 
+from app.agents.chat import chat_turn
 from app.agents.editor import HELP, EditOp, apply_ops, interpret
-from app.agents.parser import parse_request
 from app.api import trips
 from app.config import settings
 from app.graph.build import SERDE, build_graph, run_plan
-from app.guardrails.input import OFF_TOPIC_REPLY, check_message, off_topic
+from app.guardrails.input import check_message
 from app.guardrails.output import guard as guard_plan
 from app.llm import get_fast_llm, get_llm
 from app.memory import (
@@ -83,6 +82,8 @@ async def health() -> dict:
 class ParseIn(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
     draft: TripRequest | None = None  # what we already know from earlier messages
+    awaiting_confirm: bool = False  # we just asked "Shall I plan this for you?"
+    last_topic: str | None = Field(None, max_length=20)  # e.g. "weather": "and on 12 June?" follows on
 
 
 @app.post("/api/parse")
@@ -99,13 +100,12 @@ async def parse(
     if draft is None and user_id and (prefs := await memory.recall(user_id)):
         draft = starting_draft(prefs)  # a returning traveller: start from what we remember
     try:
-        result = await asyncio.to_thread(parse_request, body.message, llm, draft)
+        return await chat_turn(
+            body.message, draft, llm, open_tools, body.awaiting_confirm, last_topic=body.last_topic
+        )
     except Exception as e:  # model down, or output that fails validation
-        log.exception("parser failed")
+        log.exception("chat failed")
         raise HTTPException(502, "The language model could not read that request. Try again.") from e
-    if off_topic(result, had_draft=body.draft is not None):
-        return result.model_copy(update={"question": OFF_TOPIC_REPLY})
-    return result
 
 
 async def get_tools() -> AsyncIterator[MCPTools]:

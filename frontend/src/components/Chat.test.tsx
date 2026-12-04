@@ -7,10 +7,11 @@ const MSGS = [
   { role: 'user' as const, text: 'Goa' },
 ]
 
-test('shows the conversation with user and assistant styles', () => {
+test('your messages are pills on the right; replies are plain text', () => {
   render(<Chat messages={MSGS} onSend={() => {}} placeholder="Describe your trip…" />)
-  expect(screen.getByText('Where to?')).toHaveClass('bg-raised')
-  expect(screen.getByText('Goa')).toHaveClass('bg-you')
+  expect(screen.getByText('Goa')).toHaveClass('self-end', 'bg-raised', 'rounded-3xl')
+  expect(screen.getByText('Where to?')).toHaveClass('self-start')
+  expect(screen.getByText('Where to?')).not.toHaveClass('bg-raised')
 })
 
 test('sends trimmed text and clears the box', async () => {

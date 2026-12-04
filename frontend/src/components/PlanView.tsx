@@ -7,9 +7,9 @@ import { MapView } from './MapView'
 
 const PARTS: [keyof Budget, string, string][] = [
   ['flights_inr', 'Travel', 'bg-sky'],
-  ['hotel_inr', 'Hotel', 'bg-[#b39dff]'],
-  ['activities_inr', 'Activities', 'bg-[#ff9ec7]'],
-  ['food_inr', 'Food', 'bg-[#9fe3d2]'],
+  ['hotel_inr', 'Hotel', 'bg-violet'],
+  ['activities_inr', 'Activities', 'bg-pink'],
+  ['food_inr', 'Food', 'bg-mint'],
 ]
 
 const card = 'rounded-2xl border border-line bg-card p-4'

@@ -6,13 +6,16 @@ import { APPROVAL, PLAN, REQUEST } from './fixtures'
 
 afterEach(() => vi.restoreAllMocks())
 
+const CONFIRM = { request: REQUEST, missing: [], question: null, reply: 'Shall I plan this for you?', action: 'confirm' as const }
+const GO = { request: REQUEST, missing: [], question: null, reply: 'Great, planning it now…', action: 'plan' as const }
+
 async function say(text: string) {
   await userEvent.type(screen.getByLabelText('Your message'), text)
   await userEvent.click(screen.getByRole('button', { name: 'Send' }))
 }
 
 async function planned() {
-  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  vi.spyOn(api, 'parseMessage').mockResolvedValue(GO)
   vi.spyOn(api, 'startTrip').mockImplementation(async (_r, onEvent) => {
     onEvent({ type: 'step', node: 'supervisor', message: 'Supervisor: planning Goa', warnings: [] })
     onEvent({ type: 'approval', ...APPROVAL })
@@ -43,7 +46,7 @@ test('follow-up question shows in chat until details are complete', async () => 
 })
 
 test('summary shows where you fly from', async () => {
-  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  vi.spyOn(api, 'parseMessage').mockResolvedValue(CONFIRM)
   vi.spyOn(api, 'startTrip').mockResolvedValue()
   render(<App />)
   await say('Goa')
@@ -76,7 +79,7 @@ test('day buttons edit the plan without the model', async () => {
 })
 
 test('errors show as an alert in the planner', async () => {
-  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  vi.spyOn(api, 'parseMessage').mockResolvedValue(GO)
   vi.spyOn(api, 'startTrip').mockImplementation(async (_r, onEvent) => onEvent({ type: 'error', message: 'Planning failed. Try again.' }))
   render(<App />)
   await say('Goa')
@@ -91,14 +94,33 @@ test('new trip clears the plan and the chat back to the intro', async () => {
   expect(screen.getByText(/Where would you like to go\?/)).toBeInTheDocument()
 })
 
-test('planning starts by itself once every detail is known, with no button', async () => {
-  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+test('once every detail is known it asks first, and plans only after a yes', async () => {
+  const parse = vi.spyOn(api, 'parseMessage').mockResolvedValueOnce(CONFIRM).mockResolvedValueOnce(GO)
   const start = vi.spyOn(api, 'startTrip').mockResolvedValue()
   render(<App />)
   await say('Goa 10-11 Jan 2027, 2 people, 60k')
+  expect(await screen.findByText(/Got it: Hyderabad → Goa.*Shall I plan this for you\?/)).toBeInTheDocument()
+  expect(start).not.toHaveBeenCalled()
+  await say('yes')
+  expect(parse).toHaveBeenLastCalledWith('yes', REQUEST, true, null) // tells the server we were waiting for a yes
   expect(start).toHaveBeenCalledWith(REQUEST, expect.any(Function))
-  expect(await screen.findByText(/Got it: Hyderabad → Goa.*Planning now…/)).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Plan my trip' })).not.toBeInTheDocument()
+  expect(await screen.findByText('Great, planning it now…')).toBeInTheDocument()
+})
+
+test('small talk and questions get answers without planning', async () => {
+  vi.spyOn(api, 'parseMessage').mockResolvedValue({
+    request: { ...REQUEST, budget_inr: null }, missing: ['budget_inr'], question: null,
+    reply: 'Weather in Goa: 10 Jan ☀ sunny 31°C. Looks dry.', action: 'answer',
+  })
+  const start = vi.spyOn(api, 'startTrip').mockResolvedValue()
+  render(<App />)
+  const parse = vi.mocked(api.parseMessage)
+  parse.mockResolvedValueOnce({ ...(await parse.getMockImplementation()!('', null)), topic: 'weather' })
+  await say('weather in goa?')
+  expect(await screen.findByText('Weather in Goa: 10 Jan ☀ sunny 31°C. Looks dry.')).toBeInTheDocument()
+  await say('and on 12 jan?')
+  expect(parse).toHaveBeenLastCalledWith('and on 12 jan?', expect.anything(), false, 'weather') // follow-up keeps the topic
+  expect(start).not.toHaveBeenCalled()
 })
 
 test('planning does not start while details are missing', async () => {
@@ -114,22 +136,25 @@ test('planning does not start while details are missing', async () => {
   expect(start).not.toHaveBeenCalled()
 })
 
-test('the follow-up answer that completes the details starts planning with the full request', async () => {
+test('the follow-up answer that completes the details leads to a yes that plans the full request', async () => {
   vi.spyOn(api, 'parseMessage')
     .mockResolvedValueOnce({ request: { ...REQUEST, budget_inr: null }, missing: ['budget_inr'], question: 'Budget?' })
-    .mockResolvedValueOnce({ request: REQUEST, missing: [], question: null })
+    .mockResolvedValueOnce(CONFIRM)
+    .mockResolvedValueOnce(GO)
   const start = vi.spyOn(api, 'startTrip').mockResolvedValue()
   render(<App />)
   await say('Goa')
   await screen.findByText('Budget?')
-  expect(start).not.toHaveBeenCalled()
   await say('60k')
+  await screen.findByText(/Shall I plan this for you\?/)
+  expect(start).not.toHaveBeenCalled()
+  await say('yes')
   expect(start).toHaveBeenCalledTimes(1)
   expect(start.mock.calls[0][0].budget_inr).toBe(60000)
 })
 
 test('Behind the scenes tab shows the live agent trace', async () => {
-  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  vi.spyOn(api, 'parseMessage').mockResolvedValue(GO)
   vi.spyOn(api, 'startTrip').mockImplementation(async (_r, onEvent) => {
     onEvent({ type: 'started', thread_id: 't', phase: 'until approval' })
     onEvent({ type: 'graph', nodes: ['supervisor'], edges: [] })

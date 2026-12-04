@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { pinsFor } from '../format'
 import { loadGoogleMaps, mapsKey } from '../maps'
+import { useTheme } from '../theme'
 import type { DayPlan } from '../types'
 
 /** Each day's places as numbered pins. Hidden when there is no Maps key or no coordinates. */
@@ -8,6 +9,7 @@ export function MapView({ days }: { days: DayPlan[] }) {
   const el = useRef<HTMLDivElement>(null)
   const [error, setError] = useState<string | null>(null)
   const key = mapsKey()
+  const { theme } = useTheme()
   const pins = pinsFor(days)
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function MapView({ days }: { days: DayPlan[] }) {
           mapId: 'DEMO_MAP_ID',
           disableDefaultUI: true,
           zoomControl: true,
-          colorScheme: 'DARK',
+          colorScheme: theme === 'dark' ? 'DARK' : 'LIGHT',
         })
         const bounds = new maps.LatLngBounds()
         for (const p of pins) {
@@ -42,7 +44,7 @@ export function MapView({ days }: { days: DayPlan[] }) {
     return () => {
       cancelled = true
     }
-  }, [key, JSON.stringify(pins)]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [key, theme, JSON.stringify(pins)]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!key || !pins.length) return null
   return (

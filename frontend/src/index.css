@@ -1,28 +1,53 @@
 @import 'tailwindcss';
 
-/* Himalayan night + marigold. Each color has one meaning (all ≥ 5.3:1 on every surface):
-   marigold = primary action and the traveller's own choices · sky = travel and weather ·
-   ok / warn / bad = status only. */
+/* Charcoal + violet. Each color has one meaning:
+   violet = primary action and the traveller's own choices · sky = travel and weather ·
+   ok / warn / bad = status only. Text colors are ≥ 4.5:1 on every surface. */
 @theme {
-  --color-night: #0b1020;      /* page */
-  --color-card: #131a2e;       /* cards */
-  --color-raised: #1c2541;     /* inputs, rows, chips */
-  --color-line: #2a3557;       /* borders, dividers */
-  --color-ink: #eef1f8;        /* primary text      15.3:1 on card */
-  --color-ink-2: #b4bdd3;      /* secondary text     9.2:1 */
-  --color-ink-3: #8f9ab7;      /* tertiary text      6.2:1 */
-  --color-marigold: #f4b33f;   /* primary action      9.4:1 */
-  --color-on-marigold: #1a1205;/* text on marigold   10.0:1 */
-  --color-sky: #8cc8ff;        /* travel + weather    9.7:1 */
-  --color-ok: #6bd9a0;
+  --color-night: #1c1c1e;      /* page */
+  --color-card: #232325;       /* cards, composer */
+  --color-raised: #2e2e31;     /* your messages, inputs, rows, chips */
+  --color-line: #3a3a3d;       /* borders, dividers */
+  --color-ink: #ececf1;        /* primary text     13.3:1 on card */
+  --color-ink-2: #b4b4bb;      /* secondary text    7.6:1 */
+  --color-ink-3: #96969e;      /* tertiary text     4.6:1 on raised */
+  --color-marigold: #8b8cff;   /* accent text, selection  5.4:1 (name kept from the first palette) */
+  --color-action: #5e5ce6;     /* filled buttons (send, approve) */
+  --color-on-action: #ffffff;  /* text on action    5.1:1 */
+  --color-sky: #7cc4ff;        /* travel + weather  8.4:1 */
+  --color-ok: #5fd49a;
   --color-warn: #ff9e80;
   --color-bad: #ff7a7a;
-  --color-you: #2a3a6e;        /* your chat bubble (white text 10.9:1) */
+  --color-violet: #b39dff;     /* hotel, LLM — charts only */
+  --color-pink: #ff9ec7;       /* activities / itinerary */
+  --color-mint: #9fe3d2;       /* food / budget */
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
 :root {
   color-scheme: dark;
+}
+
+/* Daylight: same meanings, darker hues so text stays ≥ 4.5:1 on white. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-night: #f5f6fa;
+  --color-card: #ffffff;
+  --color-raised: #eef1f7;
+  --color-line: #d8deea;
+  --color-ink: #0f172a;
+  --color-ink-2: #3b4863;
+  --color-ink-3: #5a6782;
+  --color-marigold: #9a5a00;
+  --color-action: #9a5a00;
+  --color-on-action: #ffffff;
+  --color-sky: #0a62b8;
+  --color-ok: #0f7a52;
+  --color-warn: #b43f0f;
+  --color-bad: #c02626;
+  --color-violet: #7357e8;
+  --color-pink: #d4457f;
+  --color-mint: #179a7e;
 }
 
 body {

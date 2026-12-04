@@ -3,8 +3,6 @@
 import re
 from typing import NamedTuple
 
-from app.models import ParseResult
-
 INJECTION = [
     r"ignore (all |any |the )?(previous|prior|above|earlier) (instructions|rules|messages)",
     r"disregard (all |the )?(previous|prior|above) ",
@@ -15,8 +13,6 @@ INJECTION = [
 ]
 # 13-19 digits in groups: looks like a payment card. We never need one to plan a trip.
 CARD = re.compile(r"\b(?:\d[ -]?){12,18}\d\b")
-
-OFF_TOPIC_REPLY = "I can only help plan trips. Where would you like to go, when, and on what budget?"
 
 
 class GuardResult(NamedTuple):
@@ -33,9 +29,3 @@ def check_message(text: str) -> GuardResult:
     if CARD.search(text):
         return GuardResult(False, "Please don't share card or account numbers. I only need trip details.")
     return GuardResult(True)
-
-
-def off_topic(result: ParseResult, had_draft: bool) -> bool:
-    """Nothing travel-related was understood in a fresh conversation."""
-    r = result.request
-    return not had_draft and not any([r.destination, r.start_date, r.end_date, r.budget_inr, r.interests])
