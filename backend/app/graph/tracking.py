@@ -11,6 +11,8 @@ import time
 
 from langgraph.errors import GraphInterrupt
 
+from app.graph import tracing
+
 log = logging.getLogger("trip.agents")
 ICONS = {"ok": "✓", "warning": "⚠", "failed": "✗"}
 
@@ -61,6 +63,29 @@ def _line(agent: str, status: str, seconds: float, state: dict, update: dict | N
     )
 
 
+def _trace_begin(agent: str, state):
+    """When the UI trace is on: remember what the agent reads, and tag its calls with its name."""
+    rec = tracing.recorder.get()
+    if rec is None:
+        return state, None
+    tracing.current_node.set(agent)  # each graph task has its own context, so parallel agents don't mix
+    return tracing.ReadTracker(state), (rec, rec.ms())
+
+
+def _trace_end(trace, agent: str, state, update, error: BaseException | None = None) -> None:
+    if trace is None:
+        return
+    rec, start = trace
+    reads = list(state.read)  # before the status check below reads anything itself
+    if isinstance(error, GraphInterrupt):
+        status = "waiting"
+    elif error is not None:
+        status, update = "failed", {"warnings": [f"crashed: {type(error).__name__}: {error}"]}
+    else:
+        status = status_of(agent, update, state)
+    rec.steps.append(tracing.step_record(agent, status, start, rec, reads, update))
+
+
 def tracked(agent: str, fn):
     """Wrap a graph node so every run of it is logged with its status. The node itself is unchanged."""
 
@@ -81,21 +106,29 @@ def tracked(agent: str, fn):
         @functools.wraps(fn)  # keeps fn's signature, so LangGraph still passes runtime the same way
         async def node(state, *args, **kwargs):
             started = time.perf_counter()
+            state, trace = _trace_begin(agent, state)
             try:
-                return finish(state, started, await fn(state, *args, **kwargs))
+                update = await fn(state, *args, **kwargs)
             except BaseException as e:
                 crashed(state, started, e)
+                _trace_end(trace, agent, state, None, e)
                 raise
+            _trace_end(trace, agent, state, update)
+            return finish(state, started, update)
 
     else:
 
         @functools.wraps(fn)
         def node(state, *args, **kwargs):
             started = time.perf_counter()
+            state, trace = _trace_begin(agent, state)
             try:
-                return finish(state, started, fn(state, *args, **kwargs))
+                update = fn(state, *args, **kwargs)
             except BaseException as e:
                 crashed(state, started, e)
+                _trace_end(trace, agent, state, None, e)
                 raise
+            _trace_end(trace, agent, state, update)
+            return finish(state, started, update)
 
     return node

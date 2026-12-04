@@ -1,9 +1,41 @@
 @import 'tailwindcss';
 
+/* Himalayan night + marigold. Each color has one meaning (all ≥ 5.3:1 on every surface):
+   marigold = primary action and the traveller's own choices · sky = travel and weather ·
+   ok / warn / bad = status only. */
+@theme {
+  --color-night: #0b1020;      /* page */
+  --color-card: #131a2e;       /* cards */
+  --color-raised: #1c2541;     /* inputs, rows, chips */
+  --color-line: #2a3557;       /* borders, dividers */
+  --color-ink: #eef1f8;        /* primary text      15.3:1 on card */
+  --color-ink-2: #b4bdd3;      /* secondary text     9.2:1 */
+  --color-ink-3: #8f9ab7;      /* tertiary text      6.2:1 */
+  --color-marigold: #f4b33f;   /* primary action      9.4:1 */
+  --color-on-marigold: #1a1205;/* text on marigold   10.0:1 */
+  --color-sky: #8cc8ff;        /* travel + weather    9.7:1 */
+  --color-ok: #6bd9a0;
+  --color-warn: #ff9e80;
+  --color-bad: #ff7a7a;
+  --color-you: #2a3a6e;        /* your chat bubble (white text 10.9:1) */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
 :root {
   color-scheme: dark;
 }
 
 body {
-  @apply bg-slate-950 text-slate-100 antialiased;
+  @apply bg-night text-[15px] leading-[1.45] text-ink antialiased;
+}
+
+/* Keyboard focus is always visible, in the action color. */
+:where(button, a, input, [role='radio']):focus-visible {
+  outline: 2px solid var(--color-marigold);
+  outline-offset: 2px;
+}
+
+/* Prices and times line up. */
+.num {
+  font-variant-numeric: tabular-nums;
 }

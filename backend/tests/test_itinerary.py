@@ -37,6 +37,20 @@ def test_grounding_keeps_real_places_and_drops_invented_ones():
     assert warnings == ["Itinerary agent: dropped 'Hidden Unicorn Cove' (not in place search results)"]
 
 
+def test_grounding_accepts_names_copied_with_the_rest_of_the_list_row():
+    d = draft(
+        ["Baga Beach | Calangute", "Fort Aguada | Candolim | fort | outdoor | ₹0"],
+        ["Hidden Cove | Goa"],
+        [],
+        [],
+    )
+    plans, warnings = ground(d, DAYS, SUNNY, PLACES, travellers=1)
+    assert [a.name for a in plans[0].activities] == ["Baga Beach", "Fort Aguada"]
+    assert (
+        "Itinerary agent: dropped 'Hidden Cove | Goa' (not in place search results)" in warnings
+    )  # still grounded
+
+
 def test_grounding_removes_repeats_and_caps_per_day():
     many = [p.name for p in PLACES[:6]]
     plans, _ = ground(draft(many, [many[0]], [], []), DAYS, SUNNY, PLACES, 1)

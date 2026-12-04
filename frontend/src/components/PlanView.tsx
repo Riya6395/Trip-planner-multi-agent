@@ -1,35 +1,29 @@
 import { useState, type FormEvent } from 'react'
 import { downloadPlanPdf } from '../api'
-import { directionsUrl, inr } from '../format'
+import { directionsUrl, inr, modeIcon } from '../format'
 import type { Budget, DayPlan, EditOp, TripPlan } from '../types'
 import { Flights } from './Flights'
 import { MapView } from './MapView'
 
 const PARTS: [keyof Budget, string, string][] = [
-  ['flights_inr', 'Travel', 'bg-sky-400'],
-  ['hotel_inr', 'Hotel', 'bg-amber-400'],
-  ['activities_inr', 'Activities', 'bg-pink-400'],
-  ['food_inr', 'Food', 'bg-lime-400'],
+  ['flights_inr', 'Travel', 'bg-sky'],
+  ['hotel_inr', 'Hotel', 'bg-[#b39dff]'],
+  ['activities_inr', 'Activities', 'bg-[#ff9ec7]'],
+  ['food_inr', 'Food', 'bg-[#9fe3d2]'],
 ]
 
-const card = 'rounded-xl border border-slate-800 bg-slate-900 p-4'
+const card = 'rounded-2xl border border-line bg-card p-4'
 
 function BudgetBar({ b }: { b: Budget }) {
   const scale = Math.max(b.total_inr, b.budget_inr)
   return (
     <div>
-      <p className="mb-1 text-sm">
-        <span className="font-semibold">{inr(b.total_inr)}</span> of {inr(b.budget_inr)} ·{' '}
-        <span className={b.within_budget ? 'text-emerald-400' : 'text-red-400'}>
-          {b.within_budget ? `${inr(b.remaining_inr)} left` : `over by ${inr(-b.remaining_inr)}`}
-        </span>
-      </p>
-      <div className="flex h-3 overflow-hidden rounded bg-slate-800" role="img" aria-label="Budget breakdown">
+      <div className="flex h-2.5 overflow-hidden rounded-full bg-raised" role="img" aria-label="Budget breakdown">
         {PARTS.map(([key, , colour]) => (
           <div key={key} className={colour} style={{ width: `${((b[key] as number) / scale) * 100}%` }} />
         ))}
       </div>
-      <ul className="mt-1 flex flex-wrap gap-3 text-xs text-slate-400">
+      <ul className="num mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ink-2">
         {PARTS.map(([key, label, colour]) => (
           <li key={key} className="flex items-center gap-1">
             <span className={`h-2 w-2 rounded-full ${colour}`} aria-hidden /> {label} {inr(b[key] as number)}
@@ -52,15 +46,15 @@ function DownloadButton({ plan }: { plan: TripPlan }) {
     }
   }
   return (
-    <div className="shrink-0 text-right">
+    <div>
       <button
         onClick={download}
         disabled={state === 'busy'}
-        className="rounded-md border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+        className="w-full rounded-lg border border-line px-3 py-2 text-[13px] font-medium text-ink hover:bg-raised disabled:opacity-40"
       >
         {state === 'busy' ? 'Preparing…' : '⬇ Download PDF'}
       </button>
-      {state !== 'idle' && state !== 'busy' && <p className="mt-1 text-xs text-red-400">{state}</p>}
+      {state !== 'idle' && state !== 'busy' && <p className="mt-1 text-[13px] text-bad">{state}</p>}
     </div>
   )
 }
@@ -87,16 +81,18 @@ function DayCard({
   }
   return (
     <li className={card}>
-      <h3 className="font-medium">
+      <h3 className="num font-semibold">
         Day {n} · {day.date}{' '}
-        <span className="text-sm text-slate-400">{day.weather === 'rain' ? '🌧 rain' : `☀ ${day.weather}`}</span>
+        <span className={`ml-1 text-[13px] font-normal ${day.weather === 'rain' ? 'text-sky' : 'text-ink-2'}`}>
+          {day.weather === 'rain' ? '🌧 rain' : `☀ ${day.weather}`}
+        </span>
       </h3>
-      <ul className="mt-2 flex flex-col gap-1 text-sm">
+      <ul className="mt-2 flex flex-col">
         {day.activities.map((a) => (
-          <li key={a.name} className="group flex items-start justify-between gap-2">
+          <li key={a.name} className="flex items-center justify-between gap-2 border-t border-line/60 py-1.5 first:border-t-0">
             <span>
               {a.name}{' '}
-              <span className="text-xs text-slate-500">
+              <span className="num text-[13px] text-ink-3">
                 · {a.source?.startsWith('user:') ? 'added by you' : `${a.area} · ${a.outdoor ? 'outdoor' : 'indoor'}`}
                 {a.cost_inr > 0 && ` · ${inr(a.cost_inr)}`}
               </span>
@@ -106,23 +102,23 @@ function DayCard({
                 onClick={() => onEdit([{ op: 'remove', day: n, name: a.name }])}
                 disabled={busy}
                 aria-label={`Remove ${a.name} from day ${n}`}
-                className="text-slate-500 hover:text-red-400 disabled:opacity-40"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg text-ink-3 hover:bg-raised hover:text-bad disabled:opacity-40"
               >
                 ×
               </button>
             )}
           </li>
         ))}
-        {!day.activities.length && <li className="text-slate-500">Nothing planned yet</li>}
+        {!day.activities.length && <li className="text-ink-3">Nothing planned yet</li>}
       </ul>
-      {day.note && <p className="mt-2 text-xs italic text-slate-500">{day.note}</p>}
+      {day.note && <p className="mt-2 text-[13px] italic text-ink-3">{day.note}</p>}
       {directions && day.activities.length > 0 && (
         <a
           href={directions}
           target="_blank"
           rel="noreferrer"
           aria-label={`Open turn-by-turn directions for day ${n} in Google Maps`}
-          className="mt-3 inline-block rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+          className="mt-3 inline-flex items-center rounded-lg border border-sky/40 px-3 py-2 text-[13px] font-medium text-sky hover:bg-sky/10"
         >
           Open turn-by-turn in Google Maps ↗
         </a>
@@ -138,12 +134,12 @@ function DayCard({
             onChange={(e) => setName(e.target.value)}
             placeholder="Add your own…"
             disabled={busy}
-            className="min-w-0 flex-1 rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-xs placeholder:text-slate-600"
+            className="min-w-0 flex-1 rounded-lg border border-line bg-night px-3 py-2 text-[14px] placeholder:text-ink-3"
           />
           <button
             type="submit"
             disabled={busy || !name.trim()}
-            className="rounded-md bg-slate-700 px-2 py-1 text-xs hover:bg-slate-600 disabled:opacity-40"
+            className="rounded-lg bg-raised px-3 py-2 text-[14px] font-medium hover:bg-line disabled:opacity-40"
           >
             Add
           </button>
@@ -153,14 +149,79 @@ function DayCard({
   )
 }
 
-export function PlanView({ plan, onEdit, busy }: { plan: TripPlan; onEdit?: (ops: EditOp[]) => void; busy?: boolean }) {
+/** The signature: the plan's header is a boarding pass — route, travel and stay on the ticket, cost on the stub. */
+function TripTicket({ plan }: { plan: TripPlan }) {
   const r = plan.request
+  const b = plan.budget
+  const people = `${r.travellers} traveller${r.travellers === 1 ? '' : 's'}`
+  return (
+    <div className="relative grid overflow-hidden rounded-2xl border border-line bg-card md:grid-cols-[1fr_13rem]">
+      <div className="flex flex-col gap-4 p-5">
+        <div>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-3">Your trip</p>
+          <h2
+            aria-label={`${r.origin} → ${r.destination}`}
+            className="mt-1 flex flex-wrap items-center gap-x-3 text-[28px] leading-tight font-semibold"
+          >
+            <span>{r.origin}</span>
+            <span aria-hidden className="flex min-w-16 flex-1 items-center gap-2 text-sky">
+              <span className="h-px flex-1 border-t-2 border-dashed border-sky/50" />
+              <span className="text-xl">{plan.outbound ? modeIcon(plan.outbound) : '✈'}</span>
+              <span className="h-px flex-1 border-t-2 border-dashed border-sky/50" />
+            </span>
+            <span>{r.destination}</span>
+          </h2>
+          <p className="num mt-1 text-ink-2">
+            {r.start_date} to {r.end_date} · {people}
+          </p>
+        </div>
+        <Flights outbound={plan.outbound} inbound={plan.inbound} travellers={r.travellers ?? 1} />
+        {plan.hotel && (
+          <p className="num text-ink-2">
+            🏨 {plan.hotel.hotel.name} ({plan.hotel.hotel.area}) · {plan.hotel.nights} nights · {inr(plan.hotel.total_inr)}
+          </p>
+        )}
+        {b && <BudgetBar b={b} />}
+        {plan.review && (
+          <div className="text-[14px]">
+            <p className={plan.review.passed ? 'text-ok' : 'text-warn'}>
+              {plan.review.passed ? '✓ Checked by the critic' : '⚠ Critic found problems it could not fix'}
+              {plan.review.rounds > 0 && ` after ${plan.review.rounds} revision round(s)`}
+            </p>
+            {!plan.review.passed && plan.review.reason && (
+              <p className="mt-0.5 text-[13px] text-warn">{plan.review.reason}</p>
+            )}
+          </div>
+        )}
+      </div>
+      {/* Stub: a perforated edge, then what it costs */}
+      <div className="relative flex flex-col justify-between gap-4 border-t-2 border-dashed border-line bg-raised/40 p-5 md:border-t-0 md:border-l-2">
+        <span aria-hidden className="absolute -top-3 -left-3 hidden h-6 w-6 rounded-full bg-night md:block" />
+        <span aria-hidden className="absolute -bottom-3 -left-3 hidden h-6 w-6 rounded-full bg-night md:block" />
+        {b && (
+          <div className="num">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-3">Total</p>
+            <p className="text-[26px] font-semibold leading-tight">{inr(b.total_inr)}</p>
+            <p className="text-[13px] text-ink-2">of {inr(b.budget_inr)}</p>
+            <p className={`mt-2 text-[14px] font-medium ${b.within_budget ? 'text-ok' : 'text-bad'}`}>
+              <span aria-hidden>{b.within_budget ? '✓ ' : '! '}</span>
+              <span>{b.within_budget ? `${inr(b.remaining_inr)} left` : `over by ${inr(-b.remaining_inr)}`}</span>
+            </p>
+          </div>
+        )}
+        <DownloadButton plan={plan} />
+      </div>
+    </div>
+  )
+}
+
+export function PlanView({ plan, onEdit, busy }: { plan: TripPlan; onEdit?: (ops: EditOp[]) => void; busy?: boolean }) {
   if (!plan.days.length) {
     return (
-      <section className="rounded-xl border border-red-500/40 bg-slate-900 p-4">
+      <section className="rounded-xl border border-bad/40 bg-card p-4">
         <h2 className="font-semibold">Couldn't plan this trip</h2>
         {plan.warnings.map((w, i) => (
-          <p key={i} className="text-sm text-red-300">
+          <p key={i} className="text-sm text-bad">
             {w}
           </p>
         ))}
@@ -169,46 +230,10 @@ export function PlanView({ plan, onEdit, busy }: { plan: TripPlan; onEdit?: (ops
   }
   return (
     <section className="flex flex-col gap-4">
-      <div className={card}>
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-semibold">
-              {r.origin} → {r.destination}
-            </h2>
-            <p className="text-sm text-slate-400">
-              {r.start_date} to {r.end_date} · {r.travellers} traveller{r.travellers === 1 ? '' : 's'}
-            </p>
-          </div>
-          <DownloadButton plan={plan} />
-        </div>
-        <div className="mt-3">
-          <Flights outbound={plan.outbound} inbound={plan.inbound} travellers={r.travellers ?? 1} />
-        </div>
-        {plan.hotel && (
-          <p className="mt-3 text-sm text-slate-300">
-            🏨 {plan.hotel.hotel.name} ({plan.hotel.hotel.area}) · {plan.hotel.nights} nights · {inr(plan.hotel.total_inr)}
-          </p>
-        )}
-        {plan.budget && (
-          <div className="mt-3">
-            <BudgetBar b={plan.budget} />
-          </div>
-        )}
-        {plan.review && (
-          <div className="mt-3 text-sm">
-            <p className={plan.review.passed ? 'text-emerald-400' : 'text-amber-300'}>
-              {plan.review.passed ? '✓ Checked by the critic' : '⚠ Critic found problems it could not fix'}
-              {plan.review.rounds > 0 && ` after ${plan.review.rounds} revision round(s)`}
-            </p>
-            {!plan.review.passed && plan.review.reason && (
-              <p className="mt-0.5 text-xs text-amber-200/80">{plan.review.reason}</p>
-            )}
-          </div>
-        )}
-      </div>
+      <TripTicket plan={plan} />
       <MapView days={plan.days} />
       {plan.usage && (
-        <p className="text-xs text-slate-500">
+        <p className="num text-[13px] text-ink-3">
           {(plan.usage.input_tokens + plan.usage.output_tokens).toLocaleString('en-IN')} tokens · {plan.usage.latency_s}s ·
           ${plan.usage.cost_usd.toFixed(4)}
         </p>
@@ -220,8 +245,8 @@ export function PlanView({ plan, onEdit, busy }: { plan: TripPlan; onEdit?: (ops
       </ol>
       {plan.warnings.length > 0 && (
         <details className={`${card} text-sm`}>
-          <summary className="cursor-pointer text-slate-400">Agent notes ({plan.warnings.length})</summary>
-          <ul className="mt-2 text-xs text-slate-500">
+          <summary className="cursor-pointer text-ink-2">Agent notes ({plan.warnings.length})</summary>
+          <ul className="mt-2 flex flex-col gap-1 text-[13px] text-ink-3">
             {plan.warnings.map((w, i) => (
               <li key={i}>{w}</li>
             ))}

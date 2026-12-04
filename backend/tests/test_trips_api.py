@@ -69,7 +69,7 @@ def test_resume_twice_is_rejected(client):
 
 def test_unsupported_city_ends_without_approval(client):
     ev = events(client.post("/api/trips", json={**BODY, "destination": "Atlantis"}))
-    assert ev[1]["message"] == "Supervisor: cannot plan this trip"
+    assert next(e for e in ev if e["type"] == "step")["message"] == "Supervisor: cannot plan this trip"
     assert ev[-1]["type"] == "plan" and ev[-1]["plan"]["days"] == []
 
 
@@ -111,3 +111,17 @@ def test_resume_with_chosen_flight(client):
     plan = done[-1]["plan"]
     assert plan["outbound"]["flight_no"] == "6E 6411"
     assert "You chose IndiGo 6E 6411 (outbound)" in plan["review"]["history"]
+
+
+def test_stream_carries_the_behind_the_scenes_trace(client):
+    ev = events(client.post("/api/trips", json=BODY))
+    assert ev[0]["phase"] == "until approval"
+    graph = next(e for e in ev if e["type"] == "graph")
+    assert {"supervisor", "flight", "critic"} <= set(graph["nodes"])
+    assert {"from": "itinerary", "to": "budget", "conditional": False} in graph["edges"]
+    started = [e["node"] for e in ev if e["type"] == "node_start"]
+    traces = {e["node"]: e for e in ev if e["type"] == "trace"}
+    assert started[0] == "supervisor" and {"flight", "hotel", "weather"} <= set(traces)
+    assert "request" in traces["supervisor"]["reads"] and "city" in traces["supervisor"]["writes"]
+    assert any(c["kind"] == "mcp" for c in traces["flight"]["calls"])
+    assert traces["approval"]["status"] == "waiting"

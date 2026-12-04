@@ -9,8 +9,8 @@ const MSGS = [
 
 test('shows the conversation with user and assistant styles', () => {
   render(<Chat messages={MSGS} onSend={() => {}} placeholder="Describe your trip…" />)
-  expect(screen.getByText('Where to?')).toHaveClass('bg-slate-800')
-  expect(screen.getByText('Goa')).toHaveClass('bg-indigo-600')
+  expect(screen.getByText('Where to?')).toHaveClass('bg-raised')
+  expect(screen.getByText('Goa')).toHaveClass('bg-you')
 })
 
 test('sends trimmed text and clears the box', async () => {
@@ -39,7 +39,7 @@ test('placeholder tells the user what to type', () => {
 test('empty chat shows the centered intro instead of a bubble', () => {
   const intro = { title: 'Where would you like to go?', example: 'From Delhi to Goa, 60k' }
   const { rerender } = render(<Chat messages={[]} onSend={() => {}} placeholder="x" intro={intro} />)
-  expect(screen.getByText('Where would you like to go?')).not.toHaveClass('bg-slate-800')
+  expect(screen.getByText('Where would you like to go?')).not.toHaveClass('bg-raised')
   expect(screen.getByText('e.g. "From Delhi to Goa, 60k"')).toBeInTheDocument()
   rerender(<Chat messages={MSGS} onSend={() => {}} placeholder="x" intro={intro} />)
   expect(screen.queryByText('Where would you like to go?')).not.toBeInTheDocument()

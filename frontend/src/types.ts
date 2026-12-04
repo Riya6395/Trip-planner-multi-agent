@@ -87,8 +87,39 @@ export type Approval = {
 
 export type StepEvent = { type: 'step'; node: string; message: string; warnings: string[] }
 
+// Behind the scenes: what each agent did, from the backend trace
+export type TraceCall = {
+  kind: 'mcp' | 'a2a' | 'llm'
+  name: string
+  start_ms: number
+  ms: number
+  ok: boolean
+  args?: Record<string, unknown>
+  result?: string
+  prompt?: string
+  output?: string
+  tokens?: number | null
+}
+export type TraceStep = {
+  node: string
+  agent: string
+  status: 'ok' | 'warning' | 'failed' | 'waiting'
+  start_ms: number
+  duration_ms: number
+  reads: string[]
+  writes: Record<string, string>
+  warnings: string[]
+  calls: TraceCall[]
+}
+export type GraphShape = { nodes: string[]; edges: { from: string; to: string; conditional: boolean }[] }
+/** One streamed run: until the approval pause, or after it. */
+export type TraceRun = { phase: string; steps: TraceStep[]; running: string[] }
+
 export type TripEvent =
-  | { type: 'started'; thread_id: string }
+  | { type: 'started'; thread_id: string; phase?: string }
+  | ({ type: 'graph' } & GraphShape)
+  | { type: 'node_start'; node: string; t_ms: number }
+  | ({ type: 'trace' } & TraceStep)
   | StepEvent
   | ({ type: 'approval' } & Approval)
   | { type: 'plan'; plan: TripPlan }

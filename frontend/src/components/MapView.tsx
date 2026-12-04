@@ -46,13 +46,13 @@ export function MapView({ days }: { days: DayPlan[] }) {
 
   if (!key || !pins.length) return null
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+    <section className="overflow-hidden rounded-xl border border-line bg-card">
       {error ? (
-        <p className="p-4 text-sm text-slate-400">Map unavailable: {error}</p>
+        <p className="p-4 text-sm text-ink-2">Map unavailable: {error}</p>
       ) : (
         <div ref={el} className="h-72 w-full" role="region" aria-label="Map of planned places" />
       )}
-      <p className="px-4 py-2 text-xs text-slate-500">
+      <p className="px-4 py-2 text-[13px] text-ink-3">
         Pins show the day number. {pins.length} of {days.reduce((n, d) => n + d.activities.length, 0)} places have a
         known location.
       </p>

@@ -17,6 +17,7 @@ from langchain_core.language_models import BaseChatModel
 from langgraph.types import Command
 from pydantic import BaseModel
 
+from app.graph import tracing
 from app.graph.build import plan_from_state
 from app.graph.state import Deps
 from app.llm import get_llm
@@ -87,26 +88,54 @@ def describe_step(node: str, update: dict | None) -> str:
     return node
 
 
+def graph_shape(graph) -> dict:
+    """Nodes and edges of the agent graph, for drawing it in the UI."""
+    g = graph.get_graph()
+    nodes = [n for n in g.nodes if not n.startswith("__")]
+    edges = [
+        {"from": e.source, "to": e.target, "conditional": e.conditional}
+        for e in g.edges
+        if not e.source.startswith("__") and not e.target.startswith("__")
+    ]
+    return {"nodes": nodes, "edges": edges}
+
+
 async def _stream(
     request: Request, graph_input: Any, thread_id: str, llm: BaseChatModel, user_id: str | None = None
 ) -> AsyncIterator[str]:
     graph = request.app.state.trip_graph
     config = {"configurable": {"thread_id": thread_id}}
-    run_config = {**config, "callbacks": tracing_callbacks(), "run_name": "plan_trip"}
-    yield _sse({"type": "started", "thread_id": thread_id})
+    rec = tracing.Recorder()  # behind-the-scenes trace for the UI
+    run_config = {
+        **config,
+        "callbacks": [*tracing_callbacks(), tracing.LLMTrace(rec)],
+        "run_name": "plan_trip",
+    }
+    phase = "after approval" if isinstance(graph_input, Command) else "until approval"
+    yield _sse({"type": "started", "thread_id": thread_id, "phase": phase})
+    yield _sse({"type": "graph", **graph_shape(graph)})
+    token = tracing.recorder.set(rec)  # graph tasks copy this context, so every agent records into rec
     try:
         with track_usage() as usage:
             async with open_tools() as tools:
-                deps = Deps(tools=tools, llm=llm)
-                async for chunk in graph.astream(
-                    graph_input, run_config, context=deps, stream_mode="updates"
+                deps = Deps(tools=tracing.RecordingTools(tools), llm=llm)
+                async for mode, data in graph.astream(
+                    graph_input, run_config, context=deps, stream_mode=["updates", "tasks"]
                 ):
-                    for node, update in chunk.items():
+                    if mode == "tasks":
+                        if "input" in data:  # a task starting (finishing tasks come through "updates")
+                            yield _sse({"type": "node_start", "node": data["name"], "t_ms": rec.ms()})
+                        continue
+                    for node, update in data.items():
                         if node == "__interrupt__":
                             continue
                         message = describe_step(node, update)
                         warnings = (update or {}).get("warnings", [])
                         yield _sse({"type": "step", "node": node, "message": message, "warnings": warnings})
+                    for step in rec.drain():
+                        yield _sse({"type": "trace", **step})
+        for step in rec.drain():
+            yield _sse({"type": "trace", **step})
         snapshot = await graph.aget_state(config)
         if snapshot.interrupts:
             yield _sse({"type": "approval", "thread_id": thread_id, **snapshot.interrupts[0].value})
@@ -118,6 +147,8 @@ async def _stream(
     except Exception:  # the stream must end with an event the UI understands
         log.exception("planning stream failed")
         yield _sse({"type": "error", "message": "Planning failed. Try again."})
+    finally:
+        tracing.recorder.reset(token)
 
 
 def _streaming(gen: AsyncIterator[str]) -> StreamingResponse:

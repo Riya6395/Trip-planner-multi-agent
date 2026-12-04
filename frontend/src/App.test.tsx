@@ -127,3 +127,21 @@ test('the follow-up answer that completes the details starts planning with the f
   expect(start).toHaveBeenCalledTimes(1)
   expect(start.mock.calls[0][0].budget_inr).toBe(60000)
 })
+
+test('Behind the scenes tab shows the live agent trace', async () => {
+  vi.spyOn(api, 'parseMessage').mockResolvedValue({ request: REQUEST, missing: [], question: null })
+  vi.spyOn(api, 'startTrip').mockImplementation(async (_r, onEvent) => {
+    onEvent({ type: 'started', thread_id: 't', phase: 'until approval' })
+    onEvent({ type: 'graph', nodes: ['supervisor'], edges: [] })
+    onEvent({ type: 'trace', node: 'supervisor', agent: 'supervisor', status: 'ok', start_ms: 0, duration_ms: 9,
+      reads: ['request'], writes: { city: 'Goa' }, warnings: [], calls: [] })
+    onEvent({ type: 'step', node: 'supervisor', message: 'Supervisor: planning Goa', warnings: [] })
+  })
+  render(<App />)
+  await say('Goa')
+  await userEvent.click(await screen.findByRole('tab', { name: 'Behind the scenes' }))
+  expect(screen.getByRole('button', { name: 'supervisor: ok' })).toBeInTheDocument()
+  expect(screen.queryByText('Supervisor: planning Goa')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('tab', { name: 'Plan' }))
+  expect(screen.getByText('Supervisor: planning Goa')).toBeInTheDocument()
+})

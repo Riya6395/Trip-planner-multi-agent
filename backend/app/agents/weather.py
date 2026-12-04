@@ -9,6 +9,7 @@ from langgraph.runtime import Runtime
 from app.a2a_services.client import A2AError, ask_weather_agent
 from app.config import settings
 from app.graph.state import Deps, PlanState
+from app.graph.tracing import traced
 from app.models import WeatherReport
 from app.tools.client import ToolCallError
 
@@ -18,7 +19,9 @@ async def weather_agent(state: PlanState, runtime: Runtime[Deps]) -> dict:
     args = {"city": state["city"].city, "start": r.start_date.isoformat(), "end": r.end_date.isoformat()}
     try:
         if settings.weather_agent_url:
-            raw = await ask_weather_agent(settings.weather_agent_url, **args)
+            raw = await traced(
+                "a2a", "weather-agent", args, ask_weather_agent(settings.weather_agent_url, **args)
+            )
         else:
             raw = await runtime.context.tools.call("get_weather", **args)
     except (ToolCallError, A2AError) as e:

@@ -35,8 +35,8 @@ export function Chat({
     <section className="flex h-full min-h-0 flex-col">
       {!messages.length && intro && (
         <div className="m-auto max-w-xs px-4 text-center">
-          <p className="text-base text-slate-200">{intro.title}</p>
-          <p className="mt-2 text-sm text-slate-500">e.g. "{intro.example}"</p>
+          <p className="text-[17px] leading-snug text-ink">{intro.title}</p>
+          <p className="mt-3 text-[14px] text-ink-3">e.g. "{intro.example}"</p>
         </div>
       )}
       <ul
@@ -46,17 +46,17 @@ export function Chat({
         {messages.map((m, i) => (
           <li
             key={i}
-            className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm ${
-              m.role === 'user' ? 'self-end bg-indigo-600 text-white' : 'self-start bg-slate-800 text-slate-100'
+            className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2 text-[15px] ${
+              m.role === 'user' ? 'self-end bg-you text-white' : 'self-start bg-raised text-ink'
             }`}
           >
             {m.text}
           </li>
         ))}
-        {busy && <li className="self-start animate-pulse text-sm text-slate-500">Thinking…</li>}
+        {busy && <li className="self-start motion-safe:animate-pulse text-[14px] text-ink-3">Thinking…</li>}
         <li ref={end} aria-hidden />
       </ul>
-      <form onSubmit={send} className="flex gap-2 border-t border-slate-800 p-3">
+      <form onSubmit={send} className="flex gap-2 border-t border-line p-3">
         <label htmlFor="trip-message" className="sr-only">
           Your message
         </label>
@@ -66,12 +66,12 @@ export function Chat({
           onChange={(e) => setInput(e.target.value)}
           placeholder={placeholder}
           disabled={busy}
-          className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-indigo-400"
+          className="min-h-11 flex-1 rounded-xl border border-line bg-card px-3.5 py-2 text-[15px] text-ink placeholder:text-ink-3"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="rounded-lg bg-slate-700 px-4 py-2 text-sm text-white hover:bg-slate-600 disabled:opacity-40"
+          className="min-h-11 rounded-xl bg-marigold px-4 py-2 text-[15px] font-semibold text-on-marigold hover:brightness-110 disabled:bg-raised disabled:text-ink-3"
         >
           Send
         </button>

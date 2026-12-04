@@ -82,7 +82,8 @@ def ground(
         draft_day = draft.days[i] if i < len(draft.days) else None  # match by position; ignore model's dates
         picks: list[Place] = []
         for name in draft_day.places if draft_day else []:
-            p = by_name.get(name.strip().lower())
+            # small models often copy the whole list row ("Baga Beach | Calangute | ..."): keep the name part
+            p = by_name.get(name.split("|")[0].strip().lower())
             if p is None:
                 warnings.append(f"Itinerary agent: dropped '{name}' (not in place search results)")
             elif p.name not in used and len(picks) < per_day:
